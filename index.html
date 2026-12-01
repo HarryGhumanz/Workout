@@ -1024,15 +1024,7 @@
     } catch (e) { /* a damaged profile simply starts fresh */ }
   })();
 
-  /* ---------- Treadmill finisher (both plans, every day) ---------- */
-  function treadmillMale(){
-    /* His finisher card carries no photo, by design: it has always
-       been the plain card that starts at the MAIN MUSCLE strip. Her
-       finisher below is the one with a photo (her own treadmill
-       photo, never one of his). */
-    return { group: "Treadmill Finisher", name: "Treadmill — Incline Walk", reps: [5, 12, 3], unit: "min",
-      spec: "5 min easy warm-up · 12 min at 8–10% incline · 3 min cool-down" };
-  }
+  /* ---------- Treadmill finisher (her plan only, every day) ---------- */
   function treadmillFemale(){
     if (profile.level === 1) return { group: "Treadmill Finisher", name: "Treadmill — Incline Walk", reps: [5, 8, 3], unit: "min",
       spec: "5 min easy warm-up · 8 min gentle walk at 4% incline · 3 min cool-down", img: "exercises/her-treadmill.jpg" };
@@ -1043,8 +1035,6 @@
     return { group: "Treadmill Finisher", name: "Treadmill — Incline Walk", reps: [5, 18, 3], unit: "min",
       spec: "5 min easy warm-up · 18 min intervals at 12% incline · 3 min cool-down", img: "exercises/her-treadmill.jpg" };
   }
-  PLAN.forEach(function(d){ d.exercises.push(treadmillMale()); });
-  ALT_PLAN.forEach(function(d){ d.exercises.push(treadmillMale()); });
 
   /* ---------- Her plan: four days for a working week ----------
      Mon upper body, Tue lower body & glutes, Thu full body,
