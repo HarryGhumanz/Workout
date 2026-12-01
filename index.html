@@ -172,6 +172,8 @@
     transition:background .15s ease;
   }
   .ghost-btn:active{ background:var(--surface-2); }
+  a.ghost-btn{ display:inline-flex; align-items:center; text-decoration:none; }
+  .progress-link{ border-color:var(--accent); color:var(--accent); font-weight:700; }
 
   /* ---------- Day tabs (sticky) ---------- */
   .weekbar{ position:-webkit-sticky; position:sticky; top:0; z-index:20; margin-top:16px;
@@ -336,6 +338,153 @@
   .finish-banner .next-link{ color:var(--accent); font-weight:700; }
   .foot-note{ color:var(--ink-faint); font-size:.89rem; padding:14px 0 30px; }
 
+  /* ---------- Female plan accent ---------- */
+  body[data-gender="female"]{
+    --accent:#f2a3b8;
+    --accent-soft:rgba(242,163,184,.14);
+    --done:#f2a3b8;
+    --done-soft:rgba(242,163,184,.14);
+  }
+
+  /* ---------- Profile bar (plan switch, nickname, view) ---------- */
+  .profile-bar{ padding-top:16px; }
+  .profile-card{ padding:14px 18px; }
+  .profile-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+  .profile-row + .profile-row{ margin-top:10px; }
+  .plan-seg .seg-btn{ padding:8px 22px; }
+  .nick-line{ display:inline-flex; align-items:center; gap:8px; color:var(--ink-soft); font-size:.95rem; flex-wrap:wrap; }
+  .nick-line b{ color:var(--ink); font-size:1.02rem; }
+  .nick-avatar{
+    width:30px; height:30px; border-radius:50%; flex:none;
+    background:var(--accent); color:var(--accent-ink);
+    display:inline-flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:.95rem; text-transform:uppercase;
+  }
+  .link-btn{ border:0; background:transparent; color:var(--accent); font-weight:700; font-size:.9rem; padding:6px 4px; min-height:44px; text-decoration:underline; text-underline-offset:3px; }
+  .view-seg .seg-btn{ padding:8px 20px; }
+
+  /* ---------- Female settings ---------- */
+  .female-panel{ padding-top:14px; }
+  .female-card{ padding:16px 18px; }
+  .female-card h3{ margin:0 0 2px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.4rem; text-transform:uppercase; letter-spacing:.04em; }
+  .female-card .fc-sub{ margin:0 0 12px; color:var(--ink-soft); font-size:.94rem; }
+  .fc-group{ margin-top:14px; }
+  .fc-group:first-of-type{ margin-top:4px; }
+  .fc-label{ display:block; font-size:.76rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:7px; }
+  .fc-note{ margin:10px 0 0; color:var(--ink-soft); font-size:.94rem; }
+  .fc-note strong{ color:var(--ink); }
+
+  .fc-principles{ margin:0 0 4px; color:var(--accent); font-weight:700; font-size:.92rem; letter-spacing:.02em; }
+  .level-seg{ flex-wrap:wrap; }
+  .level-seg .seg-btn{ flex:1 1 auto; }
+  @media (max-width:520px){ .level-seg .seg-btn{ flex:1 1 40%; } }
+
+  /* ---------- Logs view ---------- */
+  .logs-wrap{ padding-top:16px; }
+  .logs-card{ padding:18px; }
+  .logs-card h2{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.9rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
+  .logs-card h2 .logs-nick{ color:var(--accent); }
+  .logs-sub{ margin:6px 0 0; color:var(--ink-soft); font-size:.95rem; }
+  .stat-row{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:16px; }
+  .stat-tile{ background:var(--tile); border:1px solid var(--line); border-radius:12px; padding:12px 10px; text-align:center; }
+  .stat-tile .stat-num{ display:block; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.7rem; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .stat-tile .stat-lab{ display:block; margin-top:5px; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); }
+  .chart-head{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-top:20px; }
+  .chart-head h3{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.3rem; text-transform:uppercase; letter-spacing:.04em; }
+  .legend{ display:inline-flex; gap:14px; font-size:.85rem; color:var(--ink-soft); }
+  .legend .sw{ display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+  .chart-box{ margin-top:10px; background:var(--tile); border:1px solid var(--line); border-radius:12px; padding:12px 8px 6px; }
+  .chart-box svg{ display:block; width:100%; height:auto; }
+  .logs-empty{ margin:16px 0 4px; color:var(--ink-soft); }
+  .log-list{ margin-top:8px; }
+  .log-row{ display:flex; gap:12px; align-items:center; padding:12px 0; border-top:1px solid var(--line); }
+  .log-date{ flex:none; width:52px; text-align:center; }
+  .log-date .d-num{ display:block; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.5rem; line-height:1; }
+  .log-date .d-mon{ display:block; font-size:.7rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-faint); margin-top:2px; }
+  .log-main{ flex:1; min-width:0; }
+  .log-title{ font-weight:700; font-size:1rem; line-height:1.25; }
+  .log-title .log-nick-badge{ display:inline-block; vertical-align:2px; margin-left:7px; padding:1px 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-size:.7rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; }
+  .log-meta{ color:var(--ink-soft); font-size:.88rem; margin-top:1px; }
+  .log-pct{ flex:none; text-align:right; }
+  .log-pct .p-num{ display:block; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.35rem; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .log-pct .p-lab{ display:block; font-size:.72rem; color:var(--ink-faint); margin-top:3px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .log-bar{ height:6px; border-radius:999px; background:var(--surface-2); overflow:hidden; margin-top:7px; }
+  .log-bar i{ display:block; height:100%; background:var(--accent); border-radius:999px; }
+
+  /* ---------- Nickname overlay ---------- */
+  .nick-overlay{
+    position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
+    background:rgba(3,7,14,.78); padding:20px;
+  }
+  .nick-overlay[hidden]{ display:none; }
+  .nick-card{ width:100%; max-width:420px; padding:24px 22px; }
+  .nick-card h2{ margin:0 0 6px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.8rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
+  .nick-card p{ margin:0 0 16px; color:var(--ink-soft); font-size:.97rem; }
+  .nick-card label{ display:block; font-size:.76rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:7px; }
+  .nick-input{
+    width:100%; font:inherit; font-size:1.1rem; font-weight:600; color:var(--ink);
+    background:var(--surface-2); border:1px solid var(--line); border-radius:12px;
+    padding:12px 14px; margin-bottom:14px;
+  }
+  .nick-input:focus{ outline:3px solid var(--accent); outline-offset:1px; }
+  .nick-save{ width:100%; }
+  .nick-hint{ margin:10px 0 0; color:var(--ink-faint); font-size:.85rem; text-align:center; }
+
+  /* ---------- Fitness Journey (in Logs) ---------- */
+  .journey-head{ margin-top:22px; }
+  .journey-head h3{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.3rem; text-transform:uppercase; letter-spacing:.04em; }
+  .journey-sub{ margin:4px 0 0; color:var(--ink-soft); font-size:.92rem; }
+  .journey-stages{ margin-top:12px; display:grid; grid-template-columns:1fr; gap:10px; }
+  .journey-stage{
+    display:flex; gap:13px; align-items:flex-start;
+    background:var(--tile); border:1px solid var(--line); border-radius:12px; padding:13px 14px;
+    opacity:.55;
+  }
+  .journey-stage .j-badge{
+    flex:none; width:34px; height:34px; border-radius:50%;
+    border:2px solid var(--ink-faint); color:var(--ink-faint);
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.05rem; line-height:1;
+  }
+  .journey-stage .j-body{ flex:1; min-width:0; }
+  .journey-stage h4{ margin:0; font-size:1.05rem; line-height:1.2; }
+  .journey-stage h4 .j-weeks{ color:var(--accent); font-size:.82rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; margin-left:8px; white-space:nowrap; }
+  .journey-stage p{ margin:3px 0 0; color:var(--ink-soft); font-size:.9rem; }
+  .journey-stage .j-state{
+    flex:none; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    padding:3px 9px; border-radius:999px; border:1px solid var(--line); color:var(--ink-faint); white-space:nowrap; margin-top:2px;
+  }
+  .journey-stage.reached{ opacity:1; }
+  .journey-stage.reached .j-badge{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  .journey-stage.reached .j-state{ color:var(--accent); border-color:var(--accent); }
+  .journey-stage.current{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), 0 10px 26px -18px rgba(0,0,0,.8); }
+  .journey-stage.current .j-state{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  .stat-row-4{ grid-template-columns:repeat(4, 1fr); }
+  @media (max-width:560px){ .stat-row-4{ grid-template-columns:repeat(2, 1fr); } }
+
+  /* ---------- Progress photos (in Logs) ---------- */
+  .photos-head{ margin-top:22px; }
+  .photos-head h3{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.3rem; text-transform:uppercase; letter-spacing:.04em; }
+  .photos-sub{ margin:4px 0 0; color:var(--ink-soft); font-size:.92rem; }
+  .photos-actions{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; }
+  .photos-status{ color:var(--accent); font-size:.9rem; font-weight:600; }
+  .photos-status:empty{ display:none; }
+  .photo-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:14px; }
+  @media (max-width:560px){ .photo-grid{ grid-template-columns:repeat(2, 1fr); } }
+  .photo-item{ background:var(--tile); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .photo-item img{ display:block; width:100%; height:170px; object-fit:cover; background:var(--surface-2); }
+  @media (max-width:560px){ .photo-item img{ height:150px; } }
+  .photo-meta{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; }
+  .photo-date{ font-size:.85rem; font-weight:700; white-space:nowrap; }
+  .photo-del{ border:1px solid var(--line); background:var(--surface); color:var(--ink-soft); border-radius:999px; padding:4px 11px; font-size:.8rem; font-weight:600; min-height:36px; }
+
+  /* ---------- Backup & restore (in Logs) ---------- */
+  .backup-row{ margin-top:20px; border-top:1px solid var(--line); padding-top:16px; }
+  .backup-row h3{ margin:0 0 4px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.3rem; text-transform:uppercase; letter-spacing:.04em; }
+  .backup-row p{ margin:0 0 12px; color:var(--ink-soft); font-size:.92rem; }
+  .backup-actions{ display:flex; flex-wrap:wrap; gap:8px; }
+  .backup-status{ margin:10px 0 0; color:var(--accent); font-size:.9rem; font-weight:600; }
+  .backup-status:empty{ display:none; }
   @media (prefers-reduced-motion: reduce){
     .progress-fill, .day-btn, .seg-btn, .set-row, .set-row .box, button{ transition:none; }
     button:active{ transform:none; }
@@ -352,13 +501,56 @@
       <p class="tagline">Four days a week.</p>
       <div class="hero-chips">
         <span class="today-line"><span class="dot" aria-hidden="true"></span><span id="todayLine">Today</span></span>
-        <span class="hero-chip">Mon · Wed · Fri · Sat</span>
+        <span class="hero-chip" id="heroDaysChip">Mon · Wed · Fri · Sat</span>
       </div>
     </div>
   </div>
 </header>
+<section class="wrap profile-bar" aria-label="Your plan and profile">
+  <div class="panel profile-card">
+    <div class="profile-row">
+      <div class="seg plan-seg" role="group" aria-label="Choose the plan for this phone">
+        <button type="button" class="seg-btn" id="planMaleBtn" aria-pressed="true">Male</button>
+        <button type="button" class="seg-btn" id="planFemaleBtn" aria-pressed="false">Female</button>
+      </div>
+      <div class="seg view-seg" role="group" aria-label="Switch between workout and logs">
+        <button type="button" class="seg-btn" id="viewWorkoutBtn" aria-pressed="true">Workout</button>
+        <button type="button" class="seg-btn" id="viewLogsBtn" aria-pressed="false">Logs</button>
+      </div>
+    </div>
+    <div class="profile-row">
+      <span class="nick-line"><span class="nick-avatar" id="nickAvatar" aria-hidden="true">?</span><span>Training as <b id="nickName">…</b> on this phone</span><button type="button" class="link-btn" id="nickChangeBtn">Change name</button></span>
+    </div>
+  </div>
+</section>
 
-<section class="wrap week-switch" aria-label="Choose your week">
+<section class="wrap female-panel" id="femalePanel" aria-label="Her plan settings" hidden>
+  <div class="panel female-card">
+    <h3>Her 4-day plan</h3>
+    <p class="fc-sub">Four days a week, built for a working week. Set where she is training and how hard she wants to go — the day rebuilds itself around both.</p>
+    <p class="fc-principles">Start slow · Form first · Listen to your body · Stay consistent</p>
+    <div class="fc-group">
+      <span class="fc-label" id="placeLabel">Training at</span>
+      <div class="seg" role="group" aria-labelledby="placeLabel">
+        <button type="button" class="seg-btn" id="placeGymBtn" aria-pressed="true">Gym</button>
+        <button type="button" class="seg-btn" id="placeHomeBtn" aria-pressed="false">Home</button>
+      </div>
+    </div>
+    <div class="fc-group">
+      <span class="fc-label" id="levelLabel">Intensity — a gentle starter ramp, tap up when ready</span>
+      <div class="seg level-seg" role="group" aria-labelledby="levelLabel">
+        <button type="button" class="seg-btn" id="level1Btn" aria-pressed="true">1 · Foundation</button>
+        <button type="button" class="seg-btn" id="level2Btn" aria-pressed="false">2 · Building</button>
+        <button type="button" class="seg-btn" id="level3Btn" aria-pressed="false">3 · Progressing</button>
+        <button type="button" class="seg-btn" id="level4Btn" aria-pressed="false">4 · Confident</button>
+      </div>
+      <p class="fc-note" id="levelDesc"></p>
+      <p class="fc-note">A gentle ramp, not a rule: most people feel ready to step up about every week or two — Week 1 Foundation, Week 2 Building, Week 3 Progressing, Week 4 and beyond Confident. Nothing here moves on its own; she taps up only when she feels ready.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap week-switch" id="weekSwitchSection" aria-label="Choose your week">
   <div class="panel week-card">
     <div class="ws-row">
       <div class="seg" role="group" aria-label="Week selection">
@@ -392,9 +584,8 @@
     <h2><span class="day-name" id="dayName">Monday</span> · <span id="muscleName">Chest &amp; Triceps</span></h2>
     <p class="day-meta" id="dayMeta">8 exercises · 26 sets · tick each set as you finish it</p>
     <div class="day-actions">
-      <button type="button" class="ghost-btn" id="resetDayBtn">Reset day</button>
       <button type="button" class="ghost-btn" id="todayBtn">Jump to today</button>
-      <span class="save-note">Ticks save on this device as you go.</span>
+      <span class="save-note">Ticks save on this device as you go. At midnight the day banks itself into Logs and starts fresh.</span>
     </div>
   </section>
 
@@ -418,8 +609,64 @@
       <article class="card"><div class="ex-media"><img class="ex-img" src="data:image/webp;base64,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" alt="Photo of a man performing Overhead Dumbbell Extension" loading="lazy" /></div><div class="info-bar"><img class="mm-img" src="data:image/webp;base64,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" alt="" loading="lazy" /><span class="info-divider" aria-hidden="true"></span><div class="mm-text"><span class="mm-tag">Main muscle</span><span class="mm-primary">Triceps</span></div><span class="ex-count">0/3 sets</span></div><div class="card-body"><div class="card-head"><span class="ex-num" aria-hidden="true">8</span><div><h3 class="ex-name">Overhead Dumbbell Extension</h3><p class="ex-spec"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 9.5h2v5H2zM5 7h2.6v10H5zM16.4 7H19v10h-2.6zM20 9.5h2v5h-2zM7.6 11h8.8v2H7.6z"/></svg><span>3 sets · 15, 12, 10 reps</span></p></div></div><div class="sets"><button type="button" class="set-row" aria-pressed="false" aria-label="Overhead Dumbbell Extension, set 1 of 3, 15 reps — mark completed"><span class="box" aria-hidden="true">✓</span><span class="set-name">Set 1</span><span class="set-reps"><b>15</b> reps</span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="set-row" aria-pressed="false" aria-label="Overhead Dumbbell Extension, set 2 of 3, 12 reps — mark completed"><span class="box" aria-hidden="true">✓</span><span class="set-name">Set 2</span><span class="set-reps"><b>12</b> reps</span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="set-row" aria-pressed="false" aria-label="Overhead Dumbbell Extension, set 3 of 3, 10 reps — mark completed"><span class="box" aria-hidden="true">✓</span><span class="set-name">Set 3</span><span class="set-reps"><b>10</b> reps</span><span class="chev" aria-hidden="true">›</span></button></div></div></article>
     </section>
 
-  <p class="foot-note">Your ticks are saved on this device as you go, for each week and each day separately. Leave for music or messages and come back: your progress is still here when you return. Use Reset day when you want to start a day over.</p>
+  <p class="foot-note">Your ticks are saved on this device as you go, for each plan and each day separately. Leave for music or messages and come back: your progress is still here when you return. When the clock rolls past midnight, the finished day is banked into your Logs automatically — dated to the day you did it — and the ticks clear for a fresh start. Nothing to tap, nothing to remember.</p>
 </main>
+<section class="wrap logs-wrap" id="logsView" aria-label="Workout logs" hidden>
+  <div class="panel logs-card">
+    <h2>Logs · <span class="logs-nick" id="logsNick">…</span></h2>
+    <p class="logs-sub" id="logsSub">Every finished day on this phone is banked here on its own at midnight, under this phone's nickname — no buttons to tap.</p>
+    <div class="journey-head">
+      <h3>Your Fitness Journey</h3>
+      <p class="journey-sub" id="journeySub">Milestones unlock on their own as this phone's banked sessions build up, week by week.</p>
+    </div>
+    <div class="journey-stages" id="journeyStages"></div>
+    <div class="stat-row stat-row-4">
+      <div class="stat-tile"><span class="stat-num" id="statSessions">0</span><span class="stat-lab">Total workouts</span></div>
+      <div class="stat-tile"><span class="stat-num" id="statSets">0</span><span class="stat-lab">Sets completed</span></div>
+      <div class="stat-tile"><span class="stat-num" id="statStreak">0</span><span class="stat-lab">Day streak</span></div>
+      <div class="stat-tile"><span class="stat-num" id="statStages">0 of 5</span><span class="stat-lab">Stages reached</span></div>
+    </div>
+    <div class="photos-head">
+      <h3>Progress Photos</h3>
+      <p class="photos-sub">Your own before-and-after timeline, kept only on this phone — nothing is uploaded anywhere. Add a photo now and then, and watch the weeks change you.</p>
+    </div>
+    <div class="photos-actions">
+      <label class="primary-btn" for="photoInput" style="display:inline-flex; align-items:center;">Add a progress photo</label>
+      <input type="file" id="photoInput" accept="image/*" hidden />
+      <span class="photos-status" id="photoStatus" aria-live="polite"></span>
+    </div>
+    <div class="photo-grid" id="photoGrid"></div>
+    <p class="logs-empty" id="photosEmpty">No progress photos yet — your first one starts the timeline.</p>
+    <div class="chart-head">
+      <h3>Recent sessions</h3>
+      <span class="legend"><span><span class="sw" style="background:#f0b73f"></span>Male plan</span><span><span class="sw" style="background:#f2a3b8"></span>Female plan</span></span>
+    </div>
+    <div class="chart-box" id="chartBox"></div>
+    <p class="logs-empty" id="logsEmpty">Nothing banked yet. Tick off a day's sets and, when the clock rolls past midnight, that day lands here by itself, dated to the day it was done.</p>
+    <div class="log-list" id="logList"></div>
+    <div class="backup-row">
+      <h3>Keep a copy</h3>
+      <p>Back up this phone's nickname, settings, current ticks and every banked session into one small file — or restore from a backup file on this phone.</p>
+      <div class="backup-actions">
+        <button type="button" class="primary-btn" id="backupBtn">Back up my logs</button>
+        <label class="ghost-btn" for="restoreInput" style="display:inline-flex; align-items:center;">Restore from backup</label>
+        <input type="file" id="restoreInput" accept=".json,application/json" hidden />
+      </div>
+      <p class="backup-status" id="backupStatus" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<div class="nick-overlay" id="nickOverlay" hidden>
+  <div class="panel nick-card" role="dialog" aria-modal="true" aria-labelledby="nickTitle">
+    <h2 id="nickTitle">Who's training on this phone?</h2>
+    <p>One nickname for this phone. It is stamped on every session this phone banks into the Logs, so each family member's history stays separate.</p>
+    <label for="nickInput">Nickname</label>
+    <input class="nick-input" id="nickInput" type="text" maxlength="24" autocomplete="off" placeholder="e.g. Harry" />
+    <button type="button" class="primary-btn nick-save" id="nickSaveBtn">Save my nickname</button>
+    <p class="nick-hint">Asked once — this phone remembers it from then on.</p>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -541,7 +788,41 @@
     "Standing Calf Raise Machine": { pl:"Calves", sl:"" },
     "Romanian Deadlifts": { pl:"Hamstrings", sl:"Glutes · Lower back" },
     "Walking Lunges": { pl:"Quadriceps (front thighs)", sl:"Glutes · Hamstrings" },
-    "Seated Calf Raises": { pl:"Calves", sl:"" }
+    "Seated Calf Raises": { pl:"Calves", sl:"" },
+    "Machine Chest Press": { pl:"Chest", sl:"Front shoulders · Triceps" },
+    "Wall Push-Ups": { pl:"Chest", sl:"Triceps · Shoulders" },
+    "Push-Ups": { pl:"Chest", sl:"Triceps · Front shoulders" },
+    "Decline Push-Ups": { pl:"Chest (upper)", sl:"Triceps" },
+    "Bent-Over Dumbbell Rows": { pl:"Back (lats)", sl:"Biceps" },
+    "Dumbbell Shoulder Press": { pl:"Shoulders", sl:"Triceps" },
+    "Pike Push-Ups": { pl:"Shoulders", sl:"Triceps · Chest" },
+    "Bench Dips": { pl:"Triceps", sl:"Chest · Shoulders" },
+    "Dumbbell Curls": { pl:"Biceps", sl:"Forearms" },
+    "Bodyweight Squats": { pl:"Quadriceps (front thighs)", sl:"Glutes" },
+    "Goblet Squats": { pl:"Quadriceps (front thighs)", sl:"Glutes · Core" },
+    "Bulgarian Split Squats": { pl:"Quadriceps (front thighs)", sl:"Glutes" },
+    "Split Squats": { pl:"Quadriceps (front thighs)", sl:"Glutes" },
+    "Sumo Squats": { pl:"Glutes & inner thighs", sl:"Quadriceps" },
+    "Glute Bridges": { pl:"Glutes", sl:"Hamstrings · Core" },
+    "Single-Leg Glute Bridges": { pl:"Glutes", sl:"Hamstrings" },
+    "Hip Thrusts": { pl:"Glutes", sl:"Hamstrings" },
+    "Barbell Hip Thrusts": { pl:"Glutes", sl:"Hamstrings" },
+    "Single-Leg Hip Thrusts": { pl:"Glutes", sl:"Hamstrings" },
+    "Dumbbell Romanian Deadlifts": { pl:"Hamstrings", sl:"Glutes · Lower back" },
+    "Single-Leg Romanian Deadlifts": { pl:"Hamstrings", sl:"Glutes" },
+    "Reverse Lunges": { pl:"Quadriceps (front thighs)", sl:"Glutes · Hamstrings" },
+    "Cable Kickbacks": { pl:"Glutes", sl:"Hamstrings" },
+    "Hip Abductor Machine": { pl:"Glutes (outer)", sl:"Hips" },
+    "Donkey Kicks": { pl:"Glutes", sl:"Core" },
+    "Fire Hydrants": { pl:"Glutes (outer)", sl:"Hips · Core" },
+    "Standing Kickbacks": { pl:"Glutes", sl:"Hamstrings" },
+    "Crunches": { pl:"Abs", sl:"" },
+    "Bicycle Crunches": { pl:"Abs & obliques", sl:"Hip flexors" },
+    "Dead Bugs": { pl:"Core (deep abs)", sl:"" },
+    "Russian Twists": { pl:"Obliques", sl:"Abs" },
+    "Mountain Climbers": { pl:"Core", sl:"Shoulders" },
+    "Plank Hold": { pl:"Core (deep abs)", sl:"Shoulders" },
+    "Treadmill — Incline Walk": { pl:"Cardio & endurance", sl:"Calves · Glutes" }
   };
 
   /* Real, already-published anatomy images, one per exact exercise,
@@ -598,7 +879,10 @@
     "Standing Calf Raise Machine": "exercises/impact-standing-calf-raise.jpg",
     "Romanian Deadlifts": "exercises/impact-romanian-deadlift.webp",
     "Walking Lunges": "exercises/impact-walking-lunges.png",
-    "Seated Calf Raises": "exercises/impact-seated-calf-raise.png"
+    "Seated Calf Raises": "exercises/impact-seated-calf-raise.png",
+    "Dumbbell Romanian Deadlifts": "exercises/impact-romanian-deadlift.webp",
+    "Bicycle Crunches": "exercises/impact-bicycle-crunch.png",
+    "Russian Twists": "exercises/impact-russian-twist.webp"
   };
 
   /* The info bar that sits under each exercise photo: the published
@@ -682,7 +966,170 @@
     ]}
   ];
 
-  var PLANS = { main: PLAN, alt: ALT_PLAN };
+  /* ---------- This phone's profile ----------
+     One profile per phone, remembered on this device only: the
+     nickname (asked once, on first open), which plan this phone
+     follows — Male or Female — and, for her plan, where she trains
+     (gym or home) and her intensity level. There is no switching
+     between people: each family member's own phone keeps its own
+     nickname, its own plan and its own logs. */
+  var PROFILE_KEY = "ghumanz-profile-v1";
+  var profile = { nickname: "", gender: "male", maleWeek: "main", place: "gym", level: 1 };
+  function saveProfile(){
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) { /* storage unavailable */ }
+  }
+  (function loadProfile(){
+    try {
+      var raw = localStorage.getItem(PROFILE_KEY);
+      if (!raw) return;
+      var p = JSON.parse(raw);
+      if (!p || typeof p !== "object") return;
+      if (typeof p.nickname === "string") profile.nickname = p.nickname;
+      if (p.gender === "female" || p.gender === "male") profile.gender = p.gender;
+      if (p.maleWeek === "alt" || p.maleWeek === "main") profile.maleWeek = p.maleWeek;
+      if (p.place === "home" || p.place === "gym") profile.place = p.place;
+      if (p.level === 2 || p.level === 3 || p.level === 4) profile.level = p.level;
+    } catch (e) { /* a damaged profile simply starts fresh */ }
+  })();
+
+  /* ---------- Treadmill finisher (both plans, every day) ---------- */
+  function treadmillMale(){
+    return { group: "Treadmill Finisher", name: "Treadmill — Incline Walk", reps: [5, 12, 3], unit: "min",
+      spec: "5 min easy warm-up · 12 min at 8–10% incline · 3 min cool-down", img: null };
+  }
+  function treadmillFemale(){
+    if (profile.level === 1) return { group: "Treadmill Finisher", name: "Treadmill — Incline Walk", reps: [5, 8, 3], unit: "min",
+      spec: "5 min easy warm-up · 8 min gentle walk at 4% incline · 3 min cool-down", img: null };
+    if (profile.level === 2) return { group: "Treadmill Finisher", name: "Treadmill — Incline Walk", reps: [5, 12, 3], unit: "min",
+      spec: "5 min easy warm-up · 12 min at 8% incline · 3 min cool-down", img: null };
+    if (profile.level === 3) return { group: "Treadmill Finisher", name: "Treadmill — Incline Walk", reps: [5, 15, 3], unit: "min",
+      spec: "5 min easy warm-up · 15 min intervals at 10–12% incline · 3 min cool-down", img: null };
+    return { group: "Treadmill Finisher", name: "Treadmill — Incline Walk", reps: [5, 18, 3], unit: "min",
+      spec: "5 min easy warm-up · 18 min intervals at 12% incline · 3 min cool-down", img: null };
+  }
+  PLAN.forEach(function(d){ d.exercises.push(treadmillMale()); });
+  ALT_PLAN.forEach(function(d){ d.exercises.push(treadmillMale()); });
+
+  /* ---------- Her plan: four days for a working week ----------
+     Mon upper body, Tue lower body & glutes, Thu full body,
+     Sat glutes, core & cardio. Every exercise slot carries a gym
+     version and a home version, each in three levels: raising the
+     intensity swaps in the next-level version of the same movement
+     (bodyweight squat -> goblet squat -> barbell squat, and so on)
+     and firms up the reps. Set counts stay the same across levels,
+     so ticks already placed keep their meaning when the level or
+     the place changes. A photo is used only where a real one of
+     that exact movement already lives in the assets folder. */
+  var FEMALE_DAYS = [
+    { day: "Monday", short: "Mon", weekday: 1, muscle: "Upper Body", muscleShort: "Upper", slots: [
+      { g: "Chest",
+        gym:  [["Machine Chest Press", [12,12,10], null], ["Incline Dumbbell Press", [12,10,10], "exercises/photo-incline-dumbbell-press.jpg"], ["Flat Bench Barbell Press", [10,8,8], "exercises/photo-flat-bench-press.jpg"]],
+        home: [["Wall Push-Ups", [12,12,12], null], ["Push-Ups", [10,8,8], null], ["Decline Push-Ups", [10,8,6], null]] },
+      { g: "Back",
+        gym:  [["Lat Machine Pulldowns — to the Front", [12,12,10], "exercises/photo-lat-pulldown.jpg"], ["Seated Cable Rows", [12,10,10], "exercises/photo-seated-cable-row.jpg"], ["Bent-Over Barbell Rows", [10,10,8], "exercises/photo-bent-over-barbell-row.jpg"]],
+        home: [["One-Arm Dumbbell Rows", [12,12,10], "exercises/photo-one-arm-dumbbell-row.jpg"], ["One-Arm Dumbbell Rows", [12,10,10], "exercises/photo-one-arm-dumbbell-row.jpg"], ["Bent-Over Dumbbell Rows", [10,10,8], null]] },
+      { g: "Shoulders",
+        gym:  [["Seated Machine Shoulder Press", [12,12,10], "exercises/photo-machine-shoulder-press.jpg"], ["Seated Dumbbell Press", [12,10,10], "exercises/photo-seated-dumbbell-press.jpg"], ["Seated Dumbbell Press", [10,8,8], "exercises/photo-seated-dumbbell-press.jpg"]],
+        home: [["Dumbbell Shoulder Press", [12,12,10], "exercises/photo-seated-dumbbell-press.jpg"], ["Dumbbell Shoulder Press", [12,10,10], "exercises/photo-seated-dumbbell-press.jpg"], ["Pike Push-Ups", [10,8,8], null]] },
+      { g: "Shoulders",
+        gym:  [["Standing Side Laterals", [12,12,10], "exercises/photo-side-lateral-raise.jpg"], ["Standing Side Laterals", [14,12,12], "exercises/photo-side-lateral-raise.jpg"], ["Standing Side Laterals", [15,12,12], "exercises/photo-side-lateral-raise.jpg"]],
+        home: [["Standing Side Laterals", [12,12,10], "exercises/photo-side-lateral-raise.jpg"], ["Standing Side Laterals", [14,12,12], "exercises/photo-side-lateral-raise.jpg"], ["Standing Side Laterals", [15,12,12], "exercises/photo-side-lateral-raise.jpg"]] },
+      { g: "Arms",
+        gym:  [["Pushdowns", [12,12,10], "exercises/photo-triceps-pushdown.jpg"], ["Overhead Cable Extensions (Rope)", [12,10,10], "exercises/photo-overhead-cable-extension.jpg"], ["Tricep Dips", [10,10,8], "exercises/photo-tricep-dips.jpg"]],
+        home: [["Dumbbell Kickbacks", [12,12,10], "exercises/photo-dumbbell-kickback.jpg"], ["Overhead Dumbbell Extension", [12,10,10], "exercises/photo-overhead-dumbbell-extension.jpg"], ["Bench Dips", [12,10,10], null]] },
+      { g: "Arms",
+        gym:  [["Biceps Curl on Machine", [12,12,10], "exercises/photo-machine-biceps-curl.jpg"], ["Standing EZ-Bar Curl (Top Grip)", [12,10,10], "exercises/photo-ez-bar-curl.jpg"], ["Incline Dumbbell Curls", [10,10,8], "exercises/photo-incline-dumbbell-curl.jpg"]],
+        home: [["Dumbbell Curls", [12,12,10], null], ["Hammer Curls", [12,10,10], "exercises/photo-hammer-curls.jpg"], ["Concentration Curls", [10,10,8], "exercises/photo-concentration-curls.jpg"]] }
+    ]},
+    { day: "Tuesday", short: "Tue", weekday: 2, muscle: "Lower Body & Glutes", muscleShort: "Lower+Glutes", slots: [
+      { g: "Legs",
+        gym:  [["Leg Press", [12,12,10], "exercises/photo-leg-press.jpg"], ["Hack Squat Machine", [12,10,10], "exercises/photo-hack-squat.jpg"], ["Squats", [10,8,8], "exercises/photo-squat.jpg"]],
+        home: [["Bodyweight Squats", [15,15,12], null], ["Goblet Squats", [12,12,10], null], ["Bulgarian Split Squats", [10,10,8], null]] },
+      { g: "Glutes & Hamstrings",
+        gym:  [["Leg Curls for Hamstrings", [12,12,10], "exercises/photo-leg-curl.jpg"], ["Seated Leg Curls", [12,10,10], "exercises/photo-seated-leg-curl.jpg"], ["Romanian Deadlifts", [10,10,8], null]],
+        home: [["Glute Bridges", [15,15,12], null], ["Single-Leg Glute Bridges", [12,12,10], null], ["Dumbbell Romanian Deadlifts", [12,10,10], null]] },
+      { g: "Legs",
+        gym:  [["Leg Extensions", [12,12,10], "exercises/photo-leg-extension.jpg"], ["Walking Lunges", [12,10,10], null], ["Walking Lunges", [14,12,10], null]],
+        home: [["Reverse Lunges", [12,12,10], null], ["Walking Lunges", [12,10,10], null], ["Walking Lunges", [14,12,12], null]] },
+      { g: "Glutes",
+        gym:  [["Cable Kickbacks", [12,12,10], null], ["Hip Abductor Machine", [12,12,10], null], ["Barbell Hip Thrusts", [10,10,8], null]],
+        home: [["Donkey Kicks", [12,12,10], null], ["Fire Hydrants", [12,12,10], null], ["Hip Thrusts", [12,10,10], null]] },
+      { g: "Calves",
+        gym:  [["Standing Calf Raise Machine", [15,15,12], "exercises/photo-standing-calf-raise-machine.jpg"], ["Standing Calf Raise Machine", [18,15,15], "exercises/photo-standing-calf-raise-machine.jpg"], ["Standing Calf Raise Machine", [18,18,15], "exercises/photo-standing-calf-raise-machine.jpg"]],
+        home: [["Standing Calf Raises", [15,15,12], null], ["Standing Calf Raises", [18,15,15], null], ["Standing Calf Raises", [18,18,15], null]] },
+      { g: "Core",
+        gym:  [["Cable Crunches", [15,12,10], "exercises/photo-cable-crunch.jpg"], ["Cable Crunches", [15,12,12], "exercises/photo-cable-crunch.jpg"], ["Cable Crunches", [15,15,12], "exercises/photo-cable-crunch.jpg"]],
+        home: [["Crunches", [15,15,12], null], ["Bicycle Crunches", [16,16,14], null], ["Bicycle Crunches", [20,18,16], null]] }
+    ]},
+    { day: "Thursday", short: "Thu", weekday: 4, muscle: "Full Body", muscleShort: "Full Body", slots: [
+      { g: "Posterior Chain",
+        gym:  [["Back Hyperextensions", [12,12,10], "exercises/photo-back-hyperextension.jpg"], ["Romanian Deadlifts", [12,10,10], null], ["Romanian Deadlifts", [10,8,8], null]],
+        home: [["Glute Bridges", [15,15,15], null], ["Dumbbell Romanian Deadlifts", [12,12,10], null], ["Single-Leg Romanian Deadlifts", [10,10,8], null]] },
+      { g: "Chest",
+        gym:  [["Machine Fly (Pec Deck)", [12,12,10], "exercises/photo-machine-fly.jpg"], ["Incline Dumbbell Flies", [12,10,10], "exercises/photo-incline-dumbbell-fly.jpg"], ["Cable Crossovers", [12,10,10], "exercises/photo-cable-crossover.jpg"]],
+        home: [["Wall Push-Ups", [15,12,12], null], ["Push-Ups", [12,10,8], null], ["Push-Ups", [15,12,10], null]] },
+      { g: "Back",
+        gym:  [["Plate-Loaded Horizontal Row Machine", [12,12,10], "exercises/photo-plate-loaded-row.jpg"], ["One-Arm Dumbbell Rows", [12,10,10], "exercises/photo-one-arm-dumbbell-row.jpg"], ["Bent-Over Barbell Rows", [10,8,8], "exercises/photo-bent-over-barbell-row.jpg"]],
+        home: [["One-Arm Dumbbell Rows", [12,12,10], "exercises/photo-one-arm-dumbbell-row.jpg"], ["Bent-Over Dumbbell Rows", [12,10,10], null], ["Bent-Over Dumbbell Rows", [10,10,8], null]] },
+      { g: "Legs",
+        gym:  [["Leg Extensions", [12,12,10], "exercises/photo-leg-extension.jpg"], ["Hack Squat Machine", [12,10,10], "exercises/photo-hack-squat.jpg"], ["Squats", [10,10,8], "exercises/photo-squat.jpg"]],
+        home: [["Bodyweight Squats", [15,15,12], null], ["Goblet Squats", [12,10,10], null], ["Split Squats", [10,10,8], null]] },
+      { g: "Shoulders",
+        gym:  [["Dumbbell Front Raises", [12,12,10], "exercises/photo-dumbbell-front-raise.jpg"], ["Face Pulls", [12,12,10], "exercises/photo-face-pulls.jpg"], ["Upright Rows with Barbell", [12,10,10], "exercises/photo-barbell-upright-row.jpg"]],
+        home: [["Dumbbell Front Raises", [12,12,10], "exercises/photo-dumbbell-front-raise.jpg"], ["Standing Side Laterals", [12,12,10], "exercises/photo-side-lateral-raise.jpg"], ["Pike Push-Ups", [10,8,8], null]] },
+      { g: "Core",
+        gym:  [["Seated Ab Crunch Machine", [20,20,20], "exercises/photo-ab-crunch-machine.jpg"], ["Decline Crunches", [15,15,12], "exercises/photo-decline-crunch.jpg"], ["Captain's Chair Knee Raises", [12,12,10], "exercises/photo-captains-chair-knee-raise.jpg"]],
+        home: [["Dead Bugs", [12,12,10], null], ["Russian Twists", [16,16,14], null], ["Mountain Climbers", [20,20,16], null]] }
+    ]},
+    { day: "Saturday", short: "Sat", weekday: 6, muscle: "Glutes, Core & Cardio", muscleShort: "Glutes+Core", slots: [
+      { g: "Glutes",
+        gym:  [["Glute Bridges", [15,15,12], null], ["Barbell Hip Thrusts", [12,10,10], null], ["Barbell Hip Thrusts", [10,8,8], null]],
+        home: [["Glute Bridges", [15,15,12], null], ["Hip Thrusts", [15,12,12], null], ["Single-Leg Hip Thrusts", [10,10,8], null]] },
+      { g: "Glutes",
+        gym:  [["Leg Press", [12,12,10], "exercises/photo-leg-press.jpg"], ["Hack Squat Machine", [12,10,10], "exercises/photo-hack-squat.jpg"], ["Squats", [12,10,8], "exercises/photo-squat.jpg"]],
+        home: [["Bodyweight Squats", [15,15,12], null], ["Sumo Squats", [15,12,12], null], ["Goblet Squats", [12,10,10], null]] },
+      { g: "Glutes",
+        gym:  [["Cable Kickbacks", [12,12,10], null], ["Hip Abductor Machine", [12,12,10], null], ["Cable Kickbacks", [15,12,12], null]],
+        home: [["Donkey Kicks", [12,12,10], null], ["Fire Hydrants", [12,12,10], null], ["Standing Kickbacks", [12,12,10], null]] },
+      { g: "Core",
+        gym:  [["Cable Crunches", [15,12,10], "exercises/photo-cable-crunch.jpg"], ["Seated Ab Crunch Machine", [20,20,15], "exercises/photo-ab-crunch-machine.jpg"], ["Cable Crunches", [15,15,12], "exercises/photo-cable-crunch.jpg"]],
+        home: [["Crunches", [15,15,12], null], ["Bicycle Crunches", [16,16,14], null], ["Bicycle Crunches", [20,18,16], null]] },
+      { g: "Core",
+        gym:  [["Captain's Chair Knee Raises", [12,12,10], "exercises/photo-captains-chair-knee-raise.jpg"], ["Kneeling Torso Rotation Machine", [12,12,10], "exercises/photo-torso-rotation.jpg"], ["Captain's Chair Knee Raises", [15,12,12], "exercises/photo-captains-chair-knee-raise.jpg"]],
+        home: [["Dead Bugs", [12,12,10], null], ["Russian Twists", [16,14,14], null], ["Russian Twists", [20,16,16], null]] },
+      { g: "Core",
+        gym:  [["Plank Hold", [30,30,30], null], ["Plank Hold", [40,40,30], null], ["Plank Hold", [45,45,45], null]],
+        home: [["Plank Hold", [30,30,30], null], ["Plank Hold", [40,40,30], null], ["Plank Hold", [45,45,45], null]] }
+    ]}
+  ];
+  /* Plank rows count seconds, not reps. */
+  FEMALE_DAYS.forEach(function(d){
+    d.slots.forEach(function(s){
+      ["gym", "home"].forEach(function(place){
+        s[place].forEach(function(v){ if (v[0] === "Plank Hold") v.push("sec"); });
+      });
+    });
+  });
+  function resolveFemale(){
+    return FEMALE_DAYS.map(function(d){
+      var exercises = d.slots.map(function(s){
+        var v = s[profile.place][Math.min(profile.level, 3) - 1];
+        var reps = v[1];
+        if (profile.level === 4){
+          /* Confident: the Progressing movements, with a little more
+             on every set — extra reps, or extra seconds on holds. */
+          reps = v[1].map(function(r){ return r + (v[3] === "sec" ? 10 : 2); });
+        }
+        var ex = { group: s.g, name: v[0], reps: reps, img: v[2] || null };
+        if (v[3]) ex.unit = v[3];
+        return ex;
+      });
+      exercises.push(treadmillFemale());
+      return { day: d.day, short: d.short, weekday: d.weekday, muscle: d.muscle, muscleShort: d.muscleShort, exercises: exercises };
+    });
+  }
+
+  var PLANS = { main: PLAN, alt: ALT_PLAN, female: resolveFemale() };
 
   /* The month runs on a two-week rotation: weeks 1 & 3 of the month
      use the main plan, weeks 2 & 4 use the alternative plan (a 5th
@@ -694,6 +1141,8 @@
   var weekOfMonth = Math.ceil(nowDate.getDate() / 7);
   var monthPlan = (weekOfMonth % 2 === 0) ? "alt" : "main";
   var week = monthPlan;
+  if (profile.gender === "female") week = "female";
+  else if (profile.maleWeek === "main" || profile.maleWeek === "alt") week = profile.maleWeek;
 
   /* Small gold dumbbell glyph used in group headers and spec lines. */
   var DUMBBELL_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 9.5h2v5H2zM5 7h2.6v10H5zM16.4 7H19v10h-2.6zM20 9.5h2v5h-2zM7.6 11h8.8v2H7.6z"/></svg>';
@@ -708,17 +1157,21 @@
   var WEEKDAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   var nowWeekday = new Date().getDay();
   var todayIdx = 0, isToday = false;
-  (function(){
-    for (var i = 0; i < PLAN.length; i++){
-      if (PLAN[i].weekday === nowWeekday){ todayIdx = i; isToday = true; return; }
+  function computeToday(){
+    nowWeekday = new Date().getDay();
+    todayIdx = 0; isToday = false;
+    var arr = PLANS[week];
+    for (var i = 0; i < arr.length; i++){
+      if (arr[i].weekday === nowWeekday){ todayIdx = i; isToday = true; return; }
     }
     var best = null, bestGap = 8;
-    PLAN.forEach(function(d, i){
+    arr.forEach(function(d, i){
       var gap = (d.weekday - nowWeekday + 7) % 7;
       if (gap > 0 && gap < bestGap){ bestGap = gap; best = i; }
     });
     todayIdx = best === null ? 0 : best;
-  })();
+  }
+  computeToday();
   var selected = todayIdx;
 
   /* In-memory set state only, kept separately per week:
@@ -726,7 +1179,8 @@
      the checklist row itself is the toggle. */
   var done = {
     main: PLAN.map(function(){ return {}; }),
-    alt: ALT_PLAN.map(function(){ return {}; })
+    alt: ALT_PLAN.map(function(){ return {}; }),
+    female: PLANS.female.map(function(){ return {}; })
   };
 
   /* Saved ticks: every tick is written to this device's local storage
@@ -751,6 +1205,71 @@
       }));
     } catch (e) { /* storage unavailable: ticks live for this visit only */ }
   }
+
+  /* Progress history — the data behind the Logs page. There is no
+     Reset button any more: when the calendar rolls into a new day,
+     whatever ticks the finished day holds are banked here first,
+     dated to the day the workout was actually done, and only then
+     cleared for a fresh start. The rollover happens the next time
+     the app is opened after midnight, or by itself if the app is
+     still open when midnight passes. It covers both plans (main,
+     alternative and female) and every record carries this phone's
+     nickname and plan, so the Logs page shows whose work it was. */
+  var HISTORY_KEY = "ghumanz-workout-history-v1";
+  function readHistory(){
+    try {
+      var raw = localStorage.getItem(HISTORY_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      return Object.prototype.toString.call(parsed) === "[object Array]" ? parsed : [];
+    } catch (e) { return []; }
+  }
+  function writeHistory(h){
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch (e) { /* storage unavailable */ }
+  }
+  /* Bank every ticked day in a done-maps object ({main, alt,
+     female}) into the history, under the given date. Days with no
+     ticks are skipped, and an identical record already banked for
+     that date is never duplicated. */
+  function bankMaps(maps, dateStr){
+    if (!maps || typeof maps !== "object") return;
+    var history = readHistory();
+    var added = false;
+    ["main", "alt", "female"].forEach(function(w){
+      var days = maps[w];
+      if (!days || typeof days.forEach !== "function") return;
+      days.forEach(function(map, di){
+        if (!map || typeof map !== "object") return;
+        var dn = 0;
+        for (var k in map){ if (map[k]) dn++; }
+        if (!dn) return;
+        var dayPlan = (PLANS[w] && PLANS[w][di]) || null;
+        if (!dayPlan) return;
+        var total = totalSets(dayPlan);
+        if (!total) return;
+        var shortKey = dayPlan.short.toLowerCase();
+        var dup = history.some(function(r){
+          return r && r.date === dateStr && r.plan === w && r.day === shortKey && r.done === dn && r.total === total;
+        });
+        if (dup) return;
+        var rec = {
+          date: dateStr,
+          nickname: profile.nickname || "",
+          gender: w === "female" ? "female" : "male",
+          plan: w,
+          day: shortKey,
+          muscle: dayPlan.muscle,
+          done: dn,
+          total: total,
+          pct: Math.round(dn / total * 100)
+        };
+        if (w === "female"){ rec.place = profile.place; rec.level = profile.level; }
+        history.push(rec);
+        added = true;
+      });
+    });
+    if (added) writeHistory(history);
+  }
   (function loadProgress(){
     /* The whole restore is guarded, not just the read: a saved value
        left by an older build or a damaged write can have an unexpected
@@ -765,7 +1284,14 @@
       var saved = null;
       try { saved = JSON.parse(raw); } catch (e) { return; }
       if (!saved || typeof saved !== "object" || !saved.done || typeof saved.done !== "object") return;
-      ["main", "alt"].forEach(function(w){
+      if (saved.day && saved.day !== todayKey()){
+        /* Midnight has passed since these ticks were saved: bank the
+           finished day into the Logs, dated to its own day, and let
+           the page start the new day empty. */
+        bankMaps(saved.done, saved.day);
+        return;
+      }
+      ["main", "alt", "female"].forEach(function(w){
         var days = saved.done[w];
         if (!days || !done[w] || typeof days.forEach !== "function") return;
         days.forEach(function(map, di){
@@ -781,9 +1307,10 @@
         });
       });
       if (saved.day === todayKey()){
-        if (saved.week === "main" || saved.week === "alt") week = saved.week;
-        if (typeof saved.selected === "number" && saved.selected >= 0 && saved.selected < PLANS[week].length){
-          selected = saved.selected;
+        if (saved.week === "main" || saved.week === "alt" || saved.week === "female"){
+          week = saved.week;
+          computeToday();
+          selected = todayIdx;
         }
       }
     } catch (e) { /* malformed saved progress is ignored, never fatal */ }
@@ -831,15 +1358,18 @@
     window.scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "smooth" });
   }
 
-  var todayPlan = PLAN[todayIdx];
-  if (isToday){
-    document.getElementById("todayLine").textContent =
-      "Today is " + todayPlan.day + " — " + todayPlan.muscle + " day.";
-  } else {
-    document.getElementById("todayLine").textContent =
-      "Today is " + WEEKDAY_NAMES[nowWeekday] + " — no session today. Next up: " + todayPlan.day + ", " + todayPlan.muscle + ".";
+  function updateTodayLine(){
+    var todayPlan = PLANS[week][todayIdx];
+    if (isToday){
+      document.getElementById("todayLine").textContent =
+        "Today is " + todayPlan.day + " — " + todayPlan.muscle + " day.";
+    } else {
+      document.getElementById("todayLine").textContent =
+        "Today is " + WEEKDAY_NAMES[nowWeekday] + " — no session today. Next up: " + todayPlan.day + ", " + todayPlan.muscle + ".";
+    }
+    document.getElementById("todayBtn").textContent = isToday ? "Jump to today" : "Jump to next session";
   }
-  if (!isToday) document.getElementById("todayBtn").textContent = "Jump to next session";
+  updateTodayLine();
 
   function buildTabs(){
     tabsEl.innerHTML = "";
@@ -868,7 +1398,8 @@
     var day = PLANS[week][selected];
     dayNameEl.textContent = day.day;
     muscleEl.textContent = day.muscle;
-    metaEl.textContent = day.exercises.length + " exercises · " + totalSets(day) + " sets · tick each set as you finish it";
+    metaEl.textContent = day.exercises.length + " exercises · " + totalSets(day) + " sets · tick each set as you finish it" +
+      (week === "female" ? " · " + (profile.place === "gym" ? "Gym" : "Home") + " · Level " + profile.level : "");
 
     cardsEl.innerHTML = "";
     var lastGroup = null;
@@ -893,7 +1424,7 @@
         var im = document.createElement("img");
         im.className = "ex-img";
         im.src = imgSrc(ex.img);
-        im.alt = "Photo of a man performing " + ex.name;
+        im.alt = "Photo of " + ex.name + " being performed";
         im.loading = "lazy";
         media.appendChild(im);
         card.appendChild(media);
@@ -917,7 +1448,8 @@
         badge.textContent = "Rotated in";
         nameEl.appendChild(badge);
       }
-      head.querySelector(".ex-spec span").textContent = ex.reps.length + " sets · " + ex.reps.join(", ") + " reps";
+      head.querySelector(".ex-spec span").textContent = ex.spec ? ex.spec :
+        ex.reps.length + " sets · " + ex.reps.join(", ") + (ex.unit ? " " + ex.unit : " reps");
       body.appendChild(head);
 
       var sets = document.createElement("div");
@@ -929,19 +1461,20 @@
         btn.type = "button";
         btn.className = "set-row";
         btn.setAttribute("aria-pressed", isDone ? "true" : "false");
-        btn.setAttribute("aria-label", ex.name + ", set " + (si + 1) + " of " + ex.reps.length + ", " + reps + " reps — " + (isDone ? "completed, tap to undo" : "mark completed"));
+        btn.setAttribute("aria-label", ex.name + ", set " + (si + 1) + " of " + ex.reps.length + ", " + reps + (ex.unit ? " " + ex.unit : " reps") + " — " + (isDone ? "completed, tap to undo" : "mark completed"));
         btn.innerHTML = '<span class="box" aria-hidden="true">✓</span>' +
           '<span class="set-name">Set ' + (si + 1) + '</span>' +
-          '<span class="set-reps"><b></b> reps</span>' +
+          '<span class="set-reps"><b></b> <span class="set-unit">reps</span></span>' +
           '<span class="chev" aria-hidden="true">›</span>';
         btn.querySelector(".set-reps b").textContent = reps;
+        btn.querySelector(".set-unit").textContent = ex.unit || "reps";
         btn.addEventListener("click", function(){
           var nowDone;
           if (done[week][selected][key]){ delete done[week][selected][key]; nowDone = false; }
           else { done[week][selected][key] = true; nowDone = true; }
           saveProgress();
           btn.setAttribute("aria-pressed", nowDone ? "true" : "false");
-          btn.setAttribute("aria-label", ex.name + ", set " + (si + 1) + " of " + ex.reps.length + ", " + reps + " reps \u2014 " + (nowDone ? "completed, tap to undo" : "mark completed"));
+          btn.setAttribute("aria-label", ex.name + ", set " + (si + 1) + " of " + ex.reps.length + ", " + reps + (ex.unit ? " " + ex.unit : " reps") + " \u2014 " + (nowDone ? "completed, tap to undo" : "mark completed"));
           var newCount = exDoneCount(week, selected, ei, ex);
           var cardEl = btn.closest ? btn.closest(".card") : null;
           if (cardEl){
@@ -1014,10 +1547,6 @@
     else tab.classList.remove("is-complete");
   }
 
-  document.getElementById("resetDayBtn").addEventListener("click", function(){
-    done[week][selected] = {};
-    render();
-  });
   document.getElementById("todayBtn").addEventListener("click", function(){
     selected = todayIdx;
     render();
@@ -1058,6 +1587,7 @@
   function setWeek(w){
     if (week === w){ paintWeekUI(); return; }
     week = w;
+    if (w === "main" || w === "alt"){ profile.maleWeek = w; saveProfile(); }
     paintWeekUI();
     render();
   }
@@ -1144,6 +1674,541 @@
     compareBtn.setAttribute("aria-expanded", show ? "true" : "false");
     compareBtn.textContent = show ? "Hide the comparison" : "Compare the two weeks";
   });
+  /* ---------- Profile bar, her settings, Logs view, nickname ----------
+     Everything below is wired before the first render, but none of it
+     touches the workout itself until the boot render at the bottom
+     has run: the switches only change which plan render() draws. */
+  var planMaleBtn = document.getElementById("planMaleBtn");
+  var planFemaleBtn = document.getElementById("planFemaleBtn");
+  var viewWorkoutBtn = document.getElementById("viewWorkoutBtn");
+  var viewLogsBtn = document.getElementById("viewLogsBtn");
+  var femalePanel = document.getElementById("femalePanel");
+  var weekSwitchSection = document.getElementById("weekSwitchSection");
+  var heroDaysChip = document.getElementById("heroDaysChip");
+  var nickNameEl = document.getElementById("nickName");
+  var nickAvatarEl = document.getElementById("nickAvatar");
+  var logsNickEl = document.getElementById("logsNick");
+  var placeGymBtn = document.getElementById("placeGymBtn");
+  var placeHomeBtn = document.getElementById("placeHomeBtn");
+  var levelBtns = [document.getElementById("level1Btn"), document.getElementById("level2Btn"), document.getElementById("level3Btn"), document.getElementById("level4Btn")];
+  var levelDescEl = document.getElementById("levelDesc");
+  var LEVEL_DESCS = {
+    1: "<strong>Level 1 · Foundation — the first week or two.</strong> Form first, light and kind: machines, walls and supported moves while each movement becomes familiar. Starting slow is the point.",
+    2: "<strong>Level 2 · Building — around weeks 2 to 3.</strong> Free weights and harder variations swap in — goblet squats instead of bodyweight, presses instead of the wall — as the form starts to feel like hers.",
+    3: "<strong>Level 3 · Progressing — around weeks 3 to 4.</strong> The toughest version of every move: barbell work, single-leg work and incline treadmill intervals, with firmer reps to match.",
+    4: "<strong>Level 4 · Confident — week 4 and beyond.</strong> The top step: the same strong moves as Progressing with extra reps on every set and a longer treadmill push — and a little more load wherever she can add it."
+  };
+  var currentView = "workout";
+
+  function paintProfileUI(){
+    document.body.setAttribute("data-gender", profile.gender);
+    planMaleBtn.setAttribute("aria-pressed", profile.gender === "male" ? "true" : "false");
+    planFemaleBtn.setAttribute("aria-pressed", profile.gender === "female" ? "true" : "false");
+    femalePanel.hidden = currentView === "logs" || profile.gender !== "female";
+    weekSwitchSection.style.display = (currentView === "logs" || profile.gender === "female") ? "none" : "";
+    heroDaysChip.textContent = profile.gender === "female" ? "Mon · Tue · Thu · Sat" : "Mon · Wed · Fri · Sat";
+    placeGymBtn.setAttribute("aria-pressed", profile.place === "gym" ? "true" : "false");
+    placeHomeBtn.setAttribute("aria-pressed", profile.place === "home" ? "true" : "false");
+    levelBtns.forEach(function(b, i){
+      if (b) b.setAttribute("aria-pressed", profile.level === i + 1 ? "true" : "false");
+    });
+    levelDescEl.innerHTML = LEVEL_DESCS[profile.level] || LEVEL_DESCS[1];
+    nickNameEl.textContent = profile.nickname || "not set yet";
+    nickAvatarEl.textContent = profile.nickname ? profile.nickname.charAt(0) : "?";
+    logsNickEl.textContent = profile.nickname || "This phone";
+  }
+  function setGender(g){
+    if (profile.gender === g){ paintProfileUI(); return; }
+    profile.gender = g;
+    saveProfile();
+    week = g === "female" ? "female" : profile.maleWeek;
+    computeToday();
+    selected = todayIdx;
+    paintProfileUI();
+    updateTodayLine();
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function setPlace(p){
+    if (profile.place === p){ paintProfileUI(); return; }
+    profile.place = p;
+    saveProfile();
+    PLANS.female = resolveFemale();
+    paintProfileUI();
+    render();
+  }
+  function setLevel(l){
+    if (profile.level === l){ paintProfileUI(); return; }
+    profile.level = l;
+    saveProfile();
+    PLANS.female = resolveFemale();
+    paintProfileUI();
+    render();
+  }
+  planMaleBtn.addEventListener("click", function(){ setGender("male"); });
+  planFemaleBtn.addEventListener("click", function(){ setGender("female"); });
+  placeGymBtn.addEventListener("click", function(){ setPlace("gym"); });
+  placeHomeBtn.addEventListener("click", function(){ setPlace("home"); });
+  levelBtns.forEach(function(b, i){
+    if (b) b.addEventListener("click", function(){ setLevel(i + 1); });
+  });
+
+  /* ---------- Workout / Logs view switching ---------- */
+  var logsView = document.getElementById("logsView");
+  var workoutMain = document.querySelector("main");
+  var weekbarEl = document.querySelector(".weekbar");
+  function setView(v){
+    currentView = v;
+    var logs = v === "logs";
+    viewWorkoutBtn.setAttribute("aria-pressed", logs ? "false" : "true");
+    viewLogsBtn.setAttribute("aria-pressed", logs ? "true" : "false");
+    logsView.hidden = !logs;
+    if (workoutMain) workoutMain.style.display = logs ? "none" : "";
+    if (weekbarEl) weekbarEl.style.display = logs ? "none" : "";
+    paintProfileUI();
+    if (logs){ renderLogs(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  }
+  viewWorkoutBtn.addEventListener("click", function(){ setView("workout"); });
+  viewLogsBtn.addEventListener("click", function(){ setView("logs"); });
+
+  /* ---------- Logs: stats, journey, chart, session list ---------- */
+  var MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var DAY_FULL = { mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday" };
+  function splitDate(iso){
+    var p = String(iso || "").split("-");
+    if (p.length !== 3) return null;
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if (!y || !m || !d) return null;
+    return { y: y, m: m, d: d, mon: MONTHS_SHORT[m - 1] || "", label: (MONTHS_SHORT[m - 1] || "") + " " + d };
+  }
+  function dateKeyOf(d){
+    function pad(n){ return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function dayStreak(records){
+    var set = {};
+    records.forEach(function(r){ if (r && r.date) set[r.date] = true; });
+    var cur = new Date();
+    if (!set[dateKeyOf(cur)]){
+      cur.setDate(cur.getDate() - 1);
+      if (!set[dateKeyOf(cur)]) return 0;
+    }
+    var n = 0;
+    while (set[dateKeyOf(cur)]){ n++; cur.setDate(cur.getDate() - 1); }
+    return n;
+  }
+  var JOURNEY_STAGES = [
+    { name: "Started Strong", weeks: "Week 1", need: 1, desc: "First workout banked, goals set, routine established — the hardest step is already done." },
+    { name: "Building Momentum", weeks: "Weeks 2–4", need: 2, desc: "Showing up week after week and finishing sessions. The habit is forming." },
+    { name: "Getting Stronger", weeks: "Weeks 5–8", need: 5, desc: "Two months in: the work is compounding and the routine just feels normal now." },
+    { name: "Feeling Confident", weeks: "Weeks 9–12", need: 9, desc: "Three months of consistency — stronger, surer, and training without thinking twice." },
+    { name: "Living Strong", weeks: "Month 4+", need: 13, desc: "Training is part of life now. This is not a program any more; it is who you are." }
+  ];
+  function renderJourney(records){
+    var box = document.getElementById("journeyStages");
+    box.innerHTML = "";
+    var weeks = 0;
+    if (records.length){
+      var first = records[0].date;
+      records.forEach(function(r){ if (r.date && String(r.date) < String(first)) first = r.date; });
+      var fp = splitDate(first);
+      if (fp){
+        var fDate = new Date(fp.y, fp.m - 1, fp.d);
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        weeks = Math.floor((today.getTime() - fDate.getTime()) / 604800000) + 1;
+        if (weeks < 1) weeks = 1;
+      }
+    }
+    var reachedCount = 0, currentIdx = -1;
+    JOURNEY_STAGES.forEach(function(s, i){ if (weeks >= s.need){ reachedCount++; currentIdx = i; } });
+    JOURNEY_STAGES.forEach(function(s, i){
+      var reached = weeks >= s.need;
+      var div = document.createElement("div");
+      div.className = "journey-stage" + (reached ? " reached" : "") + (i === currentIdx ? " current" : "");
+      div.innerHTML = '<span class="j-badge" aria-hidden="true">' + (reached ? "✓" : (i + 1)) + "</span>" +
+        '<div class="j-body"><h4></h4><p></p></div>' +
+        '<span class="j-state">' + (i === currentIdx ? "You are here" : reached ? "Reached" : "Ahead") + "</span>";
+      var h4 = div.querySelector("h4");
+      h4.textContent = s.name;
+      var wk = document.createElement("span");
+      wk.className = "j-weeks";
+      wk.textContent = s.weeks;
+      h4.appendChild(wk);
+      div.querySelector("p").textContent = s.desc;
+      box.appendChild(div);
+    });
+    var sub = document.getElementById("journeySub");
+    if (!records.length) sub.textContent = "Bank your first session and Stage 1 lights up — the journey starts with a single finished day.";
+    else if (currentIdx >= 0) sub.textContent = "Week " + weeks + " of training on this phone — currently at Stage " + (currentIdx + 1) + ", " + JOURNEY_STAGES[currentIdx].name + ".";
+    return reachedCount;
+  }
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function buildChart(records){
+    var box = document.getElementById("chartBox");
+    box.innerHTML = "";
+    if (!records.length){
+      var p = document.createElement("p");
+      p.className = "logs-empty";
+      p.textContent = "Your chart appears here once sessions start banking at midnight.";
+      box.appendChild(p);
+      return;
+    }
+    var data = records.slice(-14);
+    var W = 640, H = 232, base = 198, top = 28, left = 36, right = 8;
+    var plotW = W - left - right;
+    var slot = plotW / data.length;
+    var bw = Math.min(46, slot * 0.6);
+    var maxH = base - top;
+    var svg = document.createElementNS(SVGNS, "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Bar chart of completion percentage for the last " + data.length + " banked sessions");
+    [0, 50, 100].forEach(function(v){
+      var y = base - (v / 100) * maxH;
+      var line = document.createElementNS(SVGNS, "line");
+      line.setAttribute("x1", left); line.setAttribute("x2", W - right);
+      line.setAttribute("y1", y); line.setAttribute("y2", y);
+      line.setAttribute("stroke", "#1e2d49"); line.setAttribute("stroke-width", "1");
+      svg.appendChild(line);
+      var t = document.createElementNS(SVGNS, "text");
+      t.setAttribute("x", left - 7); t.setAttribute("y", y + 4);
+      t.setAttribute("text-anchor", "end"); t.setAttribute("font-size", "11"); t.setAttribute("fill", "#7186a5");
+      t.textContent = v + "%";
+      svg.appendChild(t);
+    });
+    data.forEach(function(r, i){
+      var pct = Math.max(0, Math.min(100, r.pct || 0));
+      var h = (pct / 100) * maxH;
+      var x = left + slot * i + (slot - bw) / 2;
+      var rect = document.createElementNS(SVGNS, "rect");
+      rect.setAttribute("x", x); rect.setAttribute("y", base - h);
+      rect.setAttribute("width", bw); rect.setAttribute("height", Math.max(h, 2));
+      rect.setAttribute("rx", "3");
+      rect.setAttribute("fill", r.gender === "female" ? "#f2a3b8" : "#f0b73f");
+      svg.appendChild(rect);
+      var vt = document.createElementNS(SVGNS, "text");
+      vt.setAttribute("x", x + bw / 2); vt.setAttribute("y", base - h - 7);
+      vt.setAttribute("text-anchor", "middle"); vt.setAttribute("font-size", "12"); vt.setAttribute("font-weight", "700"); vt.setAttribute("fill", "#f4f7fb");
+      vt.textContent = pct + "%";
+      svg.appendChild(vt);
+      var sd = splitDate(r.date);
+      var dt = document.createElementNS(SVGNS, "text");
+      dt.setAttribute("x", x + bw / 2); dt.setAttribute("y", base + 20);
+      dt.setAttribute("text-anchor", "middle"); dt.setAttribute("font-size", "11"); dt.setAttribute("fill", "#7186a5");
+      dt.textContent = sd ? sd.label : "";
+      svg.appendChild(dt);
+    });
+    box.appendChild(svg);
+  }
+  function renderLogs(){
+    var records = readHistory().filter(function(r){ return r && typeof r === "object" && r.date; });
+    records.sort(function(a, b){ return String(a.date) < String(b.date) ? -1 : String(a.date) > String(b.date) ? 1 : 0; });
+    logsNickEl.textContent = profile.nickname || "This phone";
+    var totalSetsDone = records.reduce(function(n, r){ return n + (r.done || 0); }, 0);
+    var stagesReached = renderJourney(records);
+    document.getElementById("statSessions").textContent = records.length;
+    document.getElementById("statSets").textContent = totalSetsDone;
+    document.getElementById("statStreak").textContent = dayStreak(records);
+    document.getElementById("statStages").textContent = stagesReached + " of 5";
+    buildChart(records);
+    renderPhotos();
+    document.getElementById("logsEmpty").style.display = records.length ? "none" : "";
+    var list = document.getElementById("logList");
+    list.innerHTML = "";
+    records.slice().reverse().slice(0, 60).forEach(function(r){
+      var sd = splitDate(r.date);
+      var row = document.createElement("div");
+      row.className = "log-row";
+      var dateDiv = document.createElement("div");
+      dateDiv.className = "log-date";
+      var dn = document.createElement("span"); dn.className = "d-num"; dn.textContent = sd ? sd.d : "–";
+      var dm = document.createElement("span"); dm.className = "d-mon"; dm.textContent = sd ? sd.mon : "";
+      dateDiv.appendChild(dn); dateDiv.appendChild(dm);
+      row.appendChild(dateDiv);
+      var main = document.createElement("div");
+      main.className = "log-main";
+      var title = document.createElement("div");
+      title.className = "log-title";
+      title.textContent = (DAY_FULL[r.day] || r.day || "Workout") + (r.muscle ? " · " + r.muscle : "");
+      var badge = document.createElement("span");
+      badge.className = "log-nick-badge";
+      badge.textContent = r.nickname || profile.nickname || "This phone";
+      title.appendChild(badge);
+      main.appendChild(title);
+      var meta = document.createElement("div");
+      meta.className = "log-meta";
+      if (r.gender === "female"){
+        meta.textContent = "Female plan" + (r.place ? " · " + (r.place === "gym" ? "Gym" : "Home") : "") + (r.level ? " · Level " + r.level : "");
+      } else {
+        meta.textContent = "Male plan" + (r.plan === "alt" ? " · Weeks 2 & 4" : r.plan === "main" ? " · Weeks 1 & 3" : "");
+      }
+      main.appendChild(meta);
+      var bar = document.createElement("div");
+      bar.className = "log-bar";
+      var fill = document.createElement("i");
+      fill.style.width = Math.max(0, Math.min(100, r.pct || 0)) + "%";
+      bar.appendChild(fill);
+      main.appendChild(bar);
+      row.appendChild(main);
+      var pctDiv = document.createElement("div");
+      pctDiv.className = "log-pct";
+      var pn = document.createElement("span"); pn.className = "p-num"; pn.textContent = (r.pct || 0) + "%";
+      var pl = document.createElement("span"); pl.className = "p-lab"; pl.textContent = (r.done || 0) + " of " + (r.total || 0) + " sets";
+      pctDiv.appendChild(pn); pctDiv.appendChild(pl);
+      row.appendChild(pctDiv);
+      list.appendChild(row);
+    });
+  }
+
+  /* ---------- Progress photos (Logs page, this phone only) ----------
+     Photos live in IndexedDB on this device — never uploaded, never
+     in localStorage (photos need the room). Each photo is gently
+     resized before it is stored so camera shots do not eat the
+     phone's storage, keeps the date it was added, and shows in the
+     Logs as a dated timeline under the Journey. Any photo can be
+     deleted from the same place. */
+  var PHOTO_DB = "ghumanz-progress-photos-v1";
+  var photoUrls = [];
+  function idbOpen(){
+    return new Promise(function(resolve, reject){
+      if (!("indexedDB" in window)){ reject(new Error("IndexedDB unavailable")); return; }
+      var req = indexedDB.open(PHOTO_DB, 1);
+      req.onupgradeneeded = function(){
+        var db = req.result;
+        if (!db.objectStoreNames.contains("photos")) db.createObjectStore("photos", { keyPath: "id", autoIncrement: true });
+      };
+      req.onsuccess = function(){ resolve(req.result); };
+      req.onerror = function(){ reject(req.error); };
+    });
+  }
+  function idbGetAll(){
+    return idbOpen().then(function(db){
+      return new Promise(function(resolve, reject){
+        var req = db.transaction("photos", "readonly").objectStore("photos").getAll();
+        req.onsuccess = function(){ resolve(req.result || []); };
+        req.onerror = function(){ reject(req.error); };
+      });
+    });
+  }
+  function idbAddPhoto(entry){
+    return idbOpen().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction("photos", "readwrite");
+        tx.objectStore("photos").add(entry);
+        tx.oncomplete = function(){ resolve(); };
+        tx.onerror = function(){ reject(tx.error); };
+      });
+    });
+  }
+  function idbDeletePhoto(id){
+    return idbOpen().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction("photos", "readwrite");
+        tx.objectStore("photos").delete(id);
+        tx.oncomplete = function(){ resolve(); };
+        tx.onerror = function(){ reject(tx.error); };
+      });
+    });
+  }
+  function setPhotoStatus(msg){
+    var el = document.getElementById("photoStatus");
+    if (el) el.textContent = msg;
+  }
+  function renderPhotos(){
+    var grid = document.getElementById("photoGrid");
+    var empty = document.getElementById("photosEmpty");
+    if (!grid || !empty) return;
+    photoUrls.forEach(function(u){ URL.revokeObjectURL(u); });
+    photoUrls = [];
+    idbGetAll().then(function(items){
+      items.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
+      grid.innerHTML = "";
+      empty.style.display = items.length ? "none" : "";
+      empty.textContent = "No progress photos yet — your first one starts the timeline.";
+      items.forEach(function(it){
+        if (!it.blob) return;
+        var url = URL.createObjectURL(it.blob);
+        photoUrls.push(url);
+        var sd = splitDate(it.date);
+        var item = document.createElement("div");
+        item.className = "photo-item";
+        var img = document.createElement("img");
+        img.src = url;
+        img.alt = "Progress photo, " + (sd ? sd.label : (it.date || ""));
+        img.loading = "lazy";
+        item.appendChild(img);
+        var meta = document.createElement("div");
+        meta.className = "photo-meta";
+        var dspan = document.createElement("span");
+        dspan.className = "photo-date";
+        dspan.textContent = sd ? sd.label : (it.date || "");
+        meta.appendChild(dspan);
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "photo-del";
+        del.textContent = "Delete";
+        del.setAttribute("aria-label", "Delete progress photo from " + dspan.textContent);
+        del.addEventListener("click", function(){
+          idbDeletePhoto(it.id).then(function(){
+            setPhotoStatus("Photo deleted.");
+            renderPhotos();
+          }).catch(function(){ setPhotoStatus("That photo could not be deleted."); });
+        });
+        meta.appendChild(del);
+        item.appendChild(meta);
+        grid.appendChild(item);
+      });
+    }).catch(function(){
+      empty.style.display = "";
+      empty.textContent = "Progress photos are not available in this browser, so this phone cannot keep them.";
+    });
+  }
+  document.getElementById("photoInput").addEventListener("change", function(ev){
+    var file = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
+    if (!file) return;
+    if (!/^image\//.test(file.type || "")){ setPhotoStatus("That file is not a photo."); return; }
+    setPhotoStatus("Adding your photo…");
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      URL.revokeObjectURL(url);
+      var nw = img.naturalWidth || 1, nh = img.naturalHeight || 1;
+      var scale = Math.min(1, 1200 / Math.max(nw, nh));
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(nw * scale));
+      canvas.height = Math.max(1, Math.round(nh * scale));
+      var ctx = canvas.getContext("2d");
+      if (!ctx){ setPhotoStatus("That photo could not be added."); return; }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      function store(blob){
+        if (!blob){ setPhotoStatus("That photo could not be added."); return; }
+        idbAddPhoto({ blob: blob, date: dateKeyOf(new Date()), ts: Date.now() }).then(function(){
+          setPhotoStatus("Photo added to your timeline.");
+          renderPhotos();
+        }).catch(function(){ setPhotoStatus("That photo could not be saved on this phone."); });
+      }
+      if (canvas.toBlob) canvas.toBlob(function(b){ store(b); }, "image/jpeg", 0.82);
+      else store(file);
+    };
+    img.onerror = function(){
+      URL.revokeObjectURL(url);
+      setPhotoStatus("That photo could not be read — if it is an iPhone HEIC shot, pick a JPEG or screenshot instead.");
+    };
+    img.src = url;
+  });
+
+  /* ---------- Backup & restore (Logs page) ---------- */
+  var backupStatusEl = document.getElementById("backupStatus");
+  function setBackupStatus(msg){ if (backupStatusEl) backupStatusEl.textContent = msg; }
+  document.getElementById("backupBtn").addEventListener("click", function(){
+    var savedProgress = null;
+    try {
+      var rawP = localStorage.getItem(STORAGE_KEY);
+      if (rawP) savedProgress = JSON.parse(rawP);
+    } catch (e) { savedProgress = null; }
+    var payload = {
+      app: "ghumanz-workout-backup",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      profile: profile,
+      progress: savedProgress,
+      history: readHistory()
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    var safeNick = (profile.nickname || "my").replace(/[^a-z0-9]+/gi, "-").replace(/^-+|-+$/g, "").toLowerCase() || "my";
+    a.href = url;
+    a.download = "ghumanz-workout-backup-" + safeNick + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    setBackupStatus("Backup downloaded. Keep the file somewhere safe — it holds this phone's nickname, settings, ticks and banked sessions.");
+  });
+  document.getElementById("restoreInput").addEventListener("change", function(ev){
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try {
+        var data = JSON.parse(String(reader.result || ""));
+        if (!data || data.app !== "ghumanz-workout-backup") throw new Error("not a Ghumanz backup");
+        if (data.profile && typeof data.profile === "object"){
+          var np = { nickname: "", gender: "male", maleWeek: "main", place: "gym", level: 1 };
+          if (typeof data.profile.nickname === "string") np.nickname = data.profile.nickname;
+          if (data.profile.gender === "female" || data.profile.gender === "male") np.gender = data.profile.gender;
+          if (data.profile.maleWeek === "alt" || data.profile.maleWeek === "main") np.maleWeek = data.profile.maleWeek;
+          if (data.profile.place === "home" || data.profile.place === "gym") np.place = data.profile.place;
+          if (data.profile.level === 2 || data.profile.level === 3 || data.profile.level === 4) np.level = data.profile.level;
+          profile = np;
+          saveProfile();
+        }
+        try {
+          if (data.progress && typeof data.progress === "object") localStorage.setItem(STORAGE_KEY, JSON.stringify(data.progress));
+          else localStorage.removeItem(STORAGE_KEY);
+        } catch (e) { /* storage unavailable */ }
+        if (Object.prototype.toString.call(data.history) === "[object Array]") writeHistory(data.history);
+        setBackupStatus("Backup restored — reloading with your logs back in place…");
+        setTimeout(function(){ location.reload(); }, 700);
+      } catch (e) {
+        setBackupStatus("That file could not be read as a Ghumanz backup, so nothing was changed.");
+      }
+      ev.target.value = "";
+    };
+    reader.readAsText(file);
+  });
+
+  /* ---------- Nickname: asked once on this phone ---------- */
+  var nickOverlay = document.getElementById("nickOverlay");
+  var nickInput = document.getElementById("nickInput");
+  function openNick(){
+    nickInput.value = profile.nickname || "";
+    nickOverlay.hidden = false;
+    setTimeout(function(){ try { nickInput.focus(); } catch (e) {} }, 60);
+  }
+  function saveNick(){
+    var v = nickInput.value.replace(/^\s+|\s+$/g, "");
+    if (!v){ nickInput.focus(); return; }
+    profile.nickname = v;
+    saveProfile();
+    nickOverlay.hidden = true;
+    paintProfileUI();
+    if (currentView === "logs") renderLogs();
+  }
+  document.getElementById("nickSaveBtn").addEventListener("click", saveNick);
+  document.getElementById("nickChangeBtn").addEventListener("click", openNick);
+  nickInput.addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); saveNick(); } });
+
+  /* ---------- Midnight rollover while the app sits open ----------
+     If the page is still open when the date changes, bank the day
+     that just ended and start the new one fresh, exactly as the
+     on-load rollover does for a phone that was closed overnight. */
+  var stateDay = todayKey();
+  function checkRollover(){
+    var nowK = todayKey();
+    if (nowK === stateDay) return;
+    bankMaps(done, stateDay);
+    done = {
+      main: PLAN.map(function(){ return {}; }),
+      alt: ALT_PLAN.map(function(){ return {}; }),
+      female: PLANS.female.map(function(){ return {}; })
+    };
+    stateDay = nowK;
+    computeToday();
+    selected = todayIdx;
+    updateTodayLine();
+    render();
+    if (currentView === "logs") renderLogs();
+  }
+  setInterval(checkRollover, 30000);
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "visible") checkRollover();
+  });
+
+  paintProfileUI();
+  if (!profile.nickname) openNick();
   /* Render the workout FIRST and mark the page booted, so the day
      tabs and set checkmarks are live before anything optional runs.
      If the first render ever fails (for example because of state
@@ -1158,7 +2223,8 @@
     try { localStorage.removeItem(STORAGE_KEY); } catch (e2) {}
     done = {
       main: PLAN.map(function(){ return {}; }),
-      alt: ALT_PLAN.map(function(){ return {}; })
+      alt: ALT_PLAN.map(function(){ return {}; }),
+      female: PLANS.female.map(function(){ return {}; })
     };
     week = monthPlan;
     selected = todayIdx;
