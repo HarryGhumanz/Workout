@@ -17,7 +17,7 @@ A family workout app that runs entirely in the browser. No accounts, no database
 
 ## Female plan
 
-- 4 days built for working women: Monday Upper Body, Tuesday Lower Body & Glutes, Thursday Full Body, Saturday Glutes, Core & Cardio.
+- 4 days built for working women, on the same days as the male plan: Monday Upper Body, Wednesday Lower Body & Glutes, Friday Full Body, Saturday Glutes, Core & Cardio.
 - **Gym or Home:** pick where you train and the exercises follow that choice.
 - **Intensity ladder, on demand:** Level 1 Foundation, Level 2 Building, Level 3 Progressing, Level 4 Confident. Each level swaps in the next-step version of the exercises. Nothing advances on its own; step up when you are ready, roughly a level every week or two.
 - Her own exercise photos (a woman performing each exercise), and a treadmill finisher closing every day.

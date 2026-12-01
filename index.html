@@ -1037,7 +1037,7 @@
   }
 
   /* ---------- Her plan: four days for a working week ----------
-     Mon upper body, Tue lower body & glutes, Thu full body,
+     Mon upper body, Wed lower body & glutes, Fri full body,
      Sat glutes, core & cardio. Every exercise slot carries a gym
      version and a home version, each in three levels: raising the
      intensity swaps in the next-level version of the same movement
@@ -1068,7 +1068,7 @@
         gym:  [["Biceps Curl on Machine", [12,12,10], "exercises/her-machine-biceps-curl.jpg"], ["Standing EZ-Bar Curl (Top Grip)", [12,10,10], "exercises/her-ez-bar-curl.jpg"], ["Incline Dumbbell Curls", [10,10,8], "exercises/her-incline-dumbbell-curl.jpg"]],
         home: [["Dumbbell Curls", [12,12,10], "exercises/her-dumbbell-curl.jpg"], ["Hammer Curls", [12,10,10], "exercises/her-hammer-curl.jpg"], ["Concentration Curls", [10,10,8], "exercises/her-concentration-curl.jpg"]] }
     ]},
-    { day: "Tuesday", short: "Tue", weekday: 2, muscle: "Lower Body & Glutes", muscleShort: "Lower+Glutes", slots: [
+    { day: "Wednesday", short: "Wed", weekday: 3, muscle: "Lower Body & Glutes", muscleShort: "Lower+Glutes", slots: [
       { g: "Legs",
         gym:  [["Leg Press", [12,12,10], "exercises/her-leg-press.jpg"], ["Hack Squat Machine", [12,10,10], "exercises/her-hack-squat.jpg"], ["Squats", [10,8,8], "exercises/her-squat.jpg"]],
         home: [["Bodyweight Squats", [15,15,12], "exercises/her-bodyweight-squat.jpg"], ["Goblet Squats", [12,12,10], "exercises/her-goblet-squat.jpg"], ["Bulgarian Split Squats", [10,10,8], "exercises/her-bulgarian-split-squat.jpg"]] },
@@ -1088,7 +1088,7 @@
         gym:  [["Cable Crunches", [15,12,10], "exercises/her-cable-crunch.jpg"], ["Cable Crunches", [15,12,12], "exercises/her-cable-crunch.jpg"], ["Cable Crunches", [15,15,12], "exercises/her-cable-crunch.jpg"]],
         home: [["Crunches", [15,15,12], "exercises/her-crunch.jpg"], ["Bicycle Crunches", [16,16,14], "exercises/her-bicycle-crunch.jpg"], ["Bicycle Crunches", [20,18,16], "exercises/her-bicycle-crunch.jpg"]] }
     ]},
-    { day: "Thursday", short: "Thu", weekday: 4, muscle: "Full Body", muscleShort: "Full Body", slots: [
+    { day: "Friday", short: "Fri", weekday: 5, muscle: "Full Body", muscleShort: "Full Body", slots: [
       { g: "Posterior Chain",
         gym:  [["Back Hyperextensions", [12,12,10], "exercises/her-back-hyperextension.jpg"], ["Romanian Deadlifts", [12,10,10], "exercises/her-romanian-deadlift.jpg"], ["Romanian Deadlifts", [10,8,8], "exercises/her-romanian-deadlift.jpg"]],
         home: [["Glute Bridges", [15,15,15], "exercises/her-glute-bridge.jpg"], ["Dumbbell Romanian Deadlifts", [12,12,10], "exercises/her-dumbbell-romanian-deadlift.jpg"], ["Single-Leg Romanian Deadlifts", [10,10,8], "exercises/her-single-leg-romanian-deadlift.jpg"]] },
@@ -1754,7 +1754,7 @@
     planFemaleBtn.setAttribute("aria-pressed", profile.gender === "female" ? "true" : "false");
     femalePanel.hidden = currentView === "logs" || profile.gender !== "female";
     weekSwitchSection.style.display = (currentView === "logs" || profile.gender === "female") ? "none" : "";
-    heroDaysChip.textContent = profile.gender === "female" ? "Mon · Tue · Thu · Sat" : "Mon · Wed · Fri · Sat";
+    heroDaysChip.textContent = profile.gender === "female" ? "Mon · Wed · Fri · Sat" : "Mon · Wed · Fri · Sat";
     placeGymBtn.setAttribute("aria-pressed", profile.place === "gym" ? "true" : "false");
     placeHomeBtn.setAttribute("aria-pressed", profile.place === "home" ? "true" : "false");
     levelBtns.forEach(function(b, i){
