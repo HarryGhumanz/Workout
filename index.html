@@ -3813,7 +3813,7 @@
       q("Who's training on this phone?");
       sub("Your plan, your Logs.");
       var w1 = choices();
-      choice(w1, "Male", "Four days a week · Mon · Wed · Fri · Sat", profile.gender === "male" ? "This phone's plan" : "", function(){ chooseGender("male"); }, profile.gender === "male");
+      choice(w1, "Male", "Four days a week", profile.gender === "male" ? "This phone's plan" : "", function(){ chooseGender("male"); }, profile.gender === "male");
       choice(w1, "Female", "Four days a week · Gym or Home, four levels", profile.gender === "female" ? "This phone's plan" : "", function(){ chooseGender("female"); }, profile.gender === "female");
     } else if (flowStep === "goal"){
       q("What's your goal?");
@@ -3845,7 +3845,7 @@
       var quiet = document.createElement("button");
       quiet.type = "button";
       quiet.className = "link-btn flow-quiet";
-      quiet.textContent = "Train a different day instead";
+      quiet.textContent = "Pick a different combination instead";
       quiet.addEventListener("click", function(){ dayFrom = "path"; flowStep = "day"; paintFlow(); });
       flowBodyEl.appendChild(quiet);
     } else if (flowStep === "levelup"){
@@ -3928,10 +3928,10 @@
         paintFlow();
       }, false);
     } else if (flowStep === "day"){
-      q("Which day?");
+      q("Which combination?");
       var w3 = choices();
       PLANS[week].forEach(function(day, i){
-        choice(w3, day.day + " · " + day.muscle, day.exercises.length + " exercises · " + totalSets(day) + " sets", i === todayIdx ? "Suggested" : "", function(){ planStartFrom = "day"; askTreadPlaceOrStart(i); }, i === todayIdx);
+        choice(w3, day.muscle, day.exercises.length + " exercises · " + totalSets(day) + " sets", i === todayIdx ? "Suggested" : "", function(){ planStartFrom = "day"; askTreadPlaceOrStart(i); }, i === todayIdx);
       });
     } else if (flowStep === "mode"){
       q("Single muscle or multiple?");
