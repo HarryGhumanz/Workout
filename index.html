@@ -1604,24 +1604,52 @@
      groups, so the rings track muscle use, not which session the
      sets came from. Any exercise in any session counts — plan
      days, her Yoga and Cardio extras, custom sessions — as long
-     as it carries main-muscle data. */
-  var MUSCLE_GROUPS = ["Chest", "Back", "Shoulders", "Biceps", "Triceps", "Forearms", "Glutes", "Legs", "Core", "Cardio", "Whole Body"];
-  function muscleGroupOf(name){
-    var m = MUSCLES[name];
-    if (!m || !m.pl) return null;
-    var pl = m.pl;
+     as it carries main-muscle data. "Whole Body" is deliberately
+     NOT a group of its own: a whole-body exercise has no single
+     main muscle, so its sets count toward the specific muscles
+     it lists as its secondary ("Also") muscles instead — and a
+     whole-body exercise whose Also list names no ring group
+     (Flexibility · Mobility, say) adds to no ring. */
+  var MUSCLE_GROUPS = ["Chest", "Back", "Shoulders", "Biceps", "Triceps", "Forearms", "Glutes", "Legs", "Core", "Cardio"];
+  /* Roll one muscle label — a main-muscle label or a single
+     Also-list entry — up into its ring group, or null when the
+     label names no group (Flexibility, Mobility, Balance, Grip
+     and the like are not muscles the rings track). */
+  function groupForLabel(pl){
+    if (!pl) return null;
     if (pl.indexOf("Chest") === 0) return "Chest";
-    if (pl.indexOf("Back") === 0 || pl === "Upper back" || pl === "Lower back") return "Back";
-    if (/shoulder/i.test(pl)) return "Shoulders";
+    if (pl.indexOf("Back") === 0 || pl === "Upper back" || pl === "Lower back" || /^upper back/i.test(pl) || /^lower back/i.test(pl)) return "Back";
+    if (/shoulder/i.test(pl) || pl === "Traps") return "Shoulders";
     if (pl.indexOf("Biceps") === 0) return "Biceps";
     if (pl.indexOf("Triceps") === 0) return "Triceps";
     if (pl.indexOf("Forearms") === 0) return "Forearms";
     if (pl.indexOf("Glutes") === 0) return "Glutes";
-    if (pl === "Quadriceps (front thighs)" || pl === "Hamstrings" || pl === "Calves") return "Legs";
+    if (pl === "Quadriceps (front thighs)" || pl === "Hamstrings" || pl === "Calves" || pl.indexOf("Quadriceps") === 0 || pl.indexOf("Hamstrings") === 0 || pl.indexOf("Calves") === 0 || pl === "Legs") return "Legs";
     if (pl.indexOf("Abs") === 0 || pl.indexOf("Obliques") === 0 || pl.indexOf("Core") === 0) return "Core";
-    if (pl === "Cardio & endurance" || pl === "Legs & Heart") return "Cardio";
-    if (pl === "Whole Body") return "Whole Body";
+    if (pl === "Cardio & endurance" || pl === "Legs & Heart" || pl.indexOf("Cardio") === 0) return "Cardio";
     return null;
+  }
+  function muscleGroupOf(name){
+    var m = MUSCLES[name];
+    if (!m || !m.pl) return null;
+    return groupForLabel(m.pl);
+  }
+  /* Every ring group an exercise's sets count toward: normally
+     just its main muscle's group. A Whole Body exercise counts
+     toward each distinct group named in its Also list instead,
+     or toward nothing when that list names no group. */
+  function muscleGroupsOf(name){
+    var m = MUSCLES[name];
+    if (!m || !m.pl) return [];
+    var grp = groupForLabel(m.pl);
+    if (grp) return [grp];
+    if (m.pl !== "Whole Body") return [];
+    var out = [];
+    (m.sl || "").split("·").forEach(function(part){
+      var g = groupForLabel(part.replace(/^\s+|\s+$/g, ""));
+      if (g && out.indexOf(g) === -1) out.push(g);
+    });
+    return out;
   }
 
   /* Real, already-published anatomy images, one per exact exercise,
@@ -2325,9 +2353,11 @@
         /* The record's per-muscle breakdown: every tick key names
            its exercise ("ei-si"), and that exercise's main muscle
            — its MUSCLES label rolled into a group — claims the
-           set. This is what the This week rings read: muscle use,
-           not sessions, so any session at all (plan days, her
-           Yoga and Cardio extras, custom sessions) moves the
+           set. A Whole Body exercise claims no group itself: its
+           sets go to the groups its Also muscles name (possibly
+           none). This is what the This week rings read: muscle
+           use, not sessions, so any session at all (plan days,
+           her Yoga and Cardio extras, custom sessions) moves the
            rings for the muscles it actually worked. Banking is
            the only moment the per-set detail still exists, so it
            is captured here, alongside the day's totals. */
@@ -2336,8 +2366,9 @@
           if (!map[mk]) continue;
           var mex = dayPlan.exercises[parseInt(mk.split("-")[0], 10)];
           if (!mex) continue;
-          var mgrp = muscleGroupOf(mex.name);
-          if (mgrp) muscles[mgrp] = (muscles[mgrp] || 0) + 1;
+          muscleGroupsOf(mex.name).forEach(function(mgrp){
+            muscles[mgrp] = (muscles[mgrp] || 0) + 1;
+          });
         }
         var existing = null;
         history.forEach(function(r){
@@ -4577,7 +4608,9 @@
     if (hkEl) hkEl.textContent = dayStreak(myLogs);
     /* This week rings: one ring per muscle group, filled by
        this week's logged sets whose exercise's main muscle is
-       that group — muscle use, not sessions. The per-muscle
+       that group — muscle use, not sessions. Whole Body has no
+       ring of its own: those sets land on the groups the
+       exercise's Also muscles name, or nowhere. The per-muscle
        breakdown is banked with every record (see bankMaps), from
        any session at all: plan days, her Yoga and Cardio extras
        and custom sessions all move the rings for the muscles
@@ -4597,8 +4630,9 @@
       targetDays.forEach(function(d){
         var per = {};
         (d.exercises || []).forEach(function(ex){
-          var grp = muscleGroupOf(ex.name);
-          if (grp) per[grp] = (per[grp] || 0) + (ex.reps ? ex.reps.length : 0);
+          muscleGroupsOf(ex.name).forEach(function(grp){
+            per[grp] = (per[grp] || 0) + (ex.reps ? ex.reps.length : 0);
+          });
         });
         for (var grp in per){ if (!targets[grp] || per[grp] > targets[grp]) targets[grp] = per[grp]; }
       });
