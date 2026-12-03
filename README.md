@@ -4,6 +4,8 @@ The Ghumanz family workout app (it installs under the name "Workout"). It runs e
 
 **Live site:** https://harryghumanz.github.io/Workout/
 
+**Icons:** every icon link (icon, shortcut icon, apple-touch-icon) points at the app-icon-152/167/180.png files with a ?v=3 tag; no icon is embedded in the page. An embedded apple-touch-icon-precomposed link carrying the old small G survived earlier exports and iOS kept preferring it on Add to Home Screen, so it was removed for good.
+
 ## What it is
 
 - Two plans: **Male** (brass gold) and **Female** (soft pink). Wording is consistent everywhere: Male and Female, his with Male, her with Female. Each phone remembers its plan and opens on it next time.
