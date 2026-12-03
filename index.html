@@ -48,6 +48,13 @@
     --radius:16px;
   }
   *{ box-sizing:border-box; }
+  /* The app is designed for portrait: on any screen wider than a
+     phone (a phone turned sideways included) the whole app — main
+     page, Home, step layers, review sheets, Settings, Logs — holds
+     to one centered portrait-width column and nothing may scroll
+     or slide sideways. overflow-x:clip rather than hidden, so the
+     sticky week bar keeps sticking. */
+  html, body{ overflow-x:hidden; overflow-x:clip; }
   html{ -webkit-text-size-adjust:100%; background:var(--bg); background-color:var(--bg); }
   body{
     margin:0; background:var(--bg); background-color:var(--bg); color:var(--ink);
@@ -71,7 +78,7 @@
   button:active{ transform:scale(.98); }
   :focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:6px; }
 
-  .wrap{ max-width:1080px; margin:0 auto; padding:0 16px; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 16px; }
 
   /* ---------- Hero ---------- */
   /* The push-up photo sits behind the header text only: it fills the
@@ -84,6 +91,7 @@
     position:relative; overflow:hidden; color:#fff;
     background:var(--bg);
     display:flex; align-items:stretch;
+    width:100%; max-width:430px; margin:0 auto;
     min-height:clamp(240px, 36vw, 340px);
   }
   .hero-bg{
@@ -97,7 +105,7 @@
   }
   /* Only "Ghumanz" sits in the top-left corner of the banner;
      the inner column stretches the full height of the hero. */
-  .hero-inner{ position:relative; z-index:1; width:100%; max-width:1080px; margin:0 auto; padding:12px 16px 18px; text-align:left;
+  .hero-inner{ position:relative; z-index:1; width:100%; max-width:430px; margin:0 auto; padding:12px 16px 18px; text-align:left;
     display:flex; flex-direction:column; }
   .hero .plan-name{ margin:0; line-height:1; }
   /* "Ghumanz" alone gets a stylish script face: flowing letterforms
@@ -145,7 +153,8 @@
   .rev-day h4{ margin:0 0 8px; font-size:1.04rem; }
   .rev-day h4 span{ color:var(--accent); }
   .rev-cols{ display:grid; grid-template-columns:1fr; gap:10px; }
-  @media (min-width:760px){ .rev-cols{ grid-template-columns:1fr 1fr 1fr; } }
+  /* No wide-screen multi-column layouts: the app stays in its one
+     portrait column at every width, so the review columns stack. */
   .rev-col h5{ margin:0 0 5px; font-size:.76rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-faint); }
   .rev-col ul{ margin:0; padding-left:18px; color:var(--ink-soft); font-size:.93rem; }
   .rev-col.in ul{ color:var(--ink); }
@@ -228,7 +237,8 @@
 
   /* ---------- Exercise cards ---------- */
   .cards{ display:grid; grid-template-columns:1fr; gap:16px; padding:18px 0 8px; }
-  @media (min-width:760px){ .cards{ grid-template-columns:1fr 1fr; } }
+  /* Exercise cards stay one column at every width: the portrait
+     column is the whole layout, even on a wide or landscape screen. */
   .card{
     background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
     box-shadow:var(--shadow); position:relative; overflow:hidden;
@@ -654,7 +664,7 @@
      was sliced by the Done button and could not be scrolled to. */
   .finish-overlay{ position:fixed; inset:0; z-index:60; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; background:var(--bg); }
   .finish-overlay[hidden]{ display:none; }
-  .finish-sheet{ flex:0 1 auto; min-height:0; width:100%; max-width:640px; max-height:100%; display:flex; flex-direction:column; overflow:hidden; padding:24px 20px 0; border-radius:20px 20px 0 0; }
+  .finish-sheet{ flex:0 1 auto; min-height:0; width:100%; max-width:430px; max-height:100%; display:flex; flex-direction:column; overflow:hidden; padding:24px 20px 0; border-radius:20px 20px 0 0; }
   .finish-scroll{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; touch-action:pan-y; padding-bottom:8px; }
   .finish-scroll img{ -webkit-user-drag:none; }
   @media (min-width:700px){ .finish-overlay{ justify-content:center; padding:20px; } .finish-sheet{ border-radius:20px; } }
@@ -712,6 +722,7 @@
      session is always visibly moving forward. It replaces the old
      progress dots as the primary indicator. */
   .step-bar{ position:fixed; top:0; left:0; right:0; z-index:58; display:flex; gap:5px;
+    width:100%; max-width:430px; margin-left:auto; margin-right:auto;
     padding:calc(10px + env(safe-area-inset-top)) 14px 10px; pointer-events:none;
     background:var(--bg); border-bottom:1px solid var(--line); box-shadow:0 8px 22px rgba(0,0,0,.45); }
   .step-bar[hidden]{ display:none; }
@@ -755,7 +766,7 @@
      card and no height jump when moving between steps. Content
      taller than the screen still scrolls inside the layer. */
   body.mode-setup #flowView{ position:fixed; inset:0; z-index:54; overflow-y:auto; overscroll-behavior:contain;
-    background:var(--bg); max-width:none; margin:0; padding:calc(42px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
+    background:var(--bg); width:100%; max-width:430px; margin:0 auto; padding:calc(42px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
     display:flex; flex-direction:column; }
   body.mode-setup #flowView .flow-card{ max-width:680px; margin:0 auto; width:100%; flex:1 0 auto; display:flex; flex-direction:column; }
   body.mode-setup #flowBody{ flex:1 1 auto; display:flex; flex-direction:column; }
@@ -766,6 +777,7 @@
   body.mode-setup #flowBody .flow-home-btn{ margin-top:auto; }
   body.mode-setup #flowBody > :nth-last-child(2){ margin-bottom:20px; }
   body.mode-training #cards{ position:fixed; inset:0; z-index:54; overflow-y:auto; overscroll-behavior:contain;
+    width:100%; max-width:430px; margin:0 auto;
     background:var(--bg); padding:calc(42px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));
     display:flex; flex-direction:column; }
   body.mode-training #cards .train-now{ flex:1 0 auto; min-height:0; width:100%; max-width:760px; margin-left:auto; margin-right:auto; display:flex; flex-direction:column; }
@@ -795,7 +807,7 @@
   @keyframes confetti-fall{
     to{ transform:translateY(108vh) rotate(680deg); }
   }
-  .celebrate-card{ position:relative; text-align:center; max-width:560px; max-height:100%; overflow-y:auto; }
+  .celebrate-card{ position:relative; text-align:center; max-width:430px; max-height:100%; overflow-y:auto; }
   .celebrate-title{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:800; text-transform:uppercase;
     font-size:clamp(2.7rem, 12vw, 5rem); line-height:.98; letter-spacing:.01em; color:var(--accent);
     text-shadow:3px 3px 0 rgba(3,7,14,.85), -2px -2px 0 rgba(230,166,184,.35), 0 0 34px var(--accent-soft); }
@@ -1035,7 +1047,7 @@
 
 <nav class="weekbar" aria-label="Workout days">
   <div class="wrap">
-    <div class="days" role="tablist" id="dayTabs"><button type="button" class="day-btn" role="tab" aria-selected="true" aria-label="Monday — Chest &amp; Triceps"><span class="dow">Mon</span><span class="muscle"><span class="muscle-full">Chest &amp; Triceps</span><span class="muscle-short">Chest+Tri</span></span><span class="mini-progress">26 sets</span></button><button type="button" class="day-btn" role="tab" aria-selected="false" aria-label="Wednesday — Back &amp; Biceps"><span class="dow">Wed</span><span class="muscle"><span class="muscle-full">Back &amp; Biceps</span><span class="muscle-short">Back+Bi</span></span><span class="mini-progress">30 sets</span></button><button type="button" class="day-btn" role="tab" aria-selected="false" aria-label="Friday — Shoulders &amp; Abs"><span class="dow">Fri</span><span class="muscle"><span class="muscle-full">Shoulders &amp; Abs</span><span class="muscle-short">Delts+Abs</span></span><span class="mini-progress">27 sets</span></button><button type="button" class="day-btn" role="tab" aria-selected="false" aria-label="Saturday — Legs"><span class="dow">Sat</span><span class="muscle"><span class="muscle-full">Legs</span><span class="muscle-short">Legs</span></span><span class="mini-progress">25 sets</span></button></div>
+    <div class="days" role="tablist" id="dayTabs"><button type="button" class="day-btn" role="tab" aria-selected="true" aria-label="Chest &amp; Triceps"><span class="muscle"><span class="muscle-full">Chest &amp; Triceps</span><span class="muscle-short">Chest+Tri</span></span><span class="mini-progress">26 sets</span></button><button type="button" class="day-btn" role="tab" aria-selected="false" aria-label="Back &amp; Biceps"><span class="muscle"><span class="muscle-full">Back &amp; Biceps</span><span class="muscle-short">Back+Bi</span></span><span class="mini-progress">30 sets</span></button><button type="button" class="day-btn" role="tab" aria-selected="false" aria-label="Shoulders &amp; Abs"><span class="muscle"><span class="muscle-full">Shoulders &amp; Abs</span><span class="muscle-short">Delts+Abs</span></span><span class="mini-progress">27 sets</span></button><button type="button" class="day-btn" role="tab" aria-selected="false" aria-label="Legs"><span class="muscle"><span class="muscle-full">Legs</span><span class="muscle-short">Legs</span></span><span class="mini-progress">25 sets</span></button></div>
     <div class="sticky-progress">
       <span class="progress-pct" id="progressPct">0%</span>
       <div class="progress-main">
@@ -2686,15 +2698,17 @@
       b.className = "day-btn" + (isToday && i === todayIdx ? " is-today" : "");
       b.setAttribute("role", "tab");
       b.setAttribute("aria-selected", (sessionMode === "plan" && i === selected) ? "true" : "false");
-      b.setAttribute("aria-label", day.day + " — " + day.muscle + (isToday && i === todayIdx ? " (today)" : ""));
+      b.setAttribute("aria-label", day.muscle + (isToday && i === todayIdx ? " (today)" : ""));
       var total = totalSets(day), dn = doneSets(week, i);
       var mini = dn === 0 ? total + " sets" : dn + "/" + total + " done";
       if (dn === total && total > 0){ b.classList.add("is-complete"); mini = "Done ✓"; }
-      b.innerHTML = '<span class="dow"></span><span class="muscle"><span class="muscle-full"></span><span class="muscle-short"></span></span><span class="mini-progress"></span>';
-      b.children[0].textContent = day.short + (isToday && i === todayIdx ? " •" : "");
+      /* The card names the combination and its counts only — no
+         weekday: the combinations are not tied to particular days,
+         so no session is offered anywhere with a day attached. */
+      b.innerHTML = '<span class="muscle"><span class="muscle-full"></span><span class="muscle-short"></span></span><span class="mini-progress"></span>';
       b.querySelector(".muscle-full").textContent = day.muscle;
       b.querySelector(".muscle-short").textContent = day.muscleShort || day.muscle;
-      b.children[2].textContent = mini;
+      b.children[1].textContent = mini;
       b.addEventListener("click", function(){ sessionMode = "plan"; selected = i; render(); scrollToDayStart(); });
       tabsEl.appendChild(b);
     });
