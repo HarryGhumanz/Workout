@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="screen-orientation" content="portrait" />
+<meta name="x5-orientation" content="portrait" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#050b16" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -98,22 +100,23 @@
     background:var(--bg);
     display:flex; align-items:stretch;
     width:100%; max-width:430px; margin:0 auto;
-    min-height:clamp(240px, 36vw, 340px);
+    min-height:clamp(170px, 28vw, 240px);
   }
   .hero-bg{
     position:absolute; inset:0; width:100%; height:100%;
     object-fit:cover; object-position:center;
   }
   /* Boxes for the uploaded banners. Sideways keeps the image's own
-     2170x725 (3:1) ratio, so nothing is cropped. Upright, the full
-     4:5 frame made the header swallow over half the screen, so its
-     box is shortened to 1122x980 and the photo is anchored low
-     (object-position 50% 80%): the crop comes off the dark empty
-     space at the top (plus a sliver of empty floor at the bottom),
-     leaving both people fully in frame. */
+     2170x725 (3:1) ratio, so nothing is cropped. Upright, the box is
+     kept short (1122x680) so Home fits a single screen with no
+     scrolling; centred on the photo (object-position 50% 50%), the
+     visible band runs from just above the woman's head to the
+     dumbbells, so the crop comes off the dark empty space at the
+     top and the empty floor at the bottom and both people stay
+     in frame. */
   .hero.has-banner{ min-height:0; }
-  .hero.has-banner.banner-portrait{ aspect-ratio:1122 / 980; }
-  .hero.has-banner.banner-portrait .hero-bg{ object-position:50% 80%; }
+  .hero.has-banner.banner-portrait{ aspect-ratio:1122 / 680; }
+  .hero.has-banner.banner-portrait .hero-bg{ object-position:50% 50%; }
   .hero.has-banner.banner-landscape{ aspect-ratio:2170 / 725; }
   .hero::after{
     content:""; position:absolute; inset:0; pointer-events:none;
@@ -166,8 +169,8 @@
   }
   .ws-note{ margin:10px 0 0; color:var(--ink-soft); font-size:.97rem; }
   .ws-note strong{ color:var(--ink); }
-  .review{ margin-top:14px; border-top:1px solid var(--line); padding-top:16px; }
-  .review h3{ margin:0 0 4px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.45rem; text-transform:uppercase; letter-spacing:.04em; }
+  .review{ margin-top:10px; border-top:1px solid var(--line); padding-top:12px; }
+  .review h3{ margin:0 0 4px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.35rem; text-transform:uppercase; letter-spacing:.04em; }
   .review .rev-sub{ margin:0 0 6px; color:var(--ink-soft); font-size:.94rem; }
   .rev-day{ border-top:1px solid var(--line); padding:12px 0 6px; }
   .rev-day h4{ margin:0 0 8px; font-size:1.04rem; }
@@ -236,7 +239,7 @@
   }
 
   /* ---------- Day header panel ---------- */
-  .day-head{ margin-top:16px; padding:20px; }
+  .day-head{ margin-top:12px; padding:16px; }
   .day-head h2{
     font-family:"Barlow Condensed", sans-serif; font-weight:700; text-transform:uppercase;
     font-size:clamp(2rem, 6vw, 3.1rem); line-height:.95; margin:0;
@@ -264,9 +267,9 @@
     box-shadow:var(--shadow); position:relative; overflow:hidden;
     display:flex; flex-direction:column;
   }
-  .ex-img{ display:block; width:100%; height:264px; object-fit:cover; object-position:center; background:var(--surface-2); }
-  @media (max-width:600px){ .ex-img{ height:228px; } }
-  .card-body{ padding:15px 16px 16px; display:flex; flex-direction:column; flex:1; }
+  .ex-img{ display:block; width:100%; height:196px; object-fit:cover; object-position:center; background:var(--surface-2); }
+  @media (max-width:600px){ .ex-img{ height:168px; } }
+  .card-body{ padding:12px 14px 14px; display:flex; flex-direction:column; flex:1; }
   .group-label{
     grid-column:1 / -1; display:flex; align-items:center; gap:12px;
     font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.35rem;
@@ -296,10 +299,10 @@
      width of the card instead of leaving the right side empty:
      a circle to tick, the set number, the reps, and a chevron.
      The whole row is the toggle. */
-  .sets{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-top:14px; }
+  .sets{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; margin-top:10px; }
   .set-row{
     display:flex; align-items:center; gap:8px; width:100%; min-width:0;
-    min-height:48px; padding:9px 10px; text-align:left;
+    min-height:44px; padding:7px 10px; text-align:left;
     background:var(--tile); border:1px solid var(--line); border-radius:11px; color:var(--ink);
     transition:border-color .15s ease, background .15s ease;
   }
@@ -392,11 +395,11 @@
      crop, so the whole photo shows — heads are no longer sliced off
      the top the way the shared fixed-height box cropped them. His
      photos keep the shared fixed-height cover box, untouched. */
-  .cards.is-female .ex-img{ height:auto; aspect-ratio:3 / 2; }
+  .cards.is-female .ex-img{ height:auto; aspect-ratio:16 / 10; }
 
   /* ---------- Profile bar (plan switch, nickname, view) ---------- */
   .profile-bar{ padding-top:16px; }
-  .profile-card{ padding:20px; }
+  .profile-card{ padding:16px; }
   .profile-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
   .profile-row + .profile-row{ margin-top:10px; }
   .plan-seg .seg-btn{ padding:8px 22px; }
@@ -416,7 +419,7 @@
      Settings entry. Every standing choice (plan, goal, nickname,
      her place / treadmill / level, his week) lives in the Settings
      panels, which show only while Settings is open. */
-  .nav-bar{ padding-top:16px; }
+  .nav-bar{ padding-top:10px; }
   .nav-card{ padding:10px 12px; }
   /* One row only: the Workout / Logs toggle flexes to fill the row
      and the Settings gear sits at its right, the same height as the
@@ -427,16 +430,16 @@
   .nav-row .view-seg .seg-btn{ flex:1 1 0; }
   .settings-entry-btn{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:52px; height:52px; min-height:52px; padding:0; border-radius:999px; }
   .settings-entry-btn svg{ width:22px; height:22px; flex:none; }
-  .settings-title{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.9rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
-  .settings-sub{ margin:6px 0 4px; color:var(--ink-soft); font-size:.95rem; }
-  .settings-done-btn{ margin-top:14px; width:100%; }
+  .settings-title{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.7rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
+  .settings-sub{ margin:5px 0 2px; color:var(--ink-soft); font-size:.94rem; }
+  .settings-done-btn{ margin-top:10px; width:100%; }
 
   /* ---------- Female settings ---------- */
   .female-panel{ padding-top:14px; }
-  .female-card{ padding:16px 18px; }
-  .female-card h3{ margin:0 0 2px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.4rem; text-transform:uppercase; letter-spacing:.04em; }
-  .female-card .fc-sub{ margin:0 0 12px; color:var(--ink-soft); font-size:.94rem; }
-  .fc-group{ margin-top:14px; }
+  .female-card{ padding:14px 16px; }
+  .female-card h3{ margin:0 0 2px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.32rem; text-transform:uppercase; letter-spacing:.04em; }
+  .female-card .fc-sub{ margin:0 0 10px; color:var(--ink-soft); font-size:.92rem; }
+  .fc-group{ margin-top:10px; }
   .fc-group:first-of-type{ margin-top:4px; }
   .fc-label{ display:block; font-size:.76rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:7px; }
   .fc-note{ margin:10px 0 0; color:var(--ink-soft); font-size:.94rem; }
@@ -448,16 +451,16 @@
   @media (max-width:520px){ .level-seg .seg-btn{ flex:1 1 40%; } }
 
   /* ---------- Logs view ---------- */
-  .logs-wrap{ padding-top:16px; }
-  .logs-card{ padding:18px; }
-  .logs-card h2{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.9rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
+  .logs-wrap{ padding-top:10px; }
+  .logs-card{ padding:16px; }
+  .logs-card h2{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.7rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
   .logs-card h2 .logs-nick{ color:var(--accent); }
-  .logs-sub{ margin:6px 0 0; color:var(--ink-soft); font-size:.95rem; }
-  .stat-row{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:16px; }
-  .stat-tile{ background:var(--tile); border:1px solid var(--line); border-radius:12px; padding:12px 10px; text-align:center; }
-  .stat-tile .stat-num{ display:block; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.7rem; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums; }
-  .stat-tile .stat-lab{ display:block; margin-top:5px; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); }
-  .chart-head{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-top:20px; }
+  .logs-sub{ margin:5px 0 0; color:var(--ink-soft); font-size:.94rem; }
+  .stat-row{ display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:12px; }
+  .stat-tile{ background:var(--tile); border:1px solid var(--line); border-radius:12px; padding:9px 8px; text-align:center; }
+  .stat-tile .stat-num{ display:block; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.5rem; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .stat-tile .stat-lab{ display:block; margin-top:3px; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); }
+  .chart-head{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-top:14px; }
   .chart-head h3{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.3rem; text-transform:uppercase; letter-spacing:.04em; }
   .legend{ display:inline-flex; gap:14px; font-size:.85rem; color:var(--ink-soft); }
   .legend .sw{ display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
@@ -465,7 +468,7 @@
   .chart-box svg{ display:block; width:100%; height:auto; }
   .logs-empty{ margin:16px 0 4px; color:var(--ink-soft); }
   .log-list{ margin-top:8px; }
-  .log-row{ display:flex; gap:12px; align-items:center; padding:12px 0; border-top:1px solid var(--line); }
+  .log-row{ display:flex; gap:12px; align-items:center; padding:9px 0; border-top:1px solid var(--line); }
   .log-date{ flex:none; width:52px; text-align:center; }
   .log-date .d-num{ display:block; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.5rem; line-height:1; }
   .log-date .d-mon{ display:block; font-size:.7rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-faint); margin-top:2px; }
@@ -547,44 +550,44 @@
   .train-now{ overflow:hidden; }
   .train-now .ex-img{ height:auto; aspect-ratio:16/10; }
   .cards.is-female .train-now .ex-img{ aspect-ratio:3/2; }
-  .train-body{ padding:18px 18px 20px; }
+  .train-body{ padding:14px 16px 16px; }
   .train-kicker{ display:flex; align-items:center; gap:9px; font-size:.78rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
   .train-kicker .train-group{ color:var(--ink-faint); letter-spacing:.06em; }
-  .train-name{ margin:8px 0 0; font-size:clamp(1.9rem, 6.4vw, 2.7rem); font-weight:800; line-height:1.04; letter-spacing:-.01em; }
-  .train-spec{ margin:9px 0 0; color:var(--ink-soft); font-size:1.05rem; font-weight:500; }
-  .train-dots{ display:flex; align-items:center; gap:7px; margin-top:18px; flex-wrap:wrap; }
+  .train-name{ margin:7px 0 0; font-size:clamp(1.65rem, 5.6vw, 2.3rem); font-weight:800; line-height:1.04; letter-spacing:-.01em; }
+  .train-spec{ margin:6px 0 0; color:var(--ink-soft); font-size:1rem; font-weight:500; }
+  .train-dots{ display:flex; align-items:center; gap:7px; margin-top:12px; flex-wrap:wrap; }
   .train-dot{ width:11px; height:11px; border-radius:50%; border:2px solid var(--ink-faint); flex:none; }
   .train-dot.done{ background:var(--accent); border-color:var(--accent); }
   .train-dot.now{ border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
   .train-dots-label{ margin-left:6px; font-size:.88rem; font-weight:600; color:var(--ink-faint); font-variant-numeric:tabular-nums; }
-  .train-next-btn{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; margin-top:20px; min-height:64px; border:0; border-radius:16px; background:var(--accent); color:var(--accent-ink); font-size:1.22rem; font-weight:800; padding:14px 18px; text-align:center; }
+  .train-next-btn{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; margin-top:14px; min-height:56px; border:0; border-radius:16px; background:var(--accent); color:var(--accent-ink); font-size:1.12rem; font-weight:800; padding:12px 18px; text-align:center; }
   .train-next-btn .tn-sub{ display:block; font-size:.92rem; font-weight:600; opacity:.75; }
-  .train-complete{ padding:30px 22px; text-align:center; }
-  .train-complete h3{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:2.1rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; color:var(--accent); }
-  .train-complete p{ margin:10px auto 0; color:var(--ink-soft); max-width:44ch; }
+  .train-complete{ padding:22px 18px; text-align:center; }
+  .train-complete h3{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.9rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; color:var(--accent); }
+  .train-complete p{ margin:8px auto 0; color:var(--ink-soft); max-width:44ch; }
   /* Session complete: what was just done, as compact rows in the
      same style as the session list and the Finish review — a gold
      tick, the exercise name, and its sets on one short line each.
      The list fills the middle of the card between the headline and
      the actions pinned to the bottom. */
-  .complete-summary{ margin:20px 0 0; text-align:left; }
-  .complete-row{ display:flex; align-items:center; gap:12px; padding:10px 2px; border-top:1px solid var(--line); }
+  .complete-summary{ margin:12px 0 0; text-align:left; }
+  .complete-row{ display:flex; align-items:center; gap:12px; padding:8px 2px; border-top:1px solid var(--line); }
   .complete-check{ flex:none; width:27px; height:27px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:flex; align-items:center; justify-content:center; font-size:.9rem; font-weight:800; }
   .complete-main{ flex:1; min-width:0; }
   .complete-name{ display:block; font-weight:700; font-size:1rem; line-height:1.25; }
   .complete-meta{ display:block; color:var(--ink-soft); font-size:.86rem; margin-top:1px; }
   /* The plain way out of the complete screen, under Review & Finish. */
   .complete-done-btn{ width:100%; margin-top:10px; min-height:56px; font-size:1.05rem; border-radius:16px; }
-  .train-upnext{ display:flex; align-items:center; gap:14px; width:100%; margin-top:14px; padding:12px; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); color:var(--ink); }
-  .train-upnext img{ width:84px; height:64px; object-fit:cover; border-radius:10px; flex:none; background:var(--surface-2); }
+  .train-upnext{ display:flex; align-items:center; gap:12px; width:100%; margin-top:10px; padding:10px; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); color:var(--ink); }
+  .train-upnext img{ width:72px; height:54px; object-fit:cover; border-radius:10px; flex:none; background:var(--surface-2); }
   .train-upnext .tu-main{ flex:1; min-width:0; }
   .train-upnext .tu-kicker{ display:block; font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
   .train-upnext .tu-name{ display:block; font-size:1.12rem; font-weight:700; line-height:1.2; margin-top:2px; }
   .train-upnext .tu-meta{ display:block; color:var(--ink-soft); font-size:.9rem; margin-top:2px; }
   .train-upnext .tu-chev{ flex:none; color:var(--ink-faint); font-size:1.5rem; line-height:1; }
-  .train-list-head{ margin:22px 0 4px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.3rem; text-transform:uppercase; letter-spacing:.04em; }
-  .train-list-note{ margin:0 0 8px; color:var(--ink-faint); font-size:.9rem; }
-  .train-row{ display:flex; align-items:center; gap:12px; width:100%; padding:13px 6px; text-align:left; background:transparent; border:0; border-top:1px solid var(--line); color:var(--ink); min-height:56px; }
+  .train-list-head{ margin:16px 0 4px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.24rem; text-transform:uppercase; letter-spacing:.04em; }
+  .train-list-note{ margin:0 0 6px; color:var(--ink-faint); font-size:.88rem; }
+  .train-row{ display:flex; align-items:center; gap:12px; width:100%; padding:10px 6px; text-align:left; background:transparent; border:0; border-top:1px solid var(--line); color:var(--ink); min-height:48px; }
   .train-row .tr-num{ flex:none; width:32px; height:32px; border-radius:50%; border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.92rem; color:var(--ink-soft); }
   .train-row.done .tr-num{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
   .train-row.now .tr-num{ border-color:var(--accent); color:var(--accent); }
@@ -594,101 +597,90 @@
   .train-row .tr-state{ flex:none; font-size:.76rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-faint); }
   .train-row.now .tr-state{ color:var(--accent); }
   .train-row.done .tr-state{ color:var(--accent); }
-  .train-finish-btn{ width:100%; margin-top:18px; min-height:56px; font-size:1.05rem; }
-  .train-exit-btn{ width:100%; margin-top:10px; min-height:52px; }
+  .train-finish-btn{ width:100%; margin-top:12px; min-height:52px; font-size:1.02rem; }
+  .train-exit-btn{ width:100%; margin-top:8px; min-height:48px; }
 
   /* ---------- What are you training today? ---------- */
-  .today-choice{ padding-top:16px; }
-  .choice-card{ padding:18px; }
-  .choice-card h2{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.65rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
-  .choice-sub{ margin:7px 0 0; color:var(--ink-soft); font-size:.96rem; }
-  .suggest-row{ margin-top:16px; padding:14px; background:var(--tile); border:1px solid var(--line); border-radius:12px; }
+  .today-choice{ padding-top:10px; }
+  .choice-card{ padding:14px; }
+  .choice-card h2{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.5rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
+  .choice-sub{ margin:6px 0 0; color:var(--ink-soft); font-size:.94rem; }
+  .suggest-row{ margin-top:12px; padding:12px; background:var(--tile); border:1px solid var(--line); border-radius:12px; }
   .suggest-row .sg-kicker{ display:block; font-size:.72rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); }
-  .suggest-row .sg-text{ display:block; font-size:1.14rem; font-weight:700; line-height:1.25; margin-top:3px; }
-  .suggest-row .sg-btn{ width:100%; margin-top:12px; min-height:54px; font-size:1.05rem; border-radius:12px; }
-  .resume-row{ margin-top:12px; padding:14px; background:var(--accent-soft); border:1px solid var(--accent); border-radius:12px; }
+  .suggest-row .sg-text{ display:block; font-size:1.08rem; font-weight:700; line-height:1.25; margin-top:3px; }
+  .suggest-row .sg-btn{ width:100%; margin-top:10px; min-height:48px; font-size:1.02rem; border-radius:12px; }
+  .resume-row{ margin-top:10px; padding:12px; background:var(--accent-soft); border:1px solid var(--accent); border-radius:12px; }
   .resume-row .sg-kicker{ display:block; font-size:.72rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); }
-  .resume-row .sg-text{ display:block; font-size:1.08rem; font-weight:700; line-height:1.25; margin-top:3px; }
-  .resume-row .sg-btn{ width:100%; margin-top:12px; min-height:52px; font-size:1.02rem; border-radius:12px; }
-  .build-head{ margin:20px 0 0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.3rem; text-transform:uppercase; letter-spacing:.04em; }
-  .group-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-  .group-chip{ border:1px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:999px; padding:10px 18px; font-weight:700; font-size:1rem; min-height:48px; }
+  .resume-row .sg-text{ display:block; font-size:1.04rem; font-weight:700; line-height:1.25; margin-top:3px; }
+  .resume-row .sg-btn{ width:100%; margin-top:10px; min-height:48px; font-size:1rem; border-radius:12px; }
+  .build-head{ margin:14px 0 0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.22rem; text-transform:uppercase; letter-spacing:.04em; }
+  .group-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .group-chip{ border:1px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:999px; padding:8px 14px; font-weight:700; font-size:.95rem; min-height:42px; }
   .group-chip[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
   .build-btn{ width:100%; margin-top:14px; min-height:56px; font-size:1.08rem; border-radius:12px; }
   .build-btn[disabled]{ opacity:.45; cursor:default; }
   .choice-hint{ margin:10px 0 0; color:var(--ink-faint); font-size:.88rem; }
 
   /* ---------- Home ---------- */
-  .home-card{ padding:26px 22px; margin-top:16px; }
-  .home-name{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:2.4rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
-  .home-plan{ margin:8px 0 0; color:var(--ink-soft); font-size:1rem; font-weight:600; }
-  .home-rec{ margin:22px 0 0; font-size:1.25rem; font-weight:700; line-height:1.35; }
-  .home-start{ width:100%; margin-top:16px; min-height:64px; font-size:1.25rem; border-radius:14px; }
-  .home-more{ margin-top:12px; }
-  .home-status{ margin:16px 0 0; color:var(--ink-soft); font-size:.98rem; }
+  .home-card{ padding:18px; margin-top:12px; }
+  .home-name{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:2.05rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
+  .home-plan{ margin:6px 0 0; color:var(--ink-soft); font-size:.98rem; font-weight:600; }
+  .home-rec{ margin:12px 0 0; font-size:1.12rem; font-weight:700; line-height:1.3; }
+  .home-start{ width:100%; margin-top:12px; min-height:54px; font-size:1.15rem; border-radius:14px; }
+  .home-more{ margin-top:8px; }
+  .home-status{ margin:10px 0 0; color:var(--ink-soft); font-size:.94rem; }
   /* Home stats strip: three numbers from this person's own Logs —
      sessions this week, total sets, day streak — the same figures
      the Logs page computes, in the plan's accent (the shared
      .stat-tile styles carry the accent and label treatment). */
-  .home-stats{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:20px; }
-  /* This week rings: concentric rings, one per combination in
-     this person's plan, each filling with the sets logged for
-     that combination since Monday against its full-session set
-     count. Shades of the plan accent, outermost ring full accent,
-     inner rings progressively lighter tints; the legend beside
-     the rings carries the same shades and the week's set counts. */
-  .home-rings{ margin-top:22px; }
-  .rings-flex{ display:flex; align-items:center; gap:18px; margin-top:12px; }
-  .rings-svg{ flex:none; width:152px; height:152px; }
-  .rings-svg svg{ display:block; width:100%; height:100%; }
-  .ring-track{ fill:none; stroke:var(--line); }
-  .ring-arc{ fill:none; stroke:var(--accent); stroke-linecap:round; }
-  .ring-shade-0{ background-color:var(--accent); }
-  .ring-shade-1{ stroke:color-mix(in srgb, var(--accent) 76%, #ffffff); background-color:color-mix(in srgb, var(--accent) 76%, #ffffff); }
-  .ring-shade-2{ stroke:color-mix(in srgb, var(--accent) 55%, #ffffff); background-color:color-mix(in srgb, var(--accent) 55%, #ffffff); }
-  .ring-shade-3{ stroke:color-mix(in srgb, var(--accent) 36%, #ffffff); background-color:color-mix(in srgb, var(--accent) 36%, #ffffff); }
-  .rings-legend{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:11px; }
-  .ring-row{ display:flex; align-items:center; gap:9px; }
-  .ring-dot{ width:11px; height:11px; border-radius:50%; flex:none; }
-  .ring-name{ flex:1 1 auto; min-width:0; font-size:.95rem; font-weight:600; color:var(--ink); line-height:1.25; }
-  .ring-count{ font-size:.88rem; font-weight:700; color:var(--ink-soft); font-variant-numeric:tabular-nums; white-space:nowrap; }
-  @media (max-width:380px){
-    .rings-flex{ flex-direction:column; }
-    .rings-legend{ width:100%; }
-  }
-  /* Muscle coverage: one bar per combination in this person's
-     plan, filled with the total sets banked for it in their own
-     Logs and scaled to the most-trained combination, in the plan
-     accent. A combination never trained stays empty at 0. */
-  .home-coverage{ margin-top:22px; }
+  .home-stats{ display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:14px; }
+  /* This week rings: one ring per muscle group, in a grid —
+     each ring fills with this week's logged sets whose exercise's
+     main muscle is that group (muscle use, not sessions: any
+     session counts, her Yoga and Cardio extras included) against
+     the most sets that muscle gets in any single session of the
+     plan. The group name and its "X of Y sets" sit under its own
+     ring, so nothing wraps into anything else. Shades of the plan
+     accent cycle across the rings. */
+  .home-rings{ margin-top:14px; }
+  .muscle-rings{ display:grid; grid-template-columns:repeat(4, 1fr); gap:12px 6px; margin-top:10px; }
+  .mring{ display:flex; flex-direction:column; align-items:center; text-align:center; min-width:0; }
+  .mring svg{ display:block; width:58px; height:58px; }
+  .mring .ring-track{ fill:none; stroke:var(--line); }
+  .mring .ring-arc{ fill:none; stroke:var(--accent); stroke-linecap:round; }
+  .mring .ring-shade-1{ stroke:color-mix(in srgb, var(--accent) 76%, #ffffff); }
+  .mring .ring-shade-2{ stroke:color-mix(in srgb, var(--accent) 55%, #ffffff); }
+  .mring .ring-shade-3{ stroke:color-mix(in srgb, var(--accent) 36%, #ffffff); }
+  .mring-name{ margin-top:5px; font-size:.8rem; font-weight:700; color:var(--ink); line-height:1.2; }
+  .mring-count{ font-size:.74rem; font-weight:600; color:var(--ink-soft); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .mring-none{ margin:0; color:var(--ink-soft); font-size:.92rem; }
+  /* Section title on Home (This week rings). The old Muscle
+     coverage bars are gone: the rings are the only coverage
+     visual on Home now. */
   .coverage-title{ margin:0; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); }
-  .cov-row{ margin-top:11px; }
-  .cov-head{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
-  .cov-name{ font-size:.95rem; font-weight:600; color:var(--ink); }
-  .cov-count{ font-size:.88rem; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .cov-track{ margin-top:5px; height:8px; border-radius:999px; background:var(--tile); border:1px solid var(--line); overflow:hidden; }
-  .cov-fill{ height:100%; border-radius:999px; background:var(--accent); }
-  /* Her Categories row: circular photos, one per session in her
-     plan — the four combinations plus Yoga and Cardio — each the
-     lead exercise photo of that session's day, with a short label
-     underneath; tapping a circle starts that session. Her plan
-     only, and the row scrolls sideways when the circles do not
-     fit the card. */
-  .home-cats{ margin-top:22px; }
-  .cat-row{ display:flex; gap:14px; overflow-x:auto; padding:12px 2px 6px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
-  .cat-row::-webkit-scrollbar{ display:none; }
-  .cat-chip{ flex:0 0 auto; width:78px; padding:0; background:none; border:none; font:inherit; cursor:pointer; text-align:center; }
-  .cat-photo{ display:block; width:78px; height:78px; border-radius:50%; object-fit:cover; background:var(--tile); border:2px solid var(--line); }
-  .cat-chip:active .cat-photo{ border-color:var(--accent); }
-  .cat-label{ display:block; margin-top:7px; font-size:.8rem; font-weight:600; line-height:1.25; color:var(--ink-soft); }
-  .home-links{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
-  .home-links .ghost-btn{ flex:1 1 30%; min-height:52px; }
+  /* Her sessions as circular photo chips — not on Home (they
+     were tried there and did not belong); they are the choice
+     UI on her two question screens, "Which combination?" and
+     "What did you train in your last session?": a three-column
+     grid of circles, each the lead exercise photo of that
+     session's day with a short label underneath, all six
+     visible on one screen, tapping a circle picks that session. */
+  .flow-circles{ display:grid; grid-template-columns:repeat(3, 1fr); gap:14px 10px; margin-top:14px; }
+  .circle-choice{ display:flex; flex-direction:column; align-items:center; padding:0; background:none; border:none; font:inherit; cursor:pointer; color:var(--ink); min-width:0; }
+  .cc-photo{ display:block; width:88px; height:88px; border-radius:50%; object-fit:cover; background:var(--tile); border:2px solid var(--line); }
+  .cc-initial{ display:flex; align-items:center; justify-content:center; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.8rem; color:var(--ink-soft); }
+  .circle-choice:active .cc-photo{ border-color:var(--accent); }
+  .circle-choice.suggested .cc-photo{ border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+  .cc-label{ display:block; margin-top:6px; font-size:.82rem; font-weight:600; line-height:1.25; color:var(--ink-soft); text-align:center; }
+  .circle-choice.suggested .cc-label{ color:var(--accent); }
+  .home-links{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .home-links .ghost-btn{ flex:1 1 30%; min-height:48px; }
   /* Last session summary: a few compact lines — the session name,
      when it happened, the areas it covered and its totals. */
-  .last-session-name{ margin:22px 0 0; font-size:1.35rem; font-weight:800; line-height:1.3; }
-  .last-session-line{ margin:8px 0 0; color:var(--ink-soft); font-size:1.02rem; }
-  .last-session-head{ margin:12px 0 0; font-weight:700; font-size:1.08rem; color:var(--accent); font-variant-numeric:tabular-nums; line-height:1.4; }
-  .last-session-empty{ margin:22px 0 0; color:var(--ink-soft); font-size:1.05rem; }
+  .last-session-name{ margin:14px 0 0; font-size:1.3rem; font-weight:800; line-height:1.3; }
+  .last-session-line{ margin:6px 0 0; color:var(--ink-soft); font-size:1rem; }
+  .last-session-head{ margin:10px 0 0; font-weight:700; font-size:1.05rem; color:var(--accent); font-variant-numeric:tabular-nums; line-height:1.4; }
+  .last-session-empty{ margin:14px 0 0; color:var(--ink-soft); font-size:1.02rem; }
   /* Home fills the screen like the step screens do: while Home is
      showing, the page is a flex column at least one viewport tall —
      hero and nav keep their natural height, the Home view stretches
@@ -702,7 +694,7 @@
   body.mode-home .hero, body.mode-home .nav-bar{ flex:none; }
   body.mode-home #homeView:not([hidden]){ flex:1 1 auto; display:flex; flex-direction:column; width:100%; }
   body.mode-home .home-card{ flex:1 1 auto; display:flex; flex-direction:column; }
-  body.mode-home .home-links{ margin-top:auto; padding-top:22px; }
+  body.mode-home .home-links{ margin-top:auto; padding-top:14px; }
   /* In the home flex column, .wrap sections carry margin:0 auto,
      and auto margins make a flex item shrink-wrap to its content
      instead of stretching: the nav card and the Settings panel
@@ -739,14 +731,14 @@
      was sliced by the Done button and could not be scrolled to. */
   .finish-overlay{ position:fixed; inset:0; z-index:60; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; background:var(--bg); }
   .finish-overlay[hidden]{ display:none; }
-  .finish-sheet{ flex:0 1 auto; min-height:0; width:100%; max-width:430px; max-height:100%; display:flex; flex-direction:column; overflow:hidden; padding:24px 20px 0; border-radius:20px 20px 0 0; }
+  .finish-sheet{ flex:0 1 auto; min-height:0; width:100%; max-width:430px; max-height:100%; display:flex; flex-direction:column; overflow:hidden; padding:18px 18px 0; border-radius:20px 20px 0 0; }
   .finish-scroll{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; touch-action:pan-y; padding-bottom:8px; }
   .finish-scroll img{ -webkit-user-drag:none; }
   @media (min-width:700px){ .finish-overlay{ justify-content:center; padding:20px; } .finish-sheet{ border-radius:20px; } }
-  .finish-sheet h2{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.9rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
-  .finish-sheet .fin-sub{ margin:7px 0 0; color:var(--ink-soft); font-size:.96rem; }
-  .finish-list{ margin-top:14px; }
-  .finish-row{ display:flex; align-items:center; gap:12px; width:100%; padding:12px 4px; text-align:left; background:transparent; border:0; border-top:1px solid var(--line); color:var(--ink); min-height:58px; }
+  .finish-sheet h2{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.7rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
+  .finish-sheet .fin-sub{ margin:6px 0 0; color:var(--ink-soft); font-size:.94rem; }
+  .finish-list{ margin-top:10px; }
+  .finish-row{ display:flex; align-items:center; gap:12px; width:100%; padding:9px 4px; text-align:left; background:transparent; border:0; border-top:1px solid var(--line); color:var(--ink); min-height:48px; }
   .finish-row .fin-box{ flex:none; width:27px; height:27px; border-radius:50%; border:2px solid var(--ink-faint); display:flex; align-items:center; justify-content:center; font-size:.95rem; font-weight:800; color:transparent; }
   .finish-row[aria-pressed="true"] .fin-box{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
   .finish-row .fin-main{ flex:1; min-width:0; }
@@ -755,18 +747,18 @@
   .finish-row.off .fin-name, .finish-row.off .fin-meta{ opacity:.45; }
   .finish-row .fin-state{ flex:none; font-size:.76rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-faint); }
   .finish-row[aria-pressed="true"] .fin-state{ color:var(--accent); }
-  .finish-summary{ margin:16px 0 0; font-weight:700; font-size:1.02rem; color:var(--accent); font-variant-numeric:tabular-nums; }
-  .finish-actions{ flex:none; position:relative; z-index:1; display:flex; flex-direction:column; gap:10px; padding:14px 0 calc(20px + env(safe-area-inset-bottom)); background:var(--surface); }
-  .finish-actions .primary-btn{ min-height:58px; font-size:1.1rem; border-radius:14px; width:100%; }
-  .finish-actions .ghost-btn{ min-height:52px; width:100%; }
+  .finish-summary{ margin:10px 0 0; font-weight:700; font-size:1rem; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .finish-actions{ flex:none; position:relative; z-index:1; display:flex; flex-direction:column; gap:8px; padding:10px 0 calc(16px + env(safe-area-inset-bottom)); background:var(--surface); }
+  .finish-actions .primary-btn{ min-height:52px; font-size:1.05rem; border-radius:14px; width:100%; }
+  .finish-actions .ghost-btn{ min-height:48px; width:100%; }
   .finish-actions [hidden]{ display:none; }
 
   /* ---------- Build My Own flow ---------- */
-  .mode-choices{ display:grid; gap:10px; margin-top:12px; }
-  .mode-choice{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:15px 16px; background:var(--tile); border:1px solid var(--line); border-radius:12px; color:var(--ink); text-align:left; min-height:62px; width:100%; }
-  .mode-choice .mc-title{ font-size:1.2rem; font-weight:800; line-height:1.15; }
-  .mode-choice .mc-sub{ color:var(--ink-soft); font-size:.92rem; font-weight:500; }
-  .stage-prompt{ margin:16px 0 0; font-size:1.1rem; font-weight:700; line-height:1.3; }
+  .mode-choices{ display:grid; gap:8px; margin-top:10px; }
+  .mode-choice{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:11px 14px; background:var(--tile); border:1px solid var(--line); border-radius:12px; color:var(--ink); text-align:left; min-height:50px; width:100%; }
+  .mode-choice .mc-title{ font-size:1.08rem; font-weight:800; line-height:1.15; }
+  .mode-choice .mc-sub{ color:var(--ink-soft); font-size:.9rem; font-weight:500; }
+  .stage-prompt{ margin:12px 0 0; font-size:1.05rem; font-weight:700; line-height:1.3; }
   .stage-prompt .sp-major{ color:var(--accent); }
   .group-chip.suggested{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
   .flow-back{ margin-top:12px; }
@@ -775,25 +767,28 @@
   /* One question at a time: while setting up, only the flow card is
      on screen — no day tabs, no exercise lists, no Logs links, no
      competing buttons. Each answer reveals exactly the next step. */
-  .flow-wrap{ padding-top:16px; }
-  .flow-card{ padding:22px 20px; }
-  .flow-q{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:clamp(1.9rem, 6vw, 2.5rem); text-transform:uppercase; letter-spacing:.03em; line-height:1; }
+  .flow-wrap{ padding-top:10px; }
+  .flow-card{ padding:16px; }
+  .flow-q{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:clamp(1.55rem, 5.4vw, 2.1rem); text-transform:uppercase; letter-spacing:.03em; line-height:1.02; }
   .flow-q .fq-accent{ color:var(--accent); }
-  .flow-sub{ margin:9px 0 0; color:var(--ink-soft); font-size:1rem; }
-  .flow-choices{ display:grid; gap:10px; margin-top:18px; }
-  .flow-choice{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:16px; background:var(--tile); border:1px solid var(--line); border-radius:14px; color:var(--ink); text-align:left; min-height:64px; width:100%; }
-  .flow-choice .fc-title{ font-size:1.22rem; font-weight:800; line-height:1.15; }
-  .flow-choice .fc-sub{ color:var(--ink-soft); font-size:.93rem; font-weight:500; }
+  .flow-sub{ margin:6px 0 0; color:var(--ink-soft); font-size:.95rem; }
+  .flow-choices{ display:grid; gap:8px; margin-top:12px; }
+  .flow-choice{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:12px 14px; background:var(--tile); border:1px solid var(--line); border-radius:14px; color:var(--ink); text-align:left; min-height:52px; width:100%; }
+  .flow-choice .fc-title{ font-size:1.08rem; font-weight:800; line-height:1.15; }
+  .flow-choice .fc-sub{ color:var(--ink-soft); font-size:.88rem; font-weight:500; }
   .flow-choice .fc-tag{ font-size:.7rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
   .flow-choice.suggested{ border-color:var(--accent); background:var(--accent-soft); }
-  /* Combination cards lead with a photo: one of the combination's
-     own exercise photos from the plan (hers on her plan, his on
-     his), with the name and counts in a body strip under it. */
-  .flow-choice.has-photo{ padding:0; overflow:hidden; gap:0; }
-  .flow-choice .fc-photo{ display:block; width:100%; aspect-ratio:2/1; object-fit:cover; background:var(--surface-2); }
-  .flow-choice .fc-body{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:13px 16px 15px; }
-  .flow-quiet{ margin-top:14px; }
-  .flow-back-btn{ margin:0 0 16px; min-height:44px; }
+  /* Combination cards are short wide strips: one of the
+     combination's own exercise photos from the plan (hers on her
+     plan, his on his) as a thumbnail on the left, the name and
+     counts beside it. Kept short so every option on a picker
+     screen — four on his plan, six plus the text exits on hers —
+     fits one phone screen with no scrolling. */
+  .flow-choice.has-photo{ flex-direction:row; align-items:stretch; padding:0; overflow:hidden; gap:0; }
+  .flow-choice .fc-photo{ display:block; width:102px; min-height:66px; flex:none; object-fit:cover; background:var(--surface-2); }
+  .flow-choice .fc-body{ display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; padding:10px 12px; min-width:0; }
+  .flow-quiet{ margin-top:10px; }
+  .flow-back-btn{ margin:0 0 10px; min-height:40px; }
 
   /* ---------- Segmented step progress (pinned top bar) ---------- */
   /* One small rectangle per step of the flow and the session,
@@ -821,11 +816,11 @@
      primary action: Back goes back one step, or out to change the
      session on the first step. */
   .cards.train-mode .train-now{ min-height:calc(100dvh - 108px); }
-  .step-back-btn{ min-height:40px; padding:6px 14px; font-size:.9rem; margin-bottom:14px; }
+  .step-back-btn{ min-height:40px; padding:6px 14px; font-size:.9rem; margin-bottom:10px; }
   /* Back + End session: one paired row pinned to the bottom of
      every step screen, below the primary Done button. */
-  .train-step-footer{ display:flex; gap:10px; align-items:stretch; margin-top:14px; width:100%; }
-  .train-step-footer.is-bottom{ margin-top:auto; padding-top:16px; }
+  .train-step-footer{ display:flex; gap:10px; align-items:stretch; margin-top:10px; width:100%; }
+  .train-step-footer.is-bottom{ margin-top:auto; padding-top:10px; }
   .train-step-footer .step-back-btn,
   .train-step-footer .end-session-btn{ flex:1 1 0; margin:0; min-height:44px; padding:6px 14px;
     font-size:.92rem; display:inline-flex; align-items:center; justify-content:center; text-align:center; }
@@ -856,14 +851,23 @@
      bottom of the step. The element just above Home keeps a clear
      gap from it even on steps tall enough to scroll. */
   body.mode-setup #flowBody .flow-home-btn{ margin-top:auto; }
-  body.mode-setup #flowBody > :nth-last-child(2){ margin-bottom:20px; }
+  body.mode-setup #flowBody > :nth-last-child(2){ margin-bottom:12px; }
   body.mode-training #cards{ position:fixed; inset:0; left:0; right:0; z-index:54; overflow-y:auto; overflow-x:clip; overscroll-behavior:contain; touch-action:pan-y;
     width:100%; max-width:none; margin:0;
     background:var(--bg); padding:calc(42px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));
     display:flex; flex-direction:column; }
-  body.mode-training #cards .train-now{ flex:1 0 auto; min-height:0; width:100%; max-width:430px; margin-left:auto; margin-right:auto; display:flex; flex-direction:column; }
+  body.mode-training #cards .train-now{ flex:1 1 auto; min-height:0; width:100%; max-width:430px; margin-left:auto; margin-right:auto; display:flex; flex-direction:column; }
   body.mode-training #cards .train-body,
   body.mode-training #cards .train-complete{ flex:1 1 auto; display:flex; flex-direction:column; }
+  /* The Now card fills the whole layer — no dead band below it —
+     and the exercise photo absorbs most of the spare height: the
+     media block flexes taller than the body block, so the photo
+     grows to balance the text and buttons on the page instead of
+     sitting at a fixed ratio with empty screen underneath. On a
+     step whose text runs long, the photo gives height back down
+     to its floor and the layer scrolls as before. */
+  body.mode-training #cards .train-now .ex-media{ flex:2 1 auto; min-height:168px; display:flex; }
+  body.mode-training #cards .train-now .ex-media .ex-img{ flex:1 1 auto; width:100%; height:100%; min-height:0; aspect-ratio:auto; }
   /* The primary action sits at the same bottom position on every
      Now card and on the completion card. */
   body.mode-training #cards .train-body .train-next-btn,
@@ -925,9 +929,9 @@
   /* Her Gym/Home, treadmill and level controls live inside the
      Settings panel itself (below plan, nickname and goal), not in a
      separate panel: one bordered-off block within the same card. */
-  .female-settings{ margin-top:16px; border-top:1px solid var(--line); padding-top:14px; }
-  .female-settings h3{ margin:0 0 2px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.4rem; text-transform:uppercase; letter-spacing:.04em; }
-  .female-settings .fc-sub{ margin:0 0 12px; color:var(--ink-soft); font-size:.94rem; }
+  .female-settings{ margin-top:12px; border-top:1px solid var(--line); padding-top:10px; }
+  .female-settings h3{ margin:0 0 2px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.32rem; text-transform:uppercase; letter-spacing:.04em; }
+  .female-settings .fc-sub{ margin:0 0 10px; color:var(--ink-soft); font-size:.92rem; }
 
   /* ---------- Exercise picker (Train mode) ---------- */
   /* When a slot is reached, the NOW card is replaced by a picker:
@@ -938,23 +942,23 @@
   .pick-choice{ display:flex; align-items:center; gap:13px; width:100%; padding:10px 12px; text-align:left;
     background:var(--tile); border:1px solid var(--line); border-radius:14px; color:var(--ink); min-height:72px; }
   .pick-choice:active{ border-color:var(--accent); }
-  .pick-choice img{ width:76px; height:58px; object-fit:cover; border-radius:9px; flex:none; background:var(--surface-2); }
+  .pick-choice img{ width:64px; height:48px; object-fit:cover; border-radius:9px; flex:none; background:var(--surface-2); }
   .pick-choice .pk-main{ flex:1; min-width:0; }
   .pick-choice .pk-name{ display:block; font-size:1.08rem; font-weight:700; line-height:1.2; }
   .pick-choice .pk-meta{ display:block; color:var(--ink-soft); font-size:.9rem; margin-top:2px; }
   .pick-choice .pk-chev{ flex:none; color:var(--ink-faint); font-size:1.4rem; line-height:1; }
 
   /* ---------- Effort & rest hints (Now card, text only) ---------- */
-  .train-hint{ margin:10px 0 0; color:var(--ink-soft); font-size:.95rem; line-height:1.4; }
+  .train-hint{ margin:8px 0 0; color:var(--ink-soft); font-size:.93rem; line-height:1.35; }
   .train-hint b{ color:var(--accent); font-weight:700; }
   .train-hint + .train-hint{ margin-top:4px; }
 
   /* ---------- Optional superset finisher ---------- */
-  .superset-offer{ margin-top:20px; padding:16px; background:var(--accent-soft); border:1px solid var(--accent); border-radius:14px; text-align:left; }
+  .superset-offer{ margin-top:14px; padding:12px; background:var(--accent-soft); border:1px solid var(--accent); border-radius:14px; text-align:left; }
   .superset-offer .so-tag{ display:block; font-size:.72rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); }
-  .superset-offer .so-title{ display:block; font-size:1.18rem; font-weight:800; line-height:1.25; margin-top:4px; }
-  .superset-offer .so-text{ margin:6px 0 0; color:var(--ink-soft); font-size:.95rem; }
-  .superset-offer .so-btn{ width:100%; margin-top:12px; min-height:54px; font-size:1.05rem; border-radius:12px; }
+  .superset-offer .so-title{ display:block; font-size:1.12rem; font-weight:800; line-height:1.25; margin-top:3px; }
+  .superset-offer .so-text{ margin:5px 0 0; color:var(--ink-soft); font-size:.93rem; }
+  .superset-offer .so-btn{ width:100%; margin-top:10px; min-height:48px; font-size:1.02rem; border-radius:12px; }
   /* The finisher choices inside the offer: the picker's own rows,
      a touch tighter under the heading. */
   .superset-offer .pick-list{ margin-top:12px; }
@@ -965,32 +969,64 @@
   .so-pic img{ display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:10px; background:var(--surface-2); }
   .so-pic figcaption{ margin-top:6px; text-align:center; font-weight:700; font-size:.98rem; line-height:1.2; color:var(--ink); }
   /* ---------- Settings: lean row list + one-choice editor ---------- */
-  .set-row{ display:flex; align-items:center; gap:14px; width:100%; padding:17px 6px; background:none; border:none; border-bottom:1px solid var(--line); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+  .set-row{ display:flex; align-items:center; gap:14px; width:100%; padding:12px 6px; background:none; border:none; border-bottom:1px solid var(--line); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
   #settingsList .set-row:last-child{ border-bottom:none; }
   .set-label{ font-weight:700; font-size:1.02rem; }
   .set-value{ margin-left:auto; color:var(--ink-soft); font-weight:600; text-align:right; }
   .set-chev{ color:var(--ink-soft); font-size:1.3rem; line-height:1; flex:none; }
   .set-back{ margin:2px 0 10px; padding:0; }
-  .set-edit-title{ margin:0 0 14px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.55rem; letter-spacing:.02em; text-transform:uppercase; color:var(--ink); }
+  .set-edit-title{ margin:0 0 10px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.4rem; letter-spacing:.02em; text-transform:uppercase; color:var(--ink); }
   .set-block .seg{ width:100%; }
   .set-compare-btn{ margin-top:14px; }
   /* The combined superset step's photo pair sits at the card top. */
   .pair-media{ margin-top:0; padding:14px 14px 0; }
   /* The glanceable motivational line on the last steps: large and
      bold, readable across the gym — never tiny print. */
-  .train-cheer{ margin:18px 0 0; font-size:1.55rem; font-weight:800; line-height:1.15; color:var(--accent); }
+  .train-cheer{ margin:12px 0 0; font-size:1.35rem; font-weight:800; line-height:1.15; color:var(--accent); }
   /* End session early: quiet, always findable on the step screens
      once something is done — never louder than the Next button. */
-  .end-session-btn{ display:block; margin:16px auto 0; min-height:40px; padding:6px 18px; font-size:.92rem; color:var(--ink-soft); }
+  .end-session-btn{ display:block; margin:10px auto 0; min-height:40px; padding:6px 18px; font-size:.92rem; color:var(--ink-soft); }
 
   @media (prefers-reduced-motion: reduce){
     .progress-fill, .day-btn, .seg-btn, .set-row, .set-row .box, button{ transition:none; }
     button:active{ transform:none; }
   }
-  .flow-home-btn{ margin-top:20px; }
+  .flow-home-btn{ margin-top:12px; }
+
+  /* ---------- Portrait only ----------
+     The app is locked upright: on a phone held sideways (a
+     landscape viewport no taller than a phone's short side) a
+     full-screen prompt covers everything until the phone is
+     turned back. Taller landscape screens — tablets and desktop
+     windows — are not phones being held sideways, so they are
+     left alone. Pure CSS: the prompt appears and disappears with
+     the orientation itself, no script involved. */
+  .rotate-gate{ display:none; }
+  @media (orientation:landscape) and (max-height:540px){
+    .rotate-gate{ display:flex; position:fixed; inset:0; z-index:300;
+      flex-direction:column; align-items:center; justify-content:center; gap:16px;
+      background:var(--bg); color:var(--ink); text-align:center; padding:24px; }
+    .rotate-gate svg{ width:74px; height:74px; color:var(--accent); }
+    .rotate-gate .rg-title{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700;
+      font-size:1.9rem; text-transform:uppercase; letter-spacing:.04em; line-height:1; }
+    .rotate-gate .rg-sub{ margin:0; color:var(--ink-soft); font-size:1rem; }
+  }
 </style>
 </head>
 <body>
+
+<!-- Portrait-only gate: covers the app on a phone held sideways
+     (see .rotate-gate in the styles) and lifts the moment the
+     phone is upright again. -->
+<div class="rotate-gate" role="alert">
+  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <rect x="14" y="24" width="36" height="24" rx="5" />
+    <path d="M32 14a18 18 0 0 1 15.6 9" />
+    <path d="M48 12v11H37" />
+  </svg>
+  <p class="rg-title">Portrait only</p>
+  <p class="rg-sub">Turn your phone upright.</p>
+</div>
 
 <!-- Segmented step progress: one segment per step of the flow and
      the session, pinned to the top of every step screen. Segments
@@ -1173,19 +1209,8 @@
       <div class="stat-tile"><span class="stat-num" id="homeStatStreak">0</span><span class="stat-lab">Day streak</span></div>
     </div>
     <div class="home-rings">
-      <p class="coverage-title">This week</p>
-      <div class="rings-flex">
-        <div class="rings-svg" id="homeRings" aria-hidden="true"></div>
-        <div class="rings-legend" id="homeRingsLegend"></div>
-      </div>
-    </div>
-    <div class="home-coverage">
-      <p class="coverage-title">Muscle coverage</p>
-      <div id="homeCoverageBars"></div>
-    </div>
-    <div class="home-cats" id="homeCats" hidden>
-      <p class="coverage-title">Categories</p>
-      <div class="cat-row" id="homeCatRow"></div>
+      <p class="coverage-title">This week · by muscle</p>
+      <div class="muscle-rings" id="homeRings"></div>
     </div>
     <div class="home-links">
       <button type="button" class="ghost-btn" id="homeLastBtn">Last session</button>
@@ -1538,8 +1563,50 @@
     "Diamond Push-Ups": { pl:"Triceps", sl:"Chest · Shoulders" },
     "Towel Curls": { pl:"Biceps", sl:"Forearms" },
     "Sliding Leg Curls": { pl:"Hamstrings", sl:"Glutes · Calves" },
-    "Good Mornings": { pl:"Hamstrings", sl:"Glutes · Lower back" }
+    "Good Mornings": { pl:"Hamstrings", sl:"Glutes · Lower back" },
+    "Bridge Pose": { pl:"Glutes", sl:"Hamstrings · Core" },
+    "Chair Pose": { pl:"Quadriceps (front thighs)", sl:"Glutes · Balance" },
+    "Warrior Lunge": { pl:"Quadriceps (front thighs)", sl:"Glutes · Balance" },
+    "Plank Pose": { pl:"Core (deep abs)", sl:"Shoulders · Glutes" },
+    "Seated Twist": { pl:"Obliques", sl:"Core" },
+    "Deep Stretch": { pl:"Whole Body", sl:"Flexibility · Mobility" },
+    "Treadmill Warm-Up": { pl:"Cardio & endurance", sl:"Whole body warm-up" },
+    "Treadmill Finisher": { pl:"Cardio & endurance", sl:"Legs" },
+    "Fast Bodyweight Squats": { pl:"Quadriceps (front thighs)", sl:"Glutes · Cardio" },
+    "March in Place": { pl:"Cardio & endurance", sl:"Whole body warm-up" },
+    "Chair Dips": { pl:"Triceps", sl:"Chest · Front shoulders" },
+    "Doorframe Curls": { pl:"Biceps", sl:"Forearms" },
+    "Self-Resistance Curls": { pl:"Biceps", sl:"Forearms" },
+    "Lying Leg Raises": { pl:"Abs (lower)", sl:"Hip flexors" },
+    "Plank Up-Downs": { pl:"Core (deep abs)", sl:"Shoulders · Triceps" },
+    "Wall Sit": { pl:"Quadriceps (front thighs)", sl:"Glutes" },
+    "Wide Push-Ups": { pl:"Chest", sl:"Triceps · Front shoulders" }
   };
+
+  /* Muscle groups for the This week rings: every exercise's main
+     muscle (its MUSCLES label above) rolls up into one of these
+     groups, so the rings track muscle use, not which session the
+     sets came from. Any exercise in any session counts — plan
+     days, her Yoga and Cardio extras, custom sessions — as long
+     as it carries main-muscle data. */
+  var MUSCLE_GROUPS = ["Chest", "Back", "Shoulders", "Biceps", "Triceps", "Forearms", "Glutes", "Legs", "Core", "Cardio", "Whole Body"];
+  function muscleGroupOf(name){
+    var m = MUSCLES[name];
+    if (!m || !m.pl) return null;
+    var pl = m.pl;
+    if (pl.indexOf("Chest") === 0) return "Chest";
+    if (pl.indexOf("Back") === 0 || pl === "Upper back" || pl === "Lower back") return "Back";
+    if (/shoulder/i.test(pl)) return "Shoulders";
+    if (pl.indexOf("Biceps") === 0) return "Biceps";
+    if (pl.indexOf("Triceps") === 0) return "Triceps";
+    if (pl.indexOf("Forearms") === 0) return "Forearms";
+    if (pl.indexOf("Glutes") === 0) return "Glutes";
+    if (pl === "Quadriceps (front thighs)" || pl === "Hamstrings" || pl === "Calves") return "Legs";
+    if (pl.indexOf("Abs") === 0 || pl.indexOf("Obliques") === 0 || pl.indexOf("Core") === 0) return "Core";
+    if (pl === "Cardio & endurance" || pl === "Legs & Heart") return "Cardio";
+    if (pl === "Whole Body") return "Whole Body";
+    return null;
+  }
 
   /* Real, already-published anatomy images, one per exact exercise,
      found on the web (exercise-guide sites) and saved locally: each
@@ -1985,8 +2052,8 @@
      plan day, with photos from her own exercise library (the
      treadmill photo for the treadmill blocks). They sit after the
      four rotation days in her plan, so the combination picker,
-     the Something different list, her Home Categories row and the
-     day tabs all offer them, while the rotation itself — the
+     the Something different list, the last-session question and
+     the day tabs all offer them, while the rotation itself — the
      recommendation, the next-session link, today's day — keeps
      turning on the four main combinations only: their weekday is
      null, so an extra is never "today's" session. Every exercise
@@ -2239,10 +2306,34 @@
         var total = totalSets(dayPlan);
         if (!total) return;
         var shortKey = dayPlan.short.toLowerCase();
-        var dup = history.some(function(r){
-          return r && r.date === dateStr && r.plan === w && r.day === shortKey && r.done === dn && r.total === total;
+        /* The record's per-muscle breakdown: every tick key names
+           its exercise ("ei-si"), and that exercise's main muscle
+           — its MUSCLES label rolled into a group — claims the
+           set. This is what the This week rings read: muscle use,
+           not sessions, so any session at all (plan days, her
+           Yoga and Cardio extras, custom sessions) moves the
+           rings for the muscles it actually worked. Banking is
+           the only moment the per-set detail still exists, so it
+           is captured here, alongside the day's totals. */
+        var muscles = {};
+        for (var mk in map){
+          if (!map[mk]) continue;
+          var mex = dayPlan.exercises[parseInt(mk.split("-")[0], 10)];
+          if (!mex) continue;
+          var mgrp = muscleGroupOf(mex.name);
+          if (mgrp) muscles[mgrp] = (muscles[mgrp] || 0) + 1;
+        }
+        var existing = null;
+        history.forEach(function(r){
+          if (r && r.date === dateStr && r.plan === w && r.day === shortKey && r.done === dn && r.total === total) existing = r;
         });
-        if (dup) return;
+        if (existing){
+          /* The same session is already banked: never duplicate
+             it — only backfill the breakdown on a record banked
+             before the breakdown existed. */
+          if (!existing.muscles){ existing.muscles = muscles; added = true; }
+          return;
+        }
         var rec = {
           date: dateStr,
           nickname: profile.nickname || "",
@@ -2252,7 +2343,8 @@
           muscle: dayPlan.muscle,
           done: dn,
           total: total,
-          pct: Math.min(100, Math.round(dn / total * 100))
+          pct: Math.min(100, Math.round(dn / total * 100)),
+          muscles: muscles
         };
         if (w === "female"){ rec.place = profile.place; rec.level = profile.level; }
         if (w === "custom" && rec.gender === "female"){ rec.place = dayPlan.place; rec.level = dayPlan.level; }
@@ -4033,12 +4125,13 @@
       wrap.appendChild(b);
       return b;
     }
-    /* A combination card with a photo on top: the picture is one of
-       the combination's own exercise photos from this plan — the
-       first exercise of the day that carries one — so her picker
-       shows her photos and his shows his. The combination name and
-       its exercise/set counts sit in the body strip under the
-       photo. A day with no photo at all falls back to the plain
+    /* A combination card with a photo strip: the picture is one
+       of the combination's own exercise photos from this plan —
+       the first exercise of the day that carries one — so her
+       picker shows her photos and his shows his. The combination
+       name and its exercise/set counts sit beside the photo, so
+       the card stays short enough for every option to fit one
+       screen. A day with no photo at all falls back to the plain
        text card. */
     function comboPhoto(day){
       var img = null;
@@ -4068,6 +4161,49 @@
       body.querySelector(".fc-title").textContent = cardTitle;
       if (subTxt) body.querySelector(".fc-sub").textContent = subTxt;
       b.appendChild(body);
+      b.addEventListener("click", onClick);
+      wrap.appendChild(b);
+      return b;
+    }
+    /* Her question screens offer the sessions as circular photo
+       chips instead: the same lead photo photoChoice uses, in a
+       circle with a short label underneath, in a three-column
+       grid — all six sessions (the four combinations plus Yoga
+       and Cardio) on one screen. Used by the "Which
+       combination?" picker and the last-session question on her
+       plan only; his screens keep the photo strips. A day with
+       no photo falls back to a circle carrying its initial. */
+    var CIRCLE_LABELS = { "Upper Body": "Upper Body", "Lower Body & Glutes": "Lower Body", "Full Body": "Full Body", "Glutes, Core & Cardio": "Glutes & Core", "Yoga": "Yoga", "Cardio": "Cardio" };
+    function circles(){
+      var w = document.createElement("div");
+      w.className = "flow-circles";
+      flowBodyEl.appendChild(w);
+      return w;
+    }
+    function circleChoice(wrap, day, label, counts, onClick, suggested){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "circle-choice" + (suggested ? " suggested" : "");
+      b.setAttribute("aria-label", label + (counts ? " — " + counts : ""));
+      var img = comboPhoto(day);
+      if (img){
+        var ph = document.createElement("img");
+        ph.className = "cc-photo";
+        ph.src = imgSrc(img);
+        ph.alt = "";
+        ph.loading = "lazy";
+        b.appendChild(ph);
+      } else {
+        var ini = document.createElement("span");
+        ini.className = "cc-photo cc-initial";
+        ini.setAttribute("aria-hidden", "true");
+        ini.textContent = label.charAt(0);
+        b.appendChild(ini);
+      }
+      var lb = document.createElement("span");
+      lb.className = "cc-label";
+      lb.textContent = CIRCLE_LABELS[label] || label;
+      b.appendChild(lb);
       b.addEventListener("click", onClick);
       wrap.appendChild(b);
       return b;
@@ -4150,18 +4286,38 @@
     } else if (flowStep === "lastq"){
       q("What did you train in your last session?");
       sub("Asked once only.");
-      var wq = choices();
-      sessionNames().forEach(function(name, idx){
-        var sDay = sessionDays()[idx];
-        var pickSession = function(){
-          pendingRec = recAfterSession(idx, name);
-          recManual = true;
-          flowStep = "rec";
-          paintFlow();
-        };
-        if (sDay) photoChoice(wq, sDay, sDay.exercises.length + " exercises · " + totalSets(sDay) + " sets", "", pickSession, false, name);
-        else choice(wq, name, "", "", pickSession, false);
-      });
+      var wq;
+      if (profile.gender === "female"){
+        /* Her six sessions as circular photo chips, all on one
+           screen; the two text exits stay as plain choices under
+           the grid. */
+        var wqc = circles();
+        sessionNames().forEach(function(name, idx){
+          var sDay = sessionDays()[idx];
+          var pickSession = function(){
+            pendingRec = recAfterSession(idx, name);
+            recManual = true;
+            flowStep = "rec";
+            paintFlow();
+          };
+          if (sDay) circleChoice(wqc, sDay, name, sDay.exercises.length + " exercises · " + totalSets(sDay) + " sets", pickSession, false);
+          else choice(wqc, name, "", "", pickSession, false);
+        });
+        wq = choices();
+      } else {
+        wq = choices();
+        sessionNames().forEach(function(name, idx){
+          var sDay = sessionDays()[idx];
+          var pickSession = function(){
+            pendingRec = recAfterSession(idx, name);
+            recManual = true;
+            flowStep = "rec";
+            paintFlow();
+          };
+          if (sDay) photoChoice(wq, sDay, sDay.exercises.length + " exercises · " + totalSets(sDay) + " sets", "", pickSession, false, name);
+          else choice(wq, name, "", "", pickSession, false);
+        });
+      }
       choice(wq, "I haven't trained yet", "", "", function(){
         pendingRec = recFirstSession("Fresh start. First in your pattern: " + sessionNames()[0] + ".");
         recManual = true;
@@ -4211,10 +4367,19 @@
       }, false);
     } else if (flowStep === "day"){
       q("Which combination?");
-      var w3 = choices();
-      PLANS[week].forEach(function(day, i){
-        photoChoice(w3, day, day.exercises.length + " exercises · " + totalSets(day) + " sets", i === todayIdx ? "Suggested" : "", function(){ planStartFrom = "day"; askTreadPlaceOrStart(i); }, i === todayIdx);
-      });
+      if (profile.gender === "female"){
+        /* Her six sessions as circular photo chips, all on one
+           screen; today's session carries the suggested ring. */
+        var w3c = circles();
+        sessionDays().forEach(function(day, i){
+          circleChoice(w3c, day, day.muscle, day.exercises.length + " exercises · " + totalSets(day) + " sets", function(){ planStartFrom = "day"; askTreadPlaceOrStart(i); }, i === todayIdx);
+        });
+      } else {
+        var w3 = choices();
+        PLANS[week].forEach(function(day, i){
+          photoChoice(w3, day, day.exercises.length + " exercises · " + totalSets(day) + " sets", i === todayIdx ? "Suggested" : "", function(){ planStartFrom = "day"; askTreadPlaceOrStart(i); }, i === todayIdx);
+        });
+      }
     } else if (flowStep === "mode"){
       q("Single muscle or multiple?");
       var w4 = choices();
@@ -4394,153 +4559,61 @@
     if (hsEl) hsEl.textContent = setsTotal;
     var hkEl = document.getElementById("homeStatStreak");
     if (hkEl) hkEl.textContent = dayStreak(myLogs);
-    /* This week rings: one concentric ring per combination in
-       this person's plan, filled by the sets logged for that
-       combination since Monday (the same week the stats strip
-       counts) against that combination's full-session set count
-       in the current plan — a full session's worth closes the
-       ring. Records resolve to combinations exactly as the
-       coverage bars below do; custom sessions and her Yoga /
-       Cardio extras are not plan combinations and never land
-       on a ring. Real Logs numbers only: a combination not
-       trained this week stays an empty track at 0. */
+    /* This week rings: one ring per muscle group, filled by
+       this week's logged sets whose exercise's main muscle is
+       that group — muscle use, not sessions. The per-muscle
+       breakdown is banked with every record (see bankMaps), from
+       any session at all: plan days, her Yoga and Cardio extras
+       and custom sessions all move the rings for the muscles
+       they worked. A group's target is the most sets that
+       muscle gets in any single session of this person's plan
+       (his main and alternative weeks both count); a group the
+       plan never trains still earns a ring when the week used
+       it, closing at its own week's count. Same rule on both
+       plans. Records banked before the breakdown existed carry
+       none, so they add nothing here — today's are re-synced
+       from the live ticks on every save, so today's work always
+       shows. */
     var ringsEl = document.getElementById("homeRings");
-    var ringsLegendEl = document.getElementById("homeRingsLegend");
-    if (ringsEl && ringsLegendEl){
-      var rNames = sessionNames();
-      var rDays = sessionDays();
-      var weekSets = {};
-      rNames.forEach(function(n){ weekSets[n] = 0; });
-      myLogs.forEach(function(r){
-        if (r.plan === "custom") return;
-        var d = parseKey(r.date);
-        if (!d || d < wkStart) return;
-        var nm = r.muscle;
-        if (!nm || weekSets[nm] === undefined){
-          nm = null;
-          var days = PLANS[r.plan] || [];
-          days.forEach(function(dd){ if (dd.short && dd.short.toLowerCase() === r.day) nm = dd.muscle; });
-        }
-        if (nm && weekSets[nm] !== undefined) weekSets[nm] += r.done || 0;
-      });
-      var fullSets = {};
-      rNames.forEach(function(n){
-        fullSets[n] = 0;
-        rDays.forEach(function(d){ if (d.muscle === n) fullSets[n] = totalSets(d); });
-      });
-      var svgParts = [];
-      rNames.forEach(function(n, i){
-        var rad = 83 - i * 17;
-        var circ = 2 * Math.PI * rad;
-        var frac = fullSets[n] ? Math.min(1, weekSets[n] / fullSets[n]) : 0;
-        svgParts.push('<circle class="ring-track" cx="90" cy="90" r="' + rad + '" stroke-width="12"/>');
-        if (frac > 0){
-          svgParts.push('<circle class="ring-arc ring-shade-' + i + '" cx="90" cy="90" r="' + rad + '" stroke-width="12" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - frac)).toFixed(1) + '" transform="rotate(-90 90 90)"/>');
-        }
-      });
-      ringsEl.innerHTML = '<svg viewBox="0 0 180 180" aria-hidden="true">' + svgParts.join("") + "</svg>";
-      ringsLegendEl.innerHTML = "";
-      rNames.forEach(function(n, i){
-        var row = document.createElement("div");
-        row.className = "ring-row";
-        var dot = document.createElement("span");
-        dot.className = "ring-dot ring-shade-" + i;
-        dot.setAttribute("aria-hidden", "true");
-        var nmEl = document.createElement("span");
-        nmEl.className = "ring-name";
-        nmEl.textContent = n;
-        var ctEl = document.createElement("span");
-        ctEl.className = "ring-count";
-        ctEl.textContent = fullSets[n] ? weekSets[n] + " of " + fullSets[n] + " sets" : weekSets[n] + (weekSets[n] === 1 ? " set" : " sets");
-        row.appendChild(dot);
-        row.appendChild(nmEl);
-        row.appendChild(ctEl);
-        ringsLegendEl.appendChild(row);
-      });
-    }
-    /* Muscle coverage under the stats strip: total sets banked
-       per combination in this person's plan, from their own Logs
-       only, bars scaled to the most-trained combination. Custom
-       sessions are not plan combinations, so they never land in
-       a bar; a combination never trained stays empty at 0. */
-    var covEl = document.getElementById("homeCoverageBars");
-    if (covEl){
-      covEl.innerHTML = "";
-      var names = sessionNames();
-      var totals = {};
-      names.forEach(function(n){ totals[n] = 0; });
-      myLogs.forEach(function(r){
-        if (r.plan === "custom") return;
-        var nm = r.muscle;
-        if (!nm || totals[nm] === undefined){
-          nm = null;
-          var days = PLANS[r.plan] || [];
-          days.forEach(function(d){ if (d.short && d.short.toLowerCase() === r.day) nm = d.muscle; });
-        }
-        if (nm && totals[nm] !== undefined) totals[nm] += r.done || 0;
-      });
-      var maxCov = 0;
-      names.forEach(function(n){ if (totals[n] > maxCov) maxCov = totals[n]; });
-      names.forEach(function(n){
-        var row = document.createElement("div");
-        row.className = "cov-row";
-        var head = document.createElement("div");
-        head.className = "cov-head";
-        var nmEl = document.createElement("span");
-        nmEl.className = "cov-name";
-        nmEl.textContent = n;
-        var ctEl = document.createElement("span");
-        ctEl.className = "cov-count";
-        ctEl.textContent = totals[n] + (totals[n] === 1 ? " set" : " sets");
-        head.appendChild(nmEl);
-        head.appendChild(ctEl);
-        var track = document.createElement("div");
-        track.className = "cov-track";
-        var fill = document.createElement("div");
-        fill.className = "cov-fill";
-        fill.style.width = (maxCov ? Math.round(totals[n] / maxCov * 100) : 0) + "%";
-        track.appendChild(fill);
-        row.appendChild(head);
-        row.appendChild(track);
-        covEl.appendChild(row);
-      });
-    }
-    /* Her Categories row: circular photos, one per session in
-       her plan — the four combinations plus the Yoga and Cardio
-       extras — each showing that session's lead exercise photo.
-       Tapping a circle starts that session exactly as picking
-       it in the combination picker does. Her plan only: on his
-       the row stays hidden and empty. */
-    var catsEl = document.getElementById("homeCats");
-    if (catsEl){
-      if (g !== "female"){
-        catsEl.hidden = true;
-      } else {
-        catsEl.hidden = false;
-        var catRow = document.getElementById("homeCatRow");
-        catRow.innerHTML = "";
-        var catLabels = { "Upper Body": "Upper Body", "Lower Body & Glutes": "Lower Body", "Full Body": "Full Body", "Glutes, Core & Cardio": "Glutes & Core", "Yoga": "Yoga", "Cardio": "Cardio" };
-        (PLANS.female || []).forEach(function(day, idx){
-          var lead = null;
-          (day.exercises || []).forEach(function(e2){ if (!lead && e2.img) lead = e2; });
-          if (!lead) return;
-          var chip = document.createElement("button");
-          chip.type = "button";
-          chip.className = "cat-chip";
-          chip.setAttribute("aria-label", "Train " + day.muscle);
-          var ph = document.createElement("img");
-          ph.className = "cat-photo";
-          ph.src = imgSrc(lead.img);
-          ph.alt = "";
-          ph.loading = "lazy";
-          var lb = document.createElement("span");
-          lb.className = "cat-label";
-          lb.textContent = catLabels[day.muscle] || day.muscle;
-          chip.appendChild(ph);
-          chip.appendChild(lb);
-          chip.addEventListener("click", function(){ startCombinationFromHome(idx); });
-          catRow.appendChild(chip);
+    if (ringsEl){
+      var targetDays = g === "female" ? (PLANS.female || []) : (PLANS.main || []).concat(PLANS.alt || []);
+      var targets = {};
+      targetDays.forEach(function(d){
+        var per = {};
+        (d.exercises || []).forEach(function(ex){
+          var grp = muscleGroupOf(ex.name);
+          if (grp) per[grp] = (per[grp] || 0) + (ex.reps ? ex.reps.length : 0);
         });
+        for (var grp in per){ if (!targets[grp] || per[grp] > targets[grp]) targets[grp] = per[grp]; }
+      });
+      var weekMuscles = {};
+      myLogs.forEach(function(r){
+        var d = parseKey(r.date);
+        if (!d || d < wkStart || !r.muscles) return;
+        for (var grp in r.muscles) weekMuscles[grp] = (weekMuscles[grp] || 0) + (r.muscles[grp] || 0);
+      });
+      ringsEl.innerHTML = "";
+      var shown = 0;
+      MUSCLE_GROUPS.forEach(function(grp){
+        var wk = weekMuscles[grp] || 0;
+        var tg = targets[grp] || 0;
+        if (!tg && !wk) return;
+        var full = tg || wk;
+        var frac = full ? Math.min(1, wk / full) : 0;
+        var circ = 2 * Math.PI * 30;
+        var cell = document.createElement("div");
+        cell.className = "mring";
+        cell.innerHTML = '<svg viewBox="0 0 72 72" aria-hidden="true"><circle class="ring-track" cx="36" cy="36" r="30" stroke-width="7"/><circle class="ring-arc ring-shade-' + (shown % 4) + '" cx="36" cy="36" r="30" stroke-width="7" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - frac)).toFixed(1) + '" transform="rotate(-90 36 36)"/></svg><span class="mring-name"></span><span class="mring-count"></span>';
+        cell.querySelector(".mring-name").textContent = grp;
+        cell.querySelector(".mring-count").textContent = wk + " of " + full + " sets";
+        ringsEl.appendChild(cell);
+        shown++;
+      });
+      if (!shown){
+        var noneEl = document.createElement("p");
+        noneEl.className = "mring-none";
+        noneEl.textContent = "No sets logged yet this week.";
+        ringsEl.appendChild(noneEl);
       }
     }
   }
@@ -4642,19 +4715,6 @@
   function closeLastSession(){
     lastSessionOpen = false;
     applyChrome();
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }
-  /* A Categories circle on her Home: starts that session the
-     same way picking it in the combination picker does — through
-     the flow's own start path, so the one-time equipment question
-     still lands exactly as it does from the picker. */
-  function startCombinationFromHome(i){
-    appMode = "setup";
-    flowDismissed = false;
-    settingsOpen = false;
-    planStartFrom = "day";
-    applyChrome();
-    askTreadPlaceOrStart(i);
     window.scrollTo({ top: 0, behavior: "auto" });
   }
   function homeStart(){
