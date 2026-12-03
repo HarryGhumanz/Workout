@@ -523,7 +523,7 @@
      preview, then the rest of the day as a plain tappable list. No
      per-set controls exist anywhere in this view — sets and reps are
      information only, and one tap on Next counts the whole exercise. */
-  .cards.train-mode{ display:block; max-width:760px; margin:0 auto; }
+  .cards.train-mode{ display:block; max-width:430px; margin:0 auto; }
   .train-now{ overflow:hidden; }
   .train-now .ex-img{ height:auto; aspect-ratio:16/10; }
   .cards.is-female .train-now .ex-img{ aspect-ratio:3/2; }
@@ -722,8 +722,8 @@
      session is always visibly moving forward. It replaces the old
      progress dots as the primary indicator. */
   .step-bar{ position:fixed; top:0; left:0; right:0; z-index:58; display:flex; gap:5px;
-    width:100%; max-width:430px; margin-left:auto; margin-right:auto;
-    padding:calc(10px + env(safe-area-inset-top)) 14px 10px; pointer-events:none;
+    width:100%; max-width:none; margin:0; overflow-x:clip;
+    padding:calc(10px + env(safe-area-inset-top)) max(14px, calc((100vw - 430px) / 2 + 14px)) 10px max(14px, calc((100vw - 430px) / 2 + 14px)); pointer-events:none;
     background:var(--bg); border-bottom:1px solid var(--line); box-shadow:0 8px 22px rgba(0,0,0,.45); }
   .step-bar[hidden]{ display:none; }
   .step-seg{ flex:1 1 0; height:12px; border-radius:3px; background:rgba(160,182,214,.45);
@@ -765,10 +765,10 @@
      cards, completion), so there is no dead space below a short
      card and no height jump when moving between steps. Content
      taller than the screen still scrolls inside the layer. */
-  body.mode-setup #flowView{ position:fixed; inset:0; z-index:54; overflow-y:auto; overscroll-behavior:contain;
-    background:var(--bg); width:100%; max-width:430px; margin:0 auto; padding:calc(42px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
+  body.mode-setup #flowView{ position:fixed; inset:0; left:0; right:0; z-index:54; overflow-y:auto; overflow-x:clip; overscroll-behavior:contain; touch-action:pan-y;
+    background:var(--bg); width:100%; max-width:none; margin:0; padding:calc(42px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
     display:flex; flex-direction:column; }
-  body.mode-setup #flowView .flow-card{ max-width:680px; margin:0 auto; width:100%; flex:1 0 auto; display:flex; flex-direction:column; }
+  body.mode-setup #flowView .flow-card{ max-width:430px; margin:0 auto; width:100%; flex:1 0 auto; display:flex; flex-direction:column; }
   body.mode-setup #flowBody{ flex:1 1 auto; display:flex; flex-direction:column; }
   /* The choices belong with the question at the top of the card,
      grouped directly under it — only the Home button rests at the
@@ -776,11 +776,11 @@
      gap from it even on steps tall enough to scroll. */
   body.mode-setup #flowBody .flow-home-btn{ margin-top:auto; }
   body.mode-setup #flowBody > :nth-last-child(2){ margin-bottom:20px; }
-  body.mode-training #cards{ position:fixed; inset:0; z-index:54; overflow-y:auto; overscroll-behavior:contain;
-    width:100%; max-width:430px; margin:0 auto;
+  body.mode-training #cards{ position:fixed; inset:0; left:0; right:0; z-index:54; overflow-y:auto; overflow-x:clip; overscroll-behavior:contain; touch-action:pan-y;
+    width:100%; max-width:none; margin:0;
     background:var(--bg); padding:calc(42px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));
     display:flex; flex-direction:column; }
-  body.mode-training #cards .train-now{ flex:1 0 auto; min-height:0; width:100%; max-width:760px; margin-left:auto; margin-right:auto; display:flex; flex-direction:column; }
+  body.mode-training #cards .train-now{ flex:1 0 auto; min-height:0; width:100%; max-width:430px; margin-left:auto; margin-right:auto; display:flex; flex-direction:column; }
   body.mode-training #cards .train-body,
   body.mode-training #cards .train-complete{ flex:1 1 auto; display:flex; flex-direction:column; }
   /* The primary action sits at the same bottom position on every
@@ -789,12 +789,21 @@
   body.mode-training #cards .train-complete .train-next-btn{ margin-top:auto; }
   body.mode-training #cards .train-upnext,
   body.mode-training #cards .train-list-toggle,
-  body.mode-training #cards > div{ max-width:760px; margin-left:auto; margin-right:auto; }
+  body.mode-training #cards > div{ max-width:430px; margin-left:auto; margin-right:auto; width:100%; }
   /* During a live session the layer holds ONLY the current step card:
      no up-next strip and no session list below it to peek or scroll to. */
   body.mode-training #cards .train-upnext,
   body.mode-training #cards .train-list-toggle,
   body.mode-training #cards > div{ display:none !important; }
+  /* Landscape lock: the step layers above are full-viewport (not a
+     430px strip), so in landscape their navy background fills the
+     whole screen and the centred 430px card is the only thing on
+     it — the page behind can never peek in from the sides, and
+     neither the window nor the layer can slide sideways. */
+  body.mode-setup, body.mode-training{ width:100%; max-width:100vw; }
+  body.mode-training #cards *, body.mode-setup #flowView *{ min-width:0; }
+  body.mode-training #cards img, body.mode-setup #flowView img{ max-width:100%; }
+  .finish-overlay, .celebrate-overlay, .nick-overlay{ overflow-x:clip; }
 
   /* ---------- Celebration (workout finished & saved) ---------- */
   .celebrate-overlay{ position:fixed; inset:0; z-index:70; display:flex; align-items:center; justify-content:center;
@@ -5039,19 +5048,21 @@
       currentView = "logs";
     } else {
       currentView = "workout";
-      /* Entering the workout view is browsing, never a return to
-         a finished session's completion card: dismiss any live
-         completion moment and repaint below, so the Workout tab
-         always lands on the plan's session
-         view, whatever state today's session is in. */
+      /* The Workout tab is a pure tab, exactly like Logs: tapping
+         it only switches to the Workout page (Home) and never
+         starts or opens a session flow. Start, Resume and Train
+         another session — the buttons inside that page — are the
+         only ways a session begins. Dismiss any live completion
+         moment so the tab never returns to a finished card. */
       completeLive = {};
-      appMode = (sessionStarted || flowDismissed) ? "training" : "setup";
+      flowDismissed = true;
+      appMode = "home";
     }
     viewWorkoutBtn.setAttribute("aria-pressed", appMode === "logs" ? "false" : "true");
     viewLogsBtn.setAttribute("aria-pressed", appMode === "logs" ? "true" : "false");
     paintProfileUI();
     if (appMode === "logs"){ renderLogs(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-    else if (appMode === "training"){ render(); }
+    else if (appMode === "home"){ applyChrome(); paintHome(); window.scrollTo({ top: 0, behavior: "smooth" }); }
   }
   viewWorkoutBtn.addEventListener("click", function(){ setView("workout"); });
   viewLogsBtn.addEventListener("click", function(){ setView("logs"); });
