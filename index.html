@@ -582,10 +582,22 @@
   .build-btn[disabled]{ opacity:.45; cursor:default; }
   .choice-hint{ margin:10px 0 0; color:var(--ink-faint); font-size:.88rem; }
 
+  /* ---------- Home ---------- */
+  .home-card{ padding:26px 22px; margin-top:16px; }
+  .home-name{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:2.4rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
+  .home-plan{ margin:8px 0 0; color:var(--ink-soft); font-size:1rem; font-weight:600; }
+  .home-rec{ margin:22px 0 0; font-size:1.25rem; font-weight:700; line-height:1.35; }
+  .home-start{ width:100%; margin-top:16px; min-height:64px; font-size:1.25rem; border-radius:14px; }
+  .home-more{ margin-top:12px; }
+  .home-status{ margin:16px 0 0; color:var(--ink-soft); font-size:.98rem; }
+  .home-links{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+  .home-links .ghost-btn{ flex:1 1 30%; min-height:52px; }
+
   /* ---------- Finish review ---------- */
   .finish-overlay{ position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; background:var(--bg); }
   .finish-overlay[hidden]{ display:none; }
-  .finish-sheet{ width:100%; max-width:640px; max-height:92vh; overflow-y:auto; padding:24px 20px calc(20px + env(safe-area-inset-bottom)); border-radius:20px 20px 0 0; }
+  .finish-sheet{ width:100%; max-width:640px; max-height:92vh; max-height:92dvh; display:flex; flex-direction:column; overflow:hidden; padding:24px 20px calc(20px + env(safe-area-inset-bottom)); border-radius:20px 20px 0 0; }
+  .finish-scroll{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
   @media (min-width:700px){ .finish-overlay{ align-items:center; padding:20px; } .finish-sheet{ border-radius:20px; } }
   .finish-sheet h2{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.9rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
   .finish-sheet .fin-sub{ margin:7px 0 0; color:var(--ink-soft); font-size:.96rem; }
@@ -600,7 +612,7 @@
   .finish-row .fin-state{ flex:none; font-size:.76rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-faint); }
   .finish-row[aria-pressed="true"] .fin-state{ color:var(--accent); }
   .finish-summary{ margin:16px 0 0; font-weight:700; font-size:1.02rem; color:var(--accent); font-variant-numeric:tabular-nums; }
-  .finish-actions{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+  .finish-actions{ flex:none; display:flex; flex-direction:column; gap:10px; margin-top:14px; }
   .finish-actions .primary-btn{ min-height:58px; font-size:1.1rem; border-radius:14px; width:100%; }
   .finish-actions .ghost-btn{ min-height:52px; width:100%; }
 
@@ -667,10 +679,10 @@
      screen. The segmented step bar stays pinned above the layer. */
   body.mode-setup, body.mode-training{ overflow:hidden; height:100dvh; }
   body.mode-setup #flowView{ position:fixed; inset:0; z-index:54; overflow-y:auto; overscroll-behavior:contain;
-    background:var(--bg); max-width:none; margin:0; padding:calc(52px + env(safe-area-inset-top)) 16px 32px; }
+    background:var(--bg); max-width:none; margin:0; padding:calc(52px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom)); }
   body.mode-setup #flowView .flow-card{ max-width:680px; margin:0 auto; }
   body.mode-training #cards{ position:fixed; inset:0; z-index:54; overflow-y:auto; overscroll-behavior:contain;
-    background:var(--bg); padding:calc(52px + env(safe-area-inset-top)) 14px 32px; }
+    background:var(--bg); padding:calc(52px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom)); }
   body.mode-training #cards .train-now{ min-height:calc(100dvh - 92px - env(safe-area-inset-top)); max-width:760px; margin-left:auto; margin-right:auto; }
   body.mode-training #cards .train-upnext,
   body.mode-training #cards .train-list-toggle,
@@ -692,7 +704,7 @@
   @keyframes confetti-fall{
     to{ transform:translateY(108vh) rotate(680deg); }
   }
-  .celebrate-card{ position:relative; text-align:center; max-width:560px; }
+  .celebrate-card{ position:relative; text-align:center; max-width:560px; max-height:100%; overflow-y:auto; }
   .celebrate-title{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:800; text-transform:uppercase;
     font-size:clamp(2.7rem, 12vw, 5rem); line-height:.98; letter-spacing:.01em; color:var(--accent);
     text-shadow:3px 3px 0 rgba(3,7,14,.85), -2px -2px 0 rgba(230,166,184,.35), 0 0 34px var(--accent-soft); }
@@ -888,6 +900,27 @@
   </div>
 </section>
 
+<!-- Home: the app's base page. The app opens here, the Home button
+     lands here, and a finished session returns here. One primary
+     action — today's recommendation from the Logs rotation (Start,
+     Resume, or the done state) — plus Logs, Settings and the week
+     browser, nothing else. -->
+<section class="wrap home-wrap" id="homeView" aria-label="Home" hidden>
+  <div class="panel home-card">
+    <h2 class="home-name" id="homeName">Welcome</h2>
+    <p class="home-plan" id="homePlan"></p>
+    <p class="home-rec" id="homeRec"></p>
+    <button type="button" class="primary-btn home-start" id="homeStartBtn">Start</button>
+    <button type="button" class="link-btn home-more" id="homeMoreBtn" hidden>Train another session</button>
+    <p class="home-status" id="homeStatus"></p>
+    <div class="home-links">
+      <button type="button" class="ghost-btn" id="homeLogsBtn">View Logs</button>
+      <button type="button" class="ghost-btn" id="homeSettingsBtn">Settings</button>
+      <button type="button" class="ghost-btn" id="homeBrowseBtn">Browse the week</button>
+    </div>
+  </div>
+</section>
+
 <section class="wrap flow-wrap" id="flowView" aria-label="Set up today's session">
   <div class="panel flow-card">
     <button type="button" class="ghost-btn flow-back-btn" id="flowBackBtn">← Back</button>
@@ -988,9 +1021,11 @@
   <div class="panel finish-sheet" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
     <h2 id="finishTitle">Review your workout</h2>
     <p class="fin-sub" id="finishSub">Untick anything you skipped.</p>
-    <div class="finish-list" id="finishList"></div>
-    <p class="finish-summary" id="finishSummary" aria-live="polite"></p>
-    <div id="finishSuperset"></div>
+    <div class="finish-scroll">
+      <div class="finish-list" id="finishList"></div>
+      <p class="finish-summary" id="finishSummary" aria-live="polite"></p>
+      <div id="finishSuperset"></div>
+    </div>
     <div class="finish-actions">
       <button type="button" class="primary-btn" id="finishSaveBtn">Done</button>
       <button type="button" class="ghost-btn" id="finishCancelBtn">Keep training</button>
@@ -1139,7 +1174,7 @@
     "Seated Dumbbell Press": { pl:"Shoulders", sl:"Triceps" },
     "Dumbbell Front Raises": { pl:"Front shoulders", sl:"" },
     "Face Pulls": { pl:"Rear shoulders", sl:"Upper back (traps)" },
-    "Decline Bench Crunches": { pl:"Abs", sl:"Obliques" },
+
     "Kneeling Torso Rotation Machine": { pl:"Obliques", sl:"Abs" },
     "Leg Press": { pl:"Quadriceps (front thighs)", sl:"Glutes" },
     "Hack Squat Machine": { pl:"Quadriceps (front thighs)", sl:"Glutes · Hamstrings" },
@@ -1243,7 +1278,7 @@
     "Seated Dumbbell Press": "exercises/impact-seated-dumbbell-press.jpg",
     "Dumbbell Front Raises": "exercises/impact-dumbbell-front-raise.jpg",
     "Face Pulls": "exercises/impact-face-pulls.webp",
-    "Decline Bench Crunches": "exercises/impact-decline-crunch.jpg",
+
     "Kneeling Torso Rotation Machine": "exercises/impact-torso-rotation.webp",
     "Leg Press": "exercises/impact-leg-press.jpg",
     "Hack Squat Machine": "exercises/impact-hack-squat.png",
@@ -1325,7 +1360,7 @@
       { group:"Shoulders", name:"Face Pulls", reps:[15,12,12], img:"exercises/photo-face-pulls.jpg", fresh:true },
       { group:"Abs", name:"Cable Crunches", reps:[15,12,10], img:"exercises/photo-cable-crunch.jpg" },
       { group:"Abs", name:"Seated Ab Crunch Machine", reps:[50,50,50], img:"exercises/photo-ab-crunch-machine.jpg" },
-      { group:"Abs", name:"Decline Bench Crunches", reps:[20,16,16], img:"exercises/photo-decline-bench-crunch.jpg", fresh:true },
+      { group:"Abs", name:"Captain's Chair Knee Raises", reps:[15,12,10], img:"exercises/photo-captains-chair-knee-raise.jpg", fresh:true },
       { group:"Abs", name:"Kneeling Torso Rotation Machine", reps:[15,12,12], img:"exercises/photo-torso-rotation.jpg", fresh:true }
     ]},
     { day:"Saturday", short:"Sat", weekday:6, muscle:"Legs", muscleShort:"Legs", exercises:[
@@ -1949,7 +1984,6 @@
     "Triceps": [
       { group: "Triceps", name: "Chair Dips", reps: [12, 12, 10], img: "exercises/photo-home-chair-dips.png" },
       { group: "Triceps", name: "Diamond Push-Ups", reps: [12, 10, 8], img: "exercises/photo-home-diamond-push-up.jpg" },
-      { group: "Triceps", name: "Close-Grip Push-Ups", reps: [12, 10, 8], img: "exercises/photo-home-close-grip-push-up.jpg" },
       { group: "Triceps", name: "Plank Up-Downs", reps: [10, 10, 8], img: "exercises/photo-home-plank-up-downs.jpg" }
     ],
     "Abs": [
@@ -1994,17 +2028,26 @@
   var MALE_PICKER_LIB = {};
   (function buildMalePickerLib(){
     var seen = {};
+    function addLib(ex){
+      if (!ex.group || seen[ex.name]) return;
+      seen[ex.name] = true;
+      (MALE_PICKER_LIB[ex.group] = MALE_PICKER_LIB[ex.group] || []).push({
+        group: ex.group, name: ex.name, reps: ex.reps.slice(), img: ex.img || null
+      });
+    }
     [PLAN, ALT_PLAN].forEach(function(plan){
       plan.forEach(function(d){
-        d.exercises.forEach(function(ex){
-          if (!ex.group || seen[ex.name]) return;
-          seen[ex.name] = true;
-          (MALE_PICKER_LIB[ex.group] = MALE_PICKER_LIB[ex.group] || []).push({
-            group: ex.group, name: ex.name, reps: ex.reps.slice(), img: ex.img || null
-          });
-        });
+        d.exercises.forEach(addLib);
       });
     });
+    /* Library-only leg choices: the scheduled Legs days already run
+       every leg exercise in the two weeks, so without these the
+       picker — and the Legs superset finisher, which pairs an unused
+       quads movement with an unused hamstrings movement — would have
+       nothing left to offer on a Legs day. Both are standard gym
+       movements the muscle and anatomy tables already carry. */
+    addLib({ group: "Legs", name: "Walking Lunges", reps: [12, 10, 10], img: "exercises/photo-home-walking-lunges.jpg" });
+    addLib({ group: "Legs", name: "Romanian Deadlifts", reps: [12, 10, 10], img: "exercises/impact-romanian-deadlift.webp" });
   })();
   function capPlanExercises(days){
     days.forEach(function(d){
@@ -2828,7 +2871,7 @@
     var seen = {};
     function add(gid, ex){
       if (!gid || !lib[gid]) return;
-      var key = ex.name + "|" + ex.reps.join(",");
+      var key = ex.name;
       if (seen[key]) return;
       seen[key] = true;
       var copy = { group: ex.group, name: ex.name, reps: ex.reps.slice(), img: ex.img || null };
@@ -3076,33 +3119,78 @@
 
   /* ---------- Optional superset finisher ----------
      Offered once, on the session-complete screen, after the last
-     planned exercise: one antagonist pair (opposite muscles — a
-     biceps exercise with a triceps exercise) from the library, for
-     anyone who still has energy. It is clearly optional and not
-     part of the plan. It starts only on a tap; started, the pair
-     joins the session as ONE combined step and banks into the
-     Logs like any other work. Skipped, nothing is recorded. */
+     planned exercise: one antagonist or complementary pair drawn
+     from the muscle groups THIS session trained — a Chest & Triceps
+     day offers a chest + triceps pair, Shoulders & Abs a shoulders
+     + abs pair, Legs a quads + hamstrings pair — never a canned
+     pair from an unrelated day. Both exercises come from the
+     library for the person's own equipment choice and neither was
+     already done in the session; if no such pair exists, there is
+     no offer. It is clearly optional and not part of the plan. It
+     starts only on a tap; started, the pair joins the session as
+     ONE combined step and banks into the Logs like any other work.
+     Skipped, nothing is recorded. */
   function supersetPair(key, di, day, female){
     var used = {};
     day.exercises.forEach(function(e2){ used[e2.name] = true; });
-    var a = null, b = null;
+    var lib;
     if (female){
       var place = sessionMode === "custom" && customDay ? customDay.place : profile.place;
       var level = sessionMode === "custom" && customDay ? customDay.level : profile.level;
-      var arms = femalePickerLib(place, level)["Arms"] || [];
-      var curls = arms.filter(function(e2){ return /curl/i.test(e2.name); });
-      var exts = arms.filter(function(e2){ return /pushdown|extension|kickback|dip/i.test(e2.name); });
-      a = curls.filter(function(e2){ return !used[e2.name]; })[0] || curls[0] || null;
-      b = exts.filter(function(e2){ return !used[e2.name] && (!a || e2.name !== a.name); })[0] ||
-          exts.filter(function(e2){ return !a || e2.name !== a.name; })[0] || null;
+      lib = femalePickerLib(place, level);
     } else {
-      var mLib = malePickerLibFor(sessionMode === "custom" && customDay && customDay.equip ? customDay.equip : equipFor("male"));
-      var bi = mLib["Biceps"] || [], tr = mLib["Triceps"] || [];
-      a = bi.filter(function(e2){ return !used[e2.name]; })[0] || bi[0] || null;
-      b = tr.filter(function(e2){ return !used[e2.name]; })[0] || tr[0] || null;
+      lib = malePickerLibFor(sessionMode === "custom" && customDay && customDay.equip ? customDay.equip : equipFor("male"));
     }
-    if (!a || !b || a.name === b.name) return null;
-    return [a, b];
+    function firstUnused(gid, test){
+      var list = lib[gid] || [];
+      for (var i = 0; i < list.length; i++){
+        if (used[list[i].name]) continue;
+        if (test && !test(list[i].name)) continue;
+        return list[i];
+      }
+      return null;
+    }
+    /* The day's own groups, in session order, limited to groups the
+       library can actually offer (this drops the warm-up, the
+       treadmill finisher and the forearm extras). */
+    var dayGroups = [];
+    day.exercises.forEach(function(e2){
+      var gid = slotGroupId(e2, female);
+      if (gid && lib[gid] && dayGroups.indexOf(gid) < 0) dayGroups.push(gid);
+    });
+    var PAIRS = [
+      ["Chest", "Triceps"], ["Back", "Biceps"], ["Shoulders", "Abs"], ["Shoulders", "Core"],
+      ["Chest", "Back"], ["Biceps", "Triceps"], ["Legs", "Glutes"], ["Glutes", "Core"],
+      ["Legs", "Core"], ["Legs", "Abs"], ["Chest", "Arms"], ["Back", "Arms"],
+      ["Shoulders", "Arms"], ["Arms", "Back"], ["Arms", "Chest"], ["Calves", "Legs"]
+    ];
+    for (var pi = 0; pi < PAIRS.length; pi++){
+      var g1 = PAIRS[pi][0], g2 = PAIRS[pi][1];
+      if (dayGroups.indexOf(g1) < 0 || dayGroups.indexOf(g2) < 0) continue;
+      var a1 = firstUnused(g1), b1 = firstUnused(g2);
+      if (a1 && b1 && a1.name !== b1.name) return [a1, b1];
+    }
+    /* No named pairing fits: the first two of today's groups that
+       each still have an exercise the session did not use. */
+    var found = [];
+    for (var gi = 0; gi < dayGroups.length && found.length < 2; gi++){
+      var e1 = firstUnused(dayGroups[gi]);
+      if (e1) found.push(e1);
+    }
+    if (found.length === 2) return found;
+    /* A one-group day: Legs pairs quads against hamstrings; any
+       other single group pairs its first two unused exercises. */
+    if (dayGroups.length === 1){
+      var g = dayGroups[0];
+      if (g === "Legs"){
+        var q = firstUnused(g, function(n){ return /squat|leg press|leg extension/i.test(n); });
+        var h = firstUnused(g, function(n){ return /leg curl|romanian|deadlift/i.test(n); });
+        if (q && h) return [q, h];
+      }
+      var rest = (lib[g] || []).filter(function(e2){ return !used[e2.name]; });
+      if (rest.length >= 2) return [rest[0], rest[1]];
+    }
+    return null;
   }
   /* The superset offer, shared by the session-complete card and
      the Finish sheet: in a gym, pictures speak louder than words,
@@ -3662,13 +3750,107 @@
   function goHome(){
     settingsOpen = false;
     flowDismissed = true;
-    appMode = "training";
+    appMode = "home";
     applyChrome();
-    render();
+    paintHome();
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+  /* ---------- Home page ----------
+     The app's base: name and plan, today's recommendation from the
+     Logs rotation as the one primary action, a short today status,
+     and entries to Logs, Settings and the week browser. Start goes
+     straight to the recommendation when nothing is owed; anything
+     the flow still has to ask (plan, goal, equipment, the level
+     suggestion, the last-session question) is asked by the flow
+     itself, exactly as before. */
+  function trainedToday(){
+    var tk = todayKey();
+    return historyForGender().some(function(r){ return r.date === tk; });
+  }
+  function homeState(){
+    if (customResumable() || planInProgress()) return "resume";
+    if (trainedToday()) return "done";
+    return "start";
+  }
+  function paintHome(){
+    var nameEl = document.getElementById("homeName");
+    if (!nameEl) return;
+    nameEl.textContent = profile.nickname || "Welcome";
+    var g = profile.gender;
+    var bits = [g === "female" ? "Female plan" : "Male plan", equipFor(g) === "home" ? "No equipment" : "Gym"];
+    var gl = goalFor(g);
+    if (gl && GOAL_INFO[gl]) bits.push(GOAL_INFO[gl].label);
+    if (g === "female") bits.push("Level " + profile.level);
+    document.getElementById("homePlan").textContent = bits.join(" · ");
+    var recEl = document.getElementById("homeRec");
+    var btn = document.getElementById("homeStartBtn");
+    var moreBtn = document.getElementById("homeMoreBtn");
+    var statusEl = document.getElementById("homeStatus");
+    var todayName = WEEKDAY_NAMES[new Date().getDay()];
+    var st = homeState();
+    moreBtn.hidden = st !== "done";
+    if (st === "resume"){
+      btn.hidden = false;
+      btn.textContent = "Resume";
+      if (customResumable()){
+        var dn = 0;
+        customDay.exercises.forEach(function(ex, ei){ if (isExDone("custom", 0, customDay, ei)) dn++; });
+        recEl.textContent = customDay.muscle + " — in progress.";
+        statusEl.textContent = "Today is " + todayName + " · " + dn + " of " + customDay.exercises.length + " exercises done.";
+      } else {
+        var tp = PLANS[week][todayIdx];
+        recEl.textContent = tp.day + " · " + tp.muscle + " — in progress.";
+        statusEl.textContent = "Today is " + todayName + " · " + doneSets(week, todayIdx) + " of " + totalSets(tp) + " sets done.";
+      }
+    } else if (st === "done"){
+      btn.hidden = true;
+      recEl.textContent = "Done for today.";
+      var recD = computeAutoRec();
+      var nxName = recD && typeof recD.dayIdx === "number" ? sessionNames()[recD.dayIdx] : "";
+      statusEl.textContent = "Today is " + todayName + " · today's work is in your Logs." + (nxName ? " Next in line: " + nxName + "." : "");
+    } else {
+      btn.hidden = false;
+      btn.textContent = "Start";
+      var rec = computeAutoRec();
+      recEl.textContent = rec ? rec.reason : "Ready when you are.";
+      statusEl.textContent = "Today is " + todayName + " · nothing trained yet today.";
+    }
+  }
+  function homeStart(){
+    var st = homeState();
+    if (st === "resume"){
+      if (customResumable()) resumeCustom();
+      else startPlanDay(todayIdx);
+      return;
+    }
+    if (st === "done") return;
+    if (!profile.nickname || !goalFor(profile.gender) || sessionStartStep() !== "rec"){
+      appMode = "setup";
+      flowDismissed = false;
+      resetRecState();
+      flowStep = firstFlowStep();
+      settingsOpen = false;
+      applyChrome();
+      paintFlow();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+    pendingRec = computeAutoRec();
+    recManual = false;
+    acceptRecommendation();
+  }
+  function homeAnother(){
+    appMode = "setup";
+    flowDismissed = false;
+    resetRecState();
+    flowStep = goalFor(profile.gender) ? sessionStartStep() : "goal";
+    settingsOpen = false;
+    applyChrome();
+    paintFlow();
     window.scrollTo({ top: 0, behavior: "auto" });
   }
   function applyChrome(){
-    var setup = appMode === "setup", training = appMode === "training", logs = appMode === "logs";
+    var setup = appMode === "setup", training = appMode === "training", logs = appMode === "logs", home = appMode === "home";
     /* Step screens (setup questions, training steps) become a true
        full-viewport layer via these body classes: the layer covers
        the screen and the page behind is scroll-locked. */
@@ -3678,7 +3860,11 @@
     if (workoutMain) workoutMain.style.display = training ? "" : "none";
     if (weekbarEl) weekbarEl.style.display = "none";
     if (logsView) logsView.hidden = !logs;
-    var mainScreen = training || logs;
+    var homeEl = document.getElementById("homeView");
+    if (homeEl) homeEl.hidden = !home;
+    if (cardsEl) cardsEl.style.display = home ? "none" : "";
+    if (home) paintHome();
+    var mainScreen = training || logs || home;
     var nav = document.getElementById("navBar");
     if (nav) nav.style.display = mainScreen ? "" : "none";
     var showSettings = mainScreen && settingsOpen;
@@ -4351,9 +4537,14 @@
   if (treadNoBtn) treadNoBtn.addEventListener("click", function(){ setTreadmill("no"); });
   document.getElementById("finishBtn").addEventListener("click", openFinish);
   document.getElementById("finishSaveBtn").addEventListener("click", saveFinish);
-  document.getElementById("celebrateBtn").addEventListener("click", hideCelebration);
+  document.getElementById("celebrateBtn").addEventListener("click", function(){ hideCelebration(); goHome(); });
   document.getElementById("celebrateLogsBtn").addEventListener("click", function(){ hideCelebration(); setView("logs"); });
-  if (celebrateOverlay) celebrateOverlay.addEventListener("click", function(ev){ if (ev.target === celebrateOverlay) hideCelebration(); });
+  if (celebrateOverlay) celebrateOverlay.addEventListener("click", function(ev){ if (ev.target === celebrateOverlay){ hideCelebration(); goHome(); } });
+  document.getElementById("homeStartBtn").addEventListener("click", homeStart);
+  document.getElementById("homeMoreBtn").addEventListener("click", homeAnother);
+  document.getElementById("homeLogsBtn").addEventListener("click", function(){ setView("logs"); });
+  document.getElementById("homeSettingsBtn").addEventListener("click", toggleSettings);
+  document.getElementById("homeBrowseBtn").addEventListener("click", function(){ flowDismissed = true; setView("workout"); });
   document.getElementById("finishCancelBtn").addEventListener("click", closeFinish);
   if (flowBackBtn) flowBackBtn.addEventListener("click", flowBack);
   document.getElementById("changeSessionBtn").addEventListener("click", function(){
@@ -4733,6 +4924,7 @@
     applyChrome();
     render();
     if (currentView === "logs") renderLogs();
+    else if (profile.nickname && goalFor(profile.gender)) goHome();
   }
   setInterval(checkRollover, 30000);
   document.addEventListener("visibilitychange", function(){
@@ -4744,6 +4936,13 @@
   buildLevel = profile.level;
   buildTreadmill = profile.treadmill !== "no";
   paintProfileUI();
+  /* The app opens on Home once this phone is set up; a phone still
+     owing its first answers opens in the setup flow instead. */
+  if (profile.nickname && goalFor(profile.gender)){
+    appMode = "home";
+    applyChrome();
+    paintHome();
+  }
   if (!profile.nickname) openNick();
   /* Render the workout FIRST and mark the page booted, so the day
      tabs and set checkmarks are live before anything optional runs.
