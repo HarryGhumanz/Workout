@@ -13,6 +13,7 @@ A family workout app that runs entirely in the browser. No accounts, no database
 ## How a session runs
 
 - **Guided steps, one screen at a time.** Each question and each exercise is its own full screen; nothing else shows until a choice is made. A segmented progress bar sits fixed at the top and fills block by block as the session advances. A Back control allows stepping back or changing the session.
+- **Equipment is asked once, on both plans.** Before the first session the app asks where you train: a gym with proper equipment, or no equipment at home. No equipment means bodyweight work only (on the Male side a full bodyweight plan: push-ups, chair dips, bodyweight squats and lunges, floor core work), on both the scheduled days and the picker. The answer is saved per person and afterwards changes only in Settings.
 - **The app recommends from your history.** Starting a session never leads with the calendar. If Logs hold past sessions, the app detects the last trained muscles and recommends the next ones (never repeating the last session on the Male side, preferring muscles not yet trained this week; on the Female side it follows her pattern, where a repeat can be by design). With no logs yet, it asks once what you trained last time, with a fresh-start choice; the scheduled day is only the fresh-start fallback.
 - **Warm-up first:** a 5 to 10 minute treadmill walk opens every session. On the Female side she chooses treadmill first or stretching first with the treadmill to finish.
 - **Exercise picker:** each slot offers 4 to 6 exercises for that muscle from the library, so a busy gym never blocks the session. A session holds at most 4 exercises per muscle; the forearm extras ride along automatically on arm days (overhand grip with Triceps, underhand barbell with Biceps).
@@ -23,7 +24,7 @@ A family workout app that runs entirely in the browser. No accounts, no database
 
 ## Settings
 
-- Answered questions are never asked again. Standing choices live in **Settings** as a lean list of rows showing the current value (Plan, Name, Goal, and per side Level and Week, or Training at, Treadmill, and Level). Tapping a row opens only that one choice to change it. **View Logs** stays outside Settings, one tap away.
+- Answered questions are never asked again. Standing choices live in **Settings** as a lean list of rows showing the current value (Plan, Name, Goal, Training at, and per side Level and Week, or Treadmill and Level). Tapping a row opens only that one choice to change it. **View Logs** stays outside Settings, one tap away.
 - **Level suggestions are the one exception:** after about two weeks of consistent logged training, the app may ask once whether to move up a level. Declining silences it for at least another two weeks. Nothing advances on its own.
 
 ## Male plan

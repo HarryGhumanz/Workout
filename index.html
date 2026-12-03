@@ -840,7 +840,7 @@
       <div class="set-block" data-block="place" hidden>
         <div class="seg" role="group" aria-label="Training at">
           <button type="button" class="seg-btn" id="placeGymBtn" aria-pressed="true">Gym</button>
-          <button type="button" class="seg-btn" id="placeHomeBtn" aria-pressed="false">Home</button>
+          <button type="button" class="seg-btn" id="placeHomeBtn" aria-pressed="false">No equipment</button>
         </div>
       </div>
       <div class="set-block" data-block="treadmill" hidden>
@@ -1306,7 +1306,7 @@
      between people: each family member's own phone keeps its own
      nickname, its own plan and its own logs. */
   var PROFILE_KEY = "ghumanz-profile-v1";
-  var profile = { nickname: "", gender: "male", maleWeek: "main", place: "gym", level: 1, levelMale: 2, goalMale: "", goalFemale: "", treadmill: "", nudgeMale: "", nudgeFemale: "" };
+  var profile = { nickname: "", gender: "male", maleWeek: "main", place: "gym", level: 1, levelMale: 2, goalMale: "", goalFemale: "", treadmill: "", nudgeMale: "", nudgeFemale: "", equipMale: "", equipFemale: "" };
   function saveProfile(){
     try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) { /* storage unavailable */ }
   }
@@ -1327,6 +1327,9 @@
       if (p.goalMale === "lean" || p.goalMale === "build" || p.goalMale === "shred" || p.goalMale === "fit") profile.goalMale = p.goalMale;
       if (p.goalFemale === "lean" || p.goalFemale === "build" || p.goalFemale === "shred" || p.goalFemale === "fit") profile.goalFemale = p.goalFemale;
       if (p.treadmill === "yes" || p.treadmill === "no") profile.treadmill = p.treadmill;
+      if (p.equipMale === "gym" || p.equipMale === "home") profile.equipMale = p.equipMale;
+      if (p.equipFemale === "gym" || p.equipFemale === "home") profile.equipFemale = p.equipFemale;
+      else if (p.equipFemale !== "gym" && p.equipFemale !== "home" && (p.place === "gym" || p.place === "home") && p.placeAnswered === true) profile.equipFemale = p.place;
     } catch (e) { /* a damaged profile simply starts fresh */ }
   })();
 
@@ -1419,6 +1422,10 @@
   function applyGoalToMalePlans(){
     PLAN.forEach(function(d){ d.exercises.forEach(function(ex){ applyGoalReps(ex, "male"); }); });
     ALT_PLAN.forEach(function(d){ d.exercises.forEach(function(ex){ applyGoalReps(ex, "male"); }); });
+    if (typeof HOME_PLAN !== "undefined" && HOME_PLAN){
+      HOME_PLAN.forEach(function(d){ d.exercises.forEach(function(ex){ applyGoalReps(ex, "male"); }); });
+      HOME_ALT_PLAN.forEach(function(d){ d.exercises.forEach(function(ex){ applyGoalReps(ex, "male"); }); });
+    }
   }
   applyGoalToMalePlans();
   function storeGoal(gender, id){
@@ -1566,7 +1573,7 @@
         applyGoalReps(ex, "female");
         return ex;
       });
-      if (profile.treadmill !== "no") exercises.push(treadmillFor(level));
+      if (place === "gym" && profile.treadmill !== "no") exercises.push(treadmillFor(level));
       return { day: d.day, short: d.short, weekday: d.weekday, muscle: d.muscle, muscleShort: d.muscleShort, exercises: exercises };
     });
   }
@@ -1686,6 +1693,7 @@
   var femaleTreadPlace = "end";
   var pendingDayIdx = 0;
   var treadPlaceNext = "plan";
+  var equipNext = null;
 
   /* Saved ticks: every tick is written to this device's local storage
      as it happens and read back on load, so leaving for YouTube or
@@ -1808,6 +1816,124 @@
      The cap itself: at most 4 exercises per muscle in a session.
      His plan days are trimmed to it here (her days never exceed it:
      no raw or mapped group on her days runs past three). */
+
+  /* ---------- Equipment: one standing answer per person ----------
+     Asked once in the setup flow, before any session is built, and
+     never again: "gym" (proper equipment) or "home" (no equipment).
+     An empty value means it has never been answered for that person,
+     so the flow must ask before building anything. It changes only
+     in Settings afterwards. Her answer mirrors profile.place, which
+     her plan has always resolved from; his answer swaps his whole
+     plan, builder library and picker to bodyweight-only work. */
+  function equipFor(g){
+    var v = g === "female" ? profile.equipFemale : profile.equipMale;
+    return (v === "gym" || v === "home") ? v : "";
+  }
+  function needsEquip(){ return !equipFor(profile.gender); }
+  function maleHome(){ return equipFor("male") === "home"; }
+  function setEquip(v){
+    if (profile.gender === "female"){
+      profile.equipFemale = v;
+      profile.place = v;
+      saveProfile();
+      PLANS.female = resolveFemale();
+    } else {
+      profile.equipMale = v;
+      saveProfile();
+      applyEquipToPlans();
+    }
+    buildPlace = profile.place;
+    paintProfileUI();
+    render();
+  }
+  function applyEquipToPlans(){
+    var home = maleHome();
+    PLANS.main = home ? HOME_PLAN : PLAN;
+    PLANS.alt = home ? HOME_ALT_PLAN : ALT_PLAN;
+  }
+  /* His no-equipment library: bodyweight and floor work only — no
+     machines, no barbells, no dumbbells, no cables. Photos are
+     reused only where the existing photo shows that exact
+     bodyweight movement; the rest carry no photo. */
+  var MALE_HOME_LIB = {
+    "Chest": [
+      { group: "Chest", name: "Push-Ups", reps: [15, 12, 10, 8], img: "hero-pushup-banner.webp" },
+      { group: "Chest", name: "Wide Push-Ups", reps: [15, 12, 10], img: null },
+      { group: "Chest", name: "Decline Push-Ups", reps: [12, 10, 8], img: null },
+      { group: "Chest", name: "Diamond Push-Ups", reps: [12, 10, 8], img: null },
+      { group: "Chest", name: "Wall Push-Ups", reps: [15, 15, 12], img: null }
+    ],
+    "Back": [
+      { group: "Back", name: "Back Hyperextensions", reps: [12, 12, 10], img: "exercises/photo-back-hyperextension.jpg" },
+      { group: "Back", name: "Superman Pulls", reps: [12, 12, 10], img: null },
+      { group: "Back", name: "Prone Y-T-W Raises", reps: [10, 10, 8], img: null },
+      { group: "Back", name: "Reverse Snow Angels", reps: [12, 10, 10], img: null },
+      { group: "Back", name: "Doorframe Rows", reps: [12, 12, 10], img: null }
+    ],
+    "Legs": [
+      { group: "Legs", name: "Bodyweight Squats", reps: [15, 15, 12, 12], img: null },
+      { group: "Legs", name: "Walking Lunges", reps: [12, 12, 10], img: null },
+      { group: "Legs", name: "Split Squats", reps: [12, 10, 10], img: null },
+      { group: "Legs", name: "Glute Bridges", reps: [15, 12, 12], img: null },
+      { group: "Legs", name: "Standing Calf Raises", reps: [15, 15, 12], img: null },
+      { group: "Legs", name: "Wall Sit", reps: [40, 40, 30], unit: "sec", img: null }
+    ],
+    "Shoulders": [
+      { group: "Shoulders", name: "Pike Push-Ups", reps: [12, 10, 8], img: null },
+      { group: "Shoulders", name: "Shoulder Taps", reps: [16, 14, 12], img: null },
+      { group: "Shoulders", name: "Plank-to-Pike", reps: [12, 10, 10], img: null },
+      { group: "Shoulders", name: "Wall Slides", reps: [12, 12, 10], img: null }
+    ],
+    "Biceps": [
+      { group: "Biceps", name: "Doorframe Curls", reps: [12, 12, 10], img: null },
+      { group: "Biceps", name: "Towel Curls", reps: [12, 10, 10], img: null },
+      { group: "Biceps", name: "Self-Resistance Curls", reps: [12, 12, 10], img: null }
+    ],
+    "Triceps": [
+      { group: "Triceps", name: "Chair Dips", reps: [12, 12, 10], img: "exercises/photo-tricep-dips.jpg" },
+      { group: "Triceps", name: "Diamond Push-Ups", reps: [12, 10, 8], img: null },
+      { group: "Triceps", name: "Close-Grip Push-Ups", reps: [12, 10, 8], img: null },
+      { group: "Triceps", name: "Plank Up-Downs", reps: [10, 10, 8], img: null }
+    ],
+    "Abs": [
+      { group: "Abs", name: "Bicycle Crunches", reps: [20, 16, 16], img: "exercises/impact-bicycle-crunch.png" },
+      { group: "Abs", name: "Russian Twists", reps: [20, 16, 16], img: "exercises/impact-russian-twist.webp" },
+      { group: "Abs", name: "Crunches", reps: [20, 15, 15], img: null },
+      { group: "Abs", name: "Lying Leg Raises", reps: [15, 12, 12], img: null },
+      { group: "Abs", name: "Mountain Climbers", reps: [30, 24, 24], img: null },
+      { group: "Abs", name: "Plank Hold", reps: [40, 40, 30], unit: "sec", img: null }
+    ]
+  };
+  function homeDay(day, short, weekday, muscle, muscleShort, groupIds){
+    var exercises = [];
+    groupIds.forEach(function(gid){
+      (MALE_HOME_LIB[gid] || []).slice(0, 4).forEach(function(ex){
+        var c = { group: ex.group, name: ex.name, reps: ex.reps.slice(), img: ex.img };
+        if (ex.unit) c.unit = ex.unit;
+        exercises.push(c);
+      });
+    });
+    return { day: day, short: short, weekday: weekday, muscle: muscle, muscleShort: muscleShort, exercises: exercises };
+  }
+  var HOME_PLAN = [
+    homeDay("Monday", "Mon", 1, "Chest & Triceps", "Chest+Tri", ["Chest", "Triceps"]),
+    homeDay("Wednesday", "Wed", 3, "Back & Biceps", "Back+Bi", ["Back", "Biceps"]),
+    homeDay("Friday", "Fri", 5, "Shoulders & Abs", "Delts+Abs", ["Shoulders", "Abs"]),
+    homeDay("Saturday", "Sat", 6, "Legs", "Legs", ["Legs"])
+  ];
+  var HOME_ALT_PLAN = [
+    homeDay("Monday", "Mon", 1, "Chest & Triceps", "Chest+Tri", ["Triceps", "Chest"]),
+    homeDay("Wednesday", "Wed", 3, "Back & Biceps", "Back+Bi", ["Biceps", "Back"]),
+    homeDay("Friday", "Fri", 5, "Shoulders & Abs", "Delts+Abs", ["Abs", "Shoulders"]),
+    homeDay("Saturday", "Sat", 6, "Legs", "Legs", ["Legs"])
+  ];
+  function malePickerLibFor(equip){
+    return equip === "home" ? MALE_HOME_LIB : MALE_PICKER_LIB;
+  }
+  /* Boot, now that the home plans exist: dress them with the goal
+     scheme and swap them in if he already answered "home". */
+  applyGoalToMalePlans();
+  applyEquipToPlans();
   var MALE_PICKER_LIB = {};
   (function buildMalePickerLib(){
     var seen = {};
@@ -1896,7 +2022,8 @@
       var level = sessionMode === "custom" && customDay ? customDay.level : profile.level;
       lib = femalePickerLib(place, level);
     } else {
-      lib = MALE_PICKER_LIB;
+      var mEquip = sessionMode === "custom" && customDay && customDay.equip ? customDay.equip : equipFor("male");
+      lib = malePickerLibFor(mEquip);
     }
     var list = lib[gid] || [];
     var used = {};
@@ -2186,6 +2313,7 @@
     var route = [];
     if (!profile.nickname) route.push("plan");
     if (!goalFor(profile.gender)) route.push("goal");
+    if (needsEquip()) route.push("equip");
     if (levelupShown || levelSuggestionDue()) route.push("levelup");
     if (customResumable() || planInProgress()) route.push("path");
     var inBuilder = ["mode", "major", "partner", "tread"].indexOf(flowStep) >= 0 ||
@@ -2340,6 +2468,13 @@
   /* ---------- Session steps: warm-up, stretching, exercises ---------- */
   function stepStateKey(key, di, id){ return key + "|" + di + "|" + id; }
   function warmupExercise(){
+    if (profile.gender === "male" && maleHome()){
+      return {
+        group: "Warm-Up", name: "March in Place", reps: [5], unit: "min",
+        spec: "Warm up: march in place and circle your arms, 5 minutes, as you prefer.",
+        img: null
+      };
+    }
     return {
       group: "Warm-Up", name: "Treadmill Walk", reps: [5], unit: "min",
       spec: "Warm up: treadmill walk, 5 to 10 minutes, as you prefer.",
@@ -2630,6 +2765,10 @@
       days.forEach(function(d){
         d.exercises.forEach(function(ex){ add(FEMALE_GROUP_MAP[ex.group], ex); });
       });
+    } else if (maleHome()){
+      Object.keys(MALE_HOME_LIB).forEach(function(gid){
+        MALE_HOME_LIB[gid].forEach(function(ex){ add(gid, ex); });
+      });
     } else {
       PLANS.main.forEach(function(d){ d.exercises.forEach(function(ex){ add(ex.group, ex); }); });
       PLANS.alt.forEach(function(d){ d.exercises.forEach(function(ex){ add(ex.group, ex); }); });
@@ -2646,8 +2785,9 @@
       /* Forearm finishers ride with the arm muscles: reverse-grip
          (overhand) closes the triceps portion, underhand barbell
          closes the biceps portion; her Arms group carries both. */
-      if (g.id === "Triceps" || g.id === "Arms") seg.push(forearmExercise("reverse"));
-      if (g.id === "Biceps" || g.id === "Arms") seg.push(forearmExercise("underhand"));
+      var hasEquip = profile.gender === "female" ? buildPlace === "gym" : !maleHome();
+      if (hasEquip && (g.id === "Triceps" || g.id === "Arms")) seg.push(forearmExercise("reverse"));
+      if (hasEquip && (g.id === "Biceps" || g.id === "Arms")) seg.push(forearmExercise("underhand"));
       seg.forEach(function(ex){ exercises.push(ex); });
     });
     if (!exercises.length) return;
@@ -2657,7 +2797,7 @@
       day: "Custom", short: WEEKDAY_NAMES[nowD.getDay()].slice(0, 3), weekday: nowD.getDay(),
       muscle: label, muscleShort: label, exercises: exercises, groups: groupIds.slice(),
       gender: profile.gender,
-      place: profile.gender === "female" ? buildPlace : profile.place,
+      place: profile.gender === "female" ? buildPlace : (equipFor("male") || "gym"), equip: profile.gender === "female" ? buildPlace : (equipFor("male") || "gym"),
       level: profile.gender === "female" ? buildLevel : profile.level,
       dateKey: todayKey()
     };
@@ -2696,7 +2836,23 @@
      question, asked only while it has never been answered anywhere,
      and where the treadmill goes in the session, a per-session
      choice. Nothing else renders until she answers. */
+  function answerEquip(v){
+    setEquip(v);
+    var nx = equipNext; equipNext = null;
+    if (nx){ nx(); return; }
+    resetRecState();
+    flowStep = sessionStartStep();
+    paintFlow();
+  }
+  function requireEquip(next){
+    if (!needsEquip()) return false;
+    equipNext = next || null;
+    flowStep = "equip";
+    paintFlow();
+    return true;
+  }
   function afterMuscles(){
+    if (requireEquip(function(){ afterMuscles(); })) return;
     if (profile.gender !== "female"){ finishBuild(); return; }
     buildPlace = profile.place;
     buildLevel = profile.level;
@@ -2718,7 +2874,8 @@
     PLANS.female = resolveFemale();
   }
   function askTreadPlaceOrStart(i){
-    if (profile.gender === "female" && profile.treadmill !== "no"){
+    if (requireEquip(function(){ askTreadPlaceOrStart(i); })) return;
+    if (profile.gender === "female" && equipFor("female") === "gym" && profile.treadmill !== "no"){
       pendingDayIdx = i;
       treadPlaceNext = "plan";
       flowStep = "treadPlace";
@@ -2732,6 +2889,7 @@
     else startPlanDay(pendingDayIdx);
   }
   function startPlanDay(i){
+    if (requireEquip(function(){ startPlanDay(i); })) return;
     sessionMode = "plan";
     selected = i;
     sessionStarted = true;
@@ -2843,7 +3001,8 @@
       b = exts.filter(function(e2){ return !used[e2.name] && (!a || e2.name !== a.name); })[0] ||
           exts.filter(function(e2){ return !a || e2.name !== a.name; })[0] || null;
     } else {
-      var bi = MALE_PICKER_LIB["Biceps"] || [], tr = MALE_PICKER_LIB["Triceps"] || [];
+      var mLib = malePickerLibFor(sessionMode === "custom" && customDay && customDay.equip ? customDay.equip : equipFor("male"));
+      var bi = mLib["Biceps"] || [], tr = mLib["Triceps"] || [];
       a = bi.filter(function(e2){ return !used[e2.name]; })[0] || bi[0] || null;
       b = tr.filter(function(e2){ return !used[e2.name]; })[0] || tr[0] || null;
     }
@@ -3177,6 +3336,7 @@
   function sessionStartStep(){
     if (levelSuggestionDue()) return "levelup";
     if (customResumable() || planInProgress()) return "path";
+    if (needsEquip()) return "equip";
     return historyForGender().length ? "rec" : "lastq";
   }
 
@@ -3356,6 +3516,12 @@
       groups.forEach(function(g){ if (g.id === pair.a) ordered.push(g); });
       groups.forEach(function(g){ if (g.id !== buildMajor && g.id !== pair.s && g.id !== pair.a) ordered.push(g); });
       chips(ordered, function(id){ buildPartner = id; afterMuscles(); }, pair.s, pair.a);
+    } else if (flowStep === "equip"){
+      q("Where are you training?");
+      sub("Asked once only.");
+      var we = choices();
+      choice(we, "Gym", "Proper equipment", "", function(){ answerEquip("gym"); }, equipFor(profile.gender) === "gym");
+      choice(we, "No equipment", "At home · Bodyweight only", "", function(){ answerEquip("home"); }, equipFor(profile.gender) === "home");
     } else if (flowStep === "treadPlace"){
       q("Treadmill first, or at the end?");
       var w8 = choices();
@@ -3385,8 +3551,9 @@
     paintFlow();
   }
   function flowBack(){
-    var entryBack = levelupShown ? "levelup" : (goalFor(profile.gender) ? "plan" : "goal");
+    var entryBack = levelupShown ? "levelup" : (needsEquip() ? "equip" : (goalFor(profile.gender) ? "plan" : "goal"));
     if (flowStep === "goal") flowStep = "plan";
+    else if (flowStep === "equip") flowStep = goalFor(profile.gender) ? "plan" : "goal";
     else if (flowStep === "levelup") flowStep = goalFor(profile.gender) ? "plan" : "goal";
     else if (flowStep === "path" || flowStep === "lastq") flowStep = entryBack;
     else if (flowStep === "rec") flowStep = recManual ? "lastq" : entryBack;
@@ -3968,8 +4135,9 @@
        the end of this function): the standing-choice panels show
        only while Settings is open, never on the main screen. */
     heroDaysChip.textContent = profile.gender === "female" ? "Mon · Wed · Fri · Sat" : "Mon · Wed · Fri · Sat";
-    placeGymBtn.setAttribute("aria-pressed", profile.place === "gym" ? "true" : "false");
-    placeHomeBtn.setAttribute("aria-pressed", profile.place === "home" ? "true" : "false");
+    var equipNow = equipFor(profile.gender);
+    placeGymBtn.setAttribute("aria-pressed", equipNow === "gym" ? "true" : "false");
+    placeHomeBtn.setAttribute("aria-pressed", equipNow === "home" ? "true" : "false");
     levelBtns.forEach(function(b, i){
       if (b) b.setAttribute("aria-pressed", profile.level === i + 1 ? "true" : "false");
     });
@@ -3993,12 +4161,12 @@
     setVal("setValGoal", curGoal ? GOAL_INFO[curGoal].label : "Not set");
     setVal("setValTier", levelFor("male") === 1 ? "Beginner" : "Intermediate");
     setVal("setValWeek", profile.maleWeek === "alt" ? "Alternative" : "Main");
-    setVal("setValPlace", profile.place === "home" ? "Home" : "Gym");
+    setVal("setValPlace", equipNow === "home" ? "No equipment" : (equipNow === "gym" ? "Gym" : "Not set"));
     setVal("setValTread", profile.treadmill === "no" ? "No" : "Yes");
     setVal("setValLevel", profile.level + " · " + ["Foundation", "Building", "Progressing", "Confident"][profile.level - 1]);
     setRow("setRowTier", !isF);
     setRow("setRowWeek", !isF);
-    setRow("setRowPlace", isF);
+    setRow("setRowPlace", true);
     setRow("setRowTread", isF);
     setRow("setRowLevel", isF);
     nickNameEl.textContent = profile.nickname || "not set yet";
@@ -4029,12 +4197,8 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function setPlace(p){
-    if (profile.place === p){ paintProfileUI(); return; }
-    profile.place = p;
-    saveProfile();
-    PLANS.female = resolveFemale();
-    paintProfileUI();
-    render();
+    if (equipFor(profile.gender) === p){ paintProfileUI(); return; }
+    setEquip(p);
   }
   function setLevel(l){
     if (profile.level === l){ paintProfileUI(); return; }
@@ -4370,11 +4534,13 @@
         var data = JSON.parse(String(reader.result || ""));
         if (!data || data.app !== "ghumanz-workout-backup") throw new Error("not a Ghumanz backup");
         if (data.profile && typeof data.profile === "object"){
-          var np = { nickname: "", gender: "male", maleWeek: "main", place: "gym", level: 1, levelMale: 2, goalMale: "", goalFemale: "", treadmill: "", nudgeMale: "", nudgeFemale: "" };
+          var np = { nickname: "", gender: "male", maleWeek: "main", place: "gym", level: 1, levelMale: 2, goalMale: "", goalFemale: "", treadmill: "", nudgeMale: "", nudgeFemale: "", equipMale: "", equipFemale: "" };
           if (typeof data.profile.nickname === "string") np.nickname = data.profile.nickname;
           if (data.profile.gender === "female" || data.profile.gender === "male") np.gender = data.profile.gender;
           if (data.profile.maleWeek === "alt" || data.profile.maleWeek === "main") np.maleWeek = data.profile.maleWeek;
           if (data.profile.place === "home" || data.profile.place === "gym") np.place = data.profile.place;
+          if (data.profile.equipMale === "gym" || data.profile.equipMale === "home") np.equipMale = data.profile.equipMale;
+          if (data.profile.equipFemale === "gym" || data.profile.equipFemale === "home") np.equipFemale = data.profile.equipFemale;
           if (data.profile.level === 2 || data.profile.level === 3 || data.profile.level === 4) np.level = data.profile.level;
           if (data.profile.levelMale === 1 || data.profile.levelMale === 2) np.levelMale = data.profile.levelMale;
           if (typeof data.profile.nudgeMale === "string") np.nudgeMale = data.profile.nudgeMale;
