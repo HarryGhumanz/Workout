@@ -667,6 +667,7 @@
   .finish-actions{ flex:none; position:relative; z-index:1; display:flex; flex-direction:column; gap:10px; padding:14px 0 calc(20px + env(safe-area-inset-bottom)); background:var(--surface); }
   .finish-actions .primary-btn{ min-height:58px; font-size:1.1rem; border-radius:14px; width:100%; }
   .finish-actions .ghost-btn{ min-height:52px; width:100%; }
+  .finish-actions [hidden]{ display:none; }
 
   /* ---------- Build My Own flow ---------- */
   .mode-choices{ display:grid; gap:10px; margin-top:12px; }
@@ -1127,6 +1128,8 @@
     <div class="finish-actions">
       <button type="button" class="primary-btn" id="finishSaveBtn">Done</button>
       <button type="button" class="ghost-btn" id="finishCancelBtn">Keep training</button>
+      <button type="button" class="ghost-btn" id="finishLogsBtn" hidden>View Logs</button>
+      <button type="button" class="ghost-btn" id="finishHomeBtn" hidden>Go Home</button>
     </div>
   </div>
 </div>
@@ -1140,7 +1143,7 @@
     <h2 class="celebrate-title" id="celebrateTitle">Congratulations!</h2>
     <p class="celebrate-sub" id="celebrateSub"></p>
     <p class="celebrate-stats" id="celebrateStats"></p>
-    <button type="button" class="primary-btn celebrate-btn" id="celebrateBtn">Done</button>
+    <button type="button" class="primary-btn celebrate-btn" id="celebrateBtn">Home</button>
     <button type="button" class="ghost-btn celebrate-btn" id="celebrateLogsBtn">View Logs</button>
   </div>
 </div>
@@ -2637,7 +2640,7 @@
     if (celebrateTimer) clearTimeout(celebrateTimer);
     celebrateTimer = null;
     /* A finished session's celebration stays until the person
-       chooses a way out (View Logs or Done): it never fades back
+       chooses a way out (View Logs or Home): it never fades back
        into a live session, because there is no live session left. */
     if (!sticky) celebrateTimer = setTimeout(hideCelebration, 6000);
   }
@@ -2648,7 +2651,7 @@
   }
   /* Ending early is not finishing: no graffiti, no confetti, no
      splashes — a calm, encouraging close with the honest count of
-     what was banked, and the same two ways out (Done, View Logs).
+     what was banked, and the same two ways out (Home, View Logs).
      It stays until the person chooses one, like the celebration. */
   function showPartialClose(subText, statsText){
     if (!celebrateOverlay) return;
@@ -2847,11 +2850,17 @@
      the unstarted remainder simply does not happen. Saving from
      either entry runs the identical path into the Logs. */
   var finishEarly = false;
+  /* Where Done on the sheet lands: null shows the closing screen
+     as usual; "logs" / "home" are set by the View Logs / Go Home
+     actions that replace Keep training once everything is ticked,
+     and save straight through to that destination instead. */
+  var finishExit = null;
   function openFinish(early){
     var day = activeDay();
     if (!day || !finishOverlay) return;
     var k2 = activeKey(), d2 = activeDayIdx();
     finishEarly = !!early;
+    finishExit = null;
     var titleEl = document.getElementById("finishTitle");
     var subEl = document.getElementById("finishSub");
     var saveBtn = document.getElementById("finishSaveBtn");
@@ -2919,7 +2928,23 @@
       }
     });
     finishSummaryEl.textContent = stDone + " of " + steps.length + " exercises · " + setsDone + " of " + setsTotal + " sets done";
+    paintFinishActions(steps);
     paintFinishSuperset();
+  }
+  /* Keep training is offered only while something in the session
+     remains unticked: it closes the sheet back into a live session,
+     and a session with nothing left has no live session to return
+     to. Once every step is ticked, the second action becomes the
+     two ways out instead — View Logs and Go Home, each saving the
+     session exactly as Done does, then going straight there. */
+  function paintFinishActions(steps){
+    var allTicked = steps.length > 0 && steps.every(function(_, si){ return !!reviewState[si]; });
+    var cancelBtn = document.getElementById("finishCancelBtn");
+    var logsBtn = document.getElementById("finishLogsBtn");
+    var homeBtn = document.getElementById("finishHomeBtn");
+    if (cancelBtn) cancelBtn.hidden = allTicked;
+    if (logsBtn) logsBtn.hidden = !allTicked;
+    if (homeBtn) homeBtn.hidden = !allTicked;
   }
   /* The same optional finisher offered on the session-complete
      card belongs on this Finish screen too: it is the screen every
@@ -2946,23 +2971,34 @@
   }
   function saveFinish(){
     var key = activeKey(), di = activeDayIdx(), day = activeDay();
-    if (!day) return;
+    var exit = finishExit;
+    finishExit = null;
+    if (!day){ closeFinish(); return; }
     var steps = sessionSteps(key, di, day);
-    steps.forEach(function(step, si){
-      if (reviewState[si]) markStepDone(key, di, day, step);
-      else clearStep(key, di, day, step);
-    });
-    var nx = firstUndoneStep(key, di, day, steps, 0);
-    if (nx >= 0) trainPos[key][di] = nx;
-    var setsDone = doneSets(key, di), setsTotal = totalSets(day);
-    saveProgress();
+    var setsDone = 0, setsTotal = 0;
+    /* Banking the ticks runs guarded, and the sheet closes right
+       after it no matter what: a failure while saving must never
+       leave the sheet standing on screen with the session still
+       live behind it — Done closes the sheet and the session
+       every time. */
+    try {
+      steps.forEach(function(step, si){
+        if (reviewState[si]) markStepDone(key, di, day, step);
+        else clearStep(key, di, day, step);
+      });
+      var nx = firstUndoneStep(key, di, day, steps, 0);
+      if (nx >= 0) trainPos[key][di] = nx;
+      setsDone = doneSets(key, di);
+      setsTotal = totalSets(day);
+      saveProgress();
+    } catch (e) { /* the close below still runs */ }
     closeFinish();
     bannerEl.classList.remove("show");
     /* Finishing ENDS the session completely — from the Finish sheet,
        from End session, from a completed day alike. What was done is
        already banked in the Logs; the live flow closes, and the
        celebration is the only thing on screen, offering only the
-       ways out: View Logs, or Done back to the start. No picker, no
+       ways out: View Logs, or Home back to the start. No picker, no
        End session, no live controls remain behind it. */
     sessionStarted = false;
     /* Review & Finish completed closes the session: the
@@ -2972,10 +3008,16 @@
     appMode = "setup";
     if (key === "custom") sessionMode = "plan";
     resetRecState();
-    flowStep = goalFor(profile.gender) ? sessionStartStep() : "goal";
+    try { flowStep = goalFor(profile.gender) ? sessionStartStep() : "goal"; }
+    catch (e) { flowStep = "plan"; }
     applyChrome();
     paintFlow();
     window.scrollTo({ top: 0, behavior: "auto" });
+    /* The View Logs / Go Home actions on the sheet save through
+       this same path, then go straight to their destination
+       instead of pausing on the closing screen. */
+    if (exit === "logs"){ setView("logs"); return; }
+    if (exit === "home"){ goHome(); return; }
     /* The graffiti CONGRATULATIONS is reserved for a session done
        in full. Anything less — ended early, or exercises unticked
        in the review — closes on the calm partial screen instead:
@@ -3692,7 +3734,23 @@
   }
 
   /* ---------- Follow-the-flow setup screens ---------- */
+  /* paintFlow wraps the step painter with a guarantee: a setup
+     step may never stand empty or half-painted. State restored
+     from an older build can point the flow at a step this build
+     cannot paint; if painting throws, or finishes with no question
+     on screen, the person is routed Home — where Start re-enters
+     the flow for anything still owed — instead of being stranded
+     on a blank step screen with no Back and no Home. */
   function paintFlow(){
+    try { paintFlowStep(); }
+    catch (e){
+      if (appMode !== "setup") throw e;
+      goHome();
+      return;
+    }
+    if (appMode === "setup" && flowBodyEl && !flowBodyEl.querySelector(".flow-q")) goHome();
+  }
+  function paintFlowStep(){
     if (!flowBodyEl) return;
     if (flowViewEl) flowViewEl.scrollTop = 0;
     flowBodyEl.innerHTML = "";
@@ -4899,6 +4957,8 @@
   document.getElementById("homeLastBtn").addEventListener("click", openLastSession);
   document.getElementById("lastSessionDoneBtn").addEventListener("click", closeLastSession);
   document.getElementById("finishCancelBtn").addEventListener("click", closeFinish);
+  document.getElementById("finishLogsBtn").addEventListener("click", function(){ finishExit = "logs"; saveFinish(); });
+  document.getElementById("finishHomeBtn").addEventListener("click", function(){ finishExit = "home"; saveFinish(); });
   if (flowBackBtn) flowBackBtn.addEventListener("click", flowBack);
   document.getElementById("changeSessionBtn").addEventListener("click", function(){
     appMode = "setup";
@@ -5153,6 +5213,13 @@
   }
 
   /* ---------- Backup & restore (Logs page) ---------- */
+  /* Set by a successful restore just before the reload, read and
+     cleared by the boot below: a restore always lands on Home,
+     never in a setup step — an older backup can predate questions
+     this build asks, and Home is where the restored profile and
+     Logs belong. Anything still owed is asked when Start is
+     tapped, through the normal flow. */
+  var RESTORE_HOME_KEY = "ghumanz-workout-restored-v1";
   var backupStatusEl = document.getElementById("backupStatus");
   function setBackupStatus(msg){ if (backupStatusEl) backupStatusEl.textContent = msg; }
   document.getElementById("backupBtn").addEventListener("click", function(){
@@ -5212,7 +5279,8 @@
           else localStorage.removeItem(STORAGE_KEY);
         } catch (e) { /* storage unavailable */ }
         if (Object.prototype.toString.call(data.history) === "[object Array]") writeHistory(data.history);
-        setBackupStatus("Backup restored — reloading with your logs back in place…");
+        try { localStorage.setItem(RESTORE_HOME_KEY, "1"); } catch (e) { /* storage unavailable: boot routing and the empty-step guard still apply */ }
+        setBackupStatus("Backup restored — reloading to your Home page with your logs back in place…");
         setTimeout(function(){ location.reload(); }, 700);
       } catch (e) {
         setBackupStatus("That file could not be read as a Ghumanz backup, so nothing was changed.");
@@ -5293,14 +5361,27 @@
     if (document.visibilityState === "visible") checkRollover();
   });
 
-  flowStep = firstFlowStep();
+  /* Working out the opening step is guarded like everything else
+     that touches restored state: if it ever fails, the flow falls
+     back to its first question and the empty-step guard in
+     paintFlow routes Home rather than leaving a blank screen. */
+  try { flowStep = firstFlowStep(); }
+  catch (e) { flowStep = "plan"; }
   buildPlace = profile.place;
   buildLevel = profile.level;
   buildTreadmill = profile.treadmill !== "no";
   paintProfileUI();
   /* The app opens on Home once this phone is set up; a phone still
-     owing its first answers opens in the setup flow instead. */
-  if (profile.nickname && goalFor(profile.gender)){
+     owing its first answers opens in the setup flow instead. A
+     backup restore always opens on Home (see RESTORE_HOME_KEY):
+     the restored profile may predate a standing question, and a
+     restore must never land in a flow/step layer. */
+  var justRestored = false;
+  try {
+    justRestored = !!localStorage.getItem(RESTORE_HOME_KEY);
+    if (justRestored) localStorage.removeItem(RESTORE_HOME_KEY);
+  } catch (e) { justRestored = false; }
+  if (justRestored || (profile.nickname && goalFor(profile.gender))){
     appMode = "home";
     applyChrome();
     paintHome();
