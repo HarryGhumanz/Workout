@@ -89,10 +89,10 @@
      and chips readable while letting the photo show through.
      When banner-portrait.webp or banner-landscape.webp sits next to
      this page, the script under the header swaps the matching one in
-     by orientation and flags the hero .has-banner, so the box takes
-     that image's exact aspect ratio and the whole picture shows with
-     nothing cropped. The embedded photo stays as the fallback, so
-     the header is never blank when a file is missing. */
+     by orientation and flags the hero .has-banner: sideways the box
+     takes the image's exact 3:1 ratio, upright it takes the shorter
+     cropped ratio described below. The embedded photo stays as the
+     fallback, so the header is never blank when a file is missing. */
   .hero{
     position:relative; overflow:hidden; color:#fff;
     background:var(--bg);
@@ -104,29 +104,37 @@
     position:absolute; inset:0; width:100%; height:100%;
     object-fit:cover; object-position:center;
   }
-  /* Exact-ratio boxes for the uploaded banners: 1122x1402 upright
-     (4:5), 2170x725 sideways. With the box at the image's own ratio,
-     object-fit:cover has nothing left to crop. */
+  /* Boxes for the uploaded banners. Sideways keeps the image's own
+     2170x725 (3:1) ratio, so nothing is cropped. Upright, the full
+     4:5 frame made the header swallow over half the screen, so its
+     box is shortened to 1122x980 and the photo is anchored low
+     (object-position 50% 80%): the crop comes off the dark empty
+     space at the top (plus a sliver of empty floor at the bottom),
+     leaving both people fully in frame. */
   .hero.has-banner{ min-height:0; }
-  .hero.has-banner.banner-portrait{ aspect-ratio:1122 / 1402; }
+  .hero.has-banner.banner-portrait{ aspect-ratio:1122 / 980; }
+  .hero.has-banner.banner-portrait .hero-bg{ object-position:50% 80%; }
   .hero.has-banner.banner-landscape{ aspect-ratio:2170 / 725; }
   .hero::after{
     content:""; position:absolute; inset:0; pointer-events:none;
     background:linear-gradient(90deg, rgba(5,11,22,.62) 0%, rgba(5,11,22,.38) 46%, rgba(5,11,22,.08) 78%),
-               linear-gradient(180deg, rgba(5,11,22,.52) 0%, rgba(5,11,22,.14) 42%, rgba(5,11,22,0) 68%, rgba(5,11,22,.22) 100%);
+               linear-gradient(180deg, rgba(5,11,22,.45) 0%, rgba(5,11,22,.10) 38%, rgba(5,11,22,.16) 66%, rgba(5,11,22,.58) 100%);
   }
-  /* Only "Ghumanz" sits in the top-left corner of the banner;
-     the inner column stretches the full height of the hero. */
-  .hero-inner{ position:relative; z-index:1; width:100%; max-width:430px; margin:0 auto; padding:12px 16px 18px; text-align:left;
-    display:flex; flex-direction:column; }
+  /* Only "Ghumanz" sits on the banner, in its lower-left corner:
+     the inner column stretches the full height of the hero and its
+     content is pushed to the bottom, fully inside the photo with
+     comfortable padding, clear of the top edge and the safe area. */
+  .hero-inner{ position:relative; z-index:1; width:100%; max-width:430px; margin:0 auto; padding:14px 18px 20px; text-align:left;
+    display:flex; flex-direction:column; justify-content:flex-end; }
   .hero .plan-name{ margin:0; line-height:1; }
   /* "Ghumanz" alone gets a stylish script face: flowing letterforms
-     instead of the squished condensed caps, with a soft shadow so it
-     stays readable over the photo instead of blending into it. */
+     instead of the squished condensed caps, sized as a modest
+     signature in the corner rather than a headline, with a soft
+     shadow so it stays readable over the photo. */
   .hero .brand{
     display:block; padding:0 .1em 2px 2px;
     font-family:"Great Vibes", cursive; font-weight:400;
-    font-size:clamp(2.7rem, 7vw, 4.3rem); line-height:1.05; letter-spacing:.015em;
+    font-size:clamp(1.4rem, 3.6vw, 2.2rem); line-height:1.05; letter-spacing:.015em;
     color:#fff;
     text-shadow:0 2px 14px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.85);
   }
@@ -623,6 +631,31 @@
      the Logs page computes, in the plan's accent (the shared
      .stat-tile styles carry the accent and label treatment). */
   .home-stats{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:20px; }
+  /* Muscle coverage: one bar per combination in this person's
+     plan, filled with the total sets banked for it in their own
+     Logs and scaled to the most-trained combination, in the plan
+     accent. A combination never trained stays empty at 0. */
+  .home-coverage{ margin-top:22px; }
+  .coverage-title{ margin:0; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); }
+  .cov-row{ margin-top:11px; }
+  .cov-head{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .cov-name{ font-size:.95rem; font-weight:600; color:var(--ink); }
+  .cov-count{ font-size:.88rem; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .cov-track{ margin-top:5px; height:8px; border-radius:999px; background:var(--tile); border:1px solid var(--line); overflow:hidden; }
+  .cov-fill{ height:100%; border-radius:999px; background:var(--accent); }
+  /* Her Categories row: circular photos, one per session in her
+     plan — the four combinations plus Yoga and Cardio — each the
+     lead exercise photo of that session's day, with a short label
+     underneath; tapping a circle starts that session. Her plan
+     only, and the row scrolls sideways when the circles do not
+     fit the card. */
+  .home-cats{ margin-top:22px; }
+  .cat-row{ display:flex; gap:14px; overflow-x:auto; padding:12px 2px 6px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .cat-row::-webkit-scrollbar{ display:none; }
+  .cat-chip{ flex:0 0 auto; width:78px; padding:0; background:none; border:none; font:inherit; cursor:pointer; text-align:center; }
+  .cat-photo{ display:block; width:78px; height:78px; border-radius:50%; object-fit:cover; background:var(--tile); border:2px solid var(--line); }
+  .cat-chip:active .cat-photo{ border-color:var(--accent); }
+  .cat-label{ display:block; margin-top:7px; font-size:.8rem; font-weight:600; line-height:1.25; color:var(--ink-soft); }
   .home-links{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
   .home-links .ghost-btn{ flex:1 1 30%; min-height:52px; }
   /* Last session summary: a few compact lines — the session name,
@@ -951,41 +984,60 @@
    when the screen is upright, banner-landscape.webp (2170x725) when
    it is sideways. Each file is probed first and only swapped in once
    it has actually loaded, with the hero flagged so its box takes the
-   image's exact aspect ratio (see .hero.has-banner in the styles).
-   If the file is missing or fails, the embedded banner art stays in
-   place, so the header is never blank. Both plans share this one
-   header, so both use the same banners. */
+   matching ratio (see .hero.has-banner in the styles). If the file
+   is missing or fails, the embedded banner art stays in place, so
+   the header is never blank. Both plans share this one header, so
+   both use the same banners.
+   Orientation is read from the actual viewport size as well as the
+   orientation media query, and the check re-runs on resize,
+   orientationchange, media-query change and pageshow: the media
+   query alone proved unreliable in the installed app, where a
+   rotation could leave the portrait banner stuck in a sideways
+   header. */
 (function(){
   var hero = document.querySelector(".hero");
   var img = document.querySelector(".hero-bg");
-  if (!hero || !img || !window.matchMedia) return;
+  if (!hero || !img) return;
   var FALLBACK = img.getAttribute("src");
-  var current = "";
+  var wanted = "";
+  function isLandscape(){
+    if (window.matchMedia && window.matchMedia("(orientation: landscape)").matches) return true;
+    return window.innerWidth > window.innerHeight;
+  }
   function apply(){
-    var landscape = window.matchMedia("(orientation: landscape)").matches;
+    var landscape = isLandscape();
     var file = landscape ? "banner-landscape.webp" : "banner-portrait.webp";
-    if (file === current) return;
-    current = file;
+    if (file === wanted) return;
+    wanted = file;
     var probe = new Image();
     probe.onload = function(){
-      if (current !== file) return;
+      if (wanted !== file) return;
       img.src = file;
       hero.classList.add("has-banner");
       hero.classList.toggle("banner-landscape", landscape);
       hero.classList.toggle("banner-portrait", !landscape);
     };
     probe.onerror = function(){
-      if (current !== file) return;
+      if (wanted !== file) return;
       img.src = FALLBACK;
       hero.classList.remove("has-banner", "banner-landscape", "banner-portrait");
-      current = "";
+      wanted = "";
     };
     probe.src = file;
   }
   apply();
-  var mq = window.matchMedia("(orientation: landscape)");
-  if (mq.addEventListener) mq.addEventListener("change", apply);
-  else if (mq.addListener) mq.addListener(apply);
+  window.addEventListener("resize", apply);
+  window.addEventListener("orientationchange", function(){
+    apply();
+    setTimeout(apply, 80);
+    setTimeout(apply, 400);
+  });
+  window.addEventListener("pageshow", apply);
+  if (window.matchMedia){
+    var mq = window.matchMedia("(orientation: landscape)");
+    if (mq.addEventListener) mq.addEventListener("change", apply);
+    else if (mq.addListener) mq.addListener(apply);
+  }
 })();
 </script>
 <section class="wrap nav-bar" id="navBar" aria-label="Workout and logs">
@@ -1094,6 +1146,14 @@
       <div class="stat-tile"><span class="stat-num" id="homeStatWeek">0</span><span class="stat-lab">Sessions this week</span></div>
       <div class="stat-tile"><span class="stat-num" id="homeStatSets">0</span><span class="stat-lab">Total sets</span></div>
       <div class="stat-tile"><span class="stat-num" id="homeStatStreak">0</span><span class="stat-lab">Day streak</span></div>
+    </div>
+    <div class="home-coverage">
+      <p class="coverage-title">Muscle coverage</p>
+      <div id="homeCoverageBars"></div>
+    </div>
+    <div class="home-cats" id="homeCats" hidden>
+      <p class="coverage-title">Categories</p>
+      <div class="cat-row" id="homeCatRow"></div>
     </div>
     <div class="home-links">
       <button type="button" class="ghost-btn" id="homeLastBtn">Last session</button>
@@ -1885,7 +1945,45 @@
     });
   }
   function resolveFemale(){
-    return resolveFemaleFor(profile.place, profile.level);
+    return resolveFemaleFor(profile.place, profile.level).concat(femaleExtraDays());
+  }
+  /* Her two on-demand extras: Yoga and Cardio are real sessions of
+     their own — Yoga as poses with hold counts, Cardio as time and
+     effort blocks — trained through the same guided flow as any
+     plan day, with photos from her own exercise library (the
+     treadmill photo for the treadmill blocks). They sit after the
+     four rotation days in her plan, so the combination picker,
+     the Something different list, her Home Categories row and the
+     day tabs all offer them, while the rotation itself — the
+     recommendation, the next-session link, today's day — keeps
+     turning on the four main combinations only: their weekday is
+     null, so an extra is never "today's" session. Every exercise
+     is noPick: a pose or a cardio block is the session itself,
+     there is no slot to swap. */
+  function femaleExtraDays(){
+    function ex(group, name, reps, img, unit){
+      var e = { group: group, name: name, reps: reps, img: img, noPick: true };
+      if (unit) e.unit = unit;
+      return e;
+    }
+    return [
+      { day: "Any day", short: "Yoga", weekday: null, muscle: "Yoga", muscleShort: "Yoga", exercises: [
+        ex("Yoga", "Chair Pose", [30, 30, 30], "exercises/her-bodyweight-squat.jpg", "sec"),
+        ex("Yoga", "Warrior Lunge", [30, 30], "exercises/her-reverse-lunge.jpg", "sec"),
+        ex("Yoga", "Bridge Pose", [40, 40, 40], "exercises/her-glute-bridge.jpg", "sec"),
+        ex("Yoga", "Plank Pose", [40, 40, 30], "exercises/her-plank.jpg", "sec"),
+        ex("Yoga", "Seated Twist", [30, 30, 30], "exercises/her-russian-twist-bodyweight.jpg", "sec"),
+        ex("Yoga", "Deep Stretch", [60, 60], "exercises/her-stretching.jpg", "sec")
+      ]},
+      { day: "Any day", short: "Cardio", weekday: null, muscle: "Cardio", muscleShort: "Cardio", exercises: [
+        ex("Cardio", "Treadmill Warm-Up", [300], "exercises/her-treadmill.jpg", "sec"),
+        ex("Cardio", "Mountain Climbers", [40, 40, 40], "exercises/her-mountain-climber.jpg", "sec"),
+        ex("Cardio", "Fast Bodyweight Squats", [45, 45, 45], "exercises/her-bodyweight-squat.jpg", "sec"),
+        ex("Cardio", "Bicycle Crunches", [40, 40, 40], "exercises/her-bicycle-crunch.jpg", "sec"),
+        ex("Cardio", "Walking Lunges", [60, 60], "exercises/her-walking-lunges.jpg", "sec"),
+        ex("Cardio", "Treadmill Finisher", [240], "exercises/her-treadmill.jpg", "sec")
+      ]}
+    ];
   }
 
   var PLANS = { main: PLAN, alt: ALT_PLAN, female: resolveFemale(), custom: [] };
@@ -1906,7 +2004,14 @@
   /* Small gold dumbbell glyph used in group headers and spec lines. */
   var DUMBBELL_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 9.5h2v5H2zM5 7h2.6v10H5zM16.4 7H19v10h-2.6zM20 9.5h2v5h-2zM7.6 11h8.8v2H7.6z"/></svg>';
 
+  /* The next session a finished one points to. The rotation turns
+     on the named combinations only (sessionNames), so a finished
+     main combination never points at one of her Yoga / Cardio
+     extras sitting after them in the plan; from an extra itself,
+     next wraps through the remaining plan days as usual. */
   function nextTrainingIndex(i){
+    var rot = sessionNames().length;
+    if (i < rot) return (i + 1) % rot;
     return (i + 1) % PLANS[week].length;
   }
 
@@ -1925,6 +2030,7 @@
     }
     var best = null, bestGap = 8;
     arr.forEach(function(d, i){
+      if (typeof d.weekday !== "number") return;
       var gap = (d.weekday - nowWeekday + 7) % 7;
       if (gap > 0 && gap < bestGap){ bestGap = gap; best = i; }
     });
@@ -3317,7 +3423,7 @@
   }
   function askTreadPlaceOrStart(i){
     if (requireEquip(function(){ askTreadPlaceOrStart(i); })) return;
-    if (profile.gender === "female" && equipFor("female") === "gym" && profile.treadmill !== "no"){
+    if (profile.gender === "female" && i < sessionNames().length && equipFor("female") === "gym" && profile.treadmill !== "no"){
       pendingDayIdx = i;
       treadPlaceNext = "plan";
       flowStep = "treadPlace";
@@ -3741,15 +3847,22 @@
   }
   function computeAutoRec(){
     var hist = historyForGender();
-    var last = null, lastDate = null;
+    if (!hist.length) return scheduledRec();
+    /* The rotation turns from the most recent session that is one
+       of its own combinations. Her Yoga and Cardio extras (and
+       anything else that does not resolve to a rotation session)
+       are passed over, so an on-demand extra never resets or
+       advances the pattern: the next main combination still
+       follows the last main one she trained. */
+    var last = null, lastDate = null, lastIdx = -1;
     hist.forEach(function(r){
+      var idx = sessionIndexOfRecord(r);
+      if (idx < 0) return;
       var d = parseKey(r.date);
-      if (!lastDate || d >= lastDate){ last = r; lastDate = d; }
+      if (!lastDate || d >= lastDate){ last = r; lastDate = d; lastIdx = idx; }
     });
-    if (!last) return scheduledRec();
-    var idx = sessionIndexOfRecord(last);
-    if (idx < 0) return recFirstSession("Starting your pattern: " + sessionNames()[0] + ".");
-    return recAfterSession(idx, labelOfRecord(last, groupsOfRecord(last)));
+    if (!last) return recFirstSession("Starting your pattern: " + sessionNames()[0] + ".");
+    return recAfterSession(lastIdx, labelOfRecord(last, groupsOfRecord(last)));
   }
   /* Accepting the recommendation runs the existing machinery: his
      groups go through the builder (which asks her treadmill
@@ -4194,7 +4307,8 @@
     var bits = [g === "female" ? "Female plan" : "Male plan", equipFor(g) === "home" ? "No equipment" : "Gym"];
     var gl = goalFor(g);
     if (gl && GOAL_INFO[gl]) bits.push(GOAL_INFO[gl].label);
-    if (g === "female") bits.push("Level " + profile.level);
+    if (g === "female") bits.push("Level " + profile.level + " " + ["Foundation", "Building", "Progressing", "Confident"][profile.level - 1]);
+    else { var lt = levelFor("male"); bits.push("Level " + lt + " " + (lt === 1 ? "Beginner" : "Intermediate")); }
     document.getElementById("homePlan").textContent = bits.join(" · ");
     var recEl = document.getElementById("homeRec");
     var btn = document.getElementById("homeStartBtn");
@@ -4247,6 +4361,91 @@
     if (hsEl) hsEl.textContent = setsTotal;
     var hkEl = document.getElementById("homeStatStreak");
     if (hkEl) hkEl.textContent = dayStreak(myLogs);
+    /* Muscle coverage under the stats strip: total sets banked
+       per combination in this person's plan, from their own Logs
+       only, bars scaled to the most-trained combination. Custom
+       sessions are not plan combinations, so they never land in
+       a bar; a combination never trained stays empty at 0. */
+    var covEl = document.getElementById("homeCoverageBars");
+    if (covEl){
+      covEl.innerHTML = "";
+      var names = sessionNames();
+      var totals = {};
+      names.forEach(function(n){ totals[n] = 0; });
+      myLogs.forEach(function(r){
+        if (r.plan === "custom") return;
+        var nm = r.muscle;
+        if (!nm || totals[nm] === undefined){
+          nm = null;
+          var days = PLANS[r.plan] || [];
+          days.forEach(function(d){ if (d.short && d.short.toLowerCase() === r.day) nm = d.muscle; });
+        }
+        if (nm && totals[nm] !== undefined) totals[nm] += r.done || 0;
+      });
+      var maxCov = 0;
+      names.forEach(function(n){ if (totals[n] > maxCov) maxCov = totals[n]; });
+      names.forEach(function(n){
+        var row = document.createElement("div");
+        row.className = "cov-row";
+        var head = document.createElement("div");
+        head.className = "cov-head";
+        var nmEl = document.createElement("span");
+        nmEl.className = "cov-name";
+        nmEl.textContent = n;
+        var ctEl = document.createElement("span");
+        ctEl.className = "cov-count";
+        ctEl.textContent = totals[n] + (totals[n] === 1 ? " set" : " sets");
+        head.appendChild(nmEl);
+        head.appendChild(ctEl);
+        var track = document.createElement("div");
+        track.className = "cov-track";
+        var fill = document.createElement("div");
+        fill.className = "cov-fill";
+        fill.style.width = (maxCov ? Math.round(totals[n] / maxCov * 100) : 0) + "%";
+        track.appendChild(fill);
+        row.appendChild(head);
+        row.appendChild(track);
+        covEl.appendChild(row);
+      });
+    }
+    /* Her Categories row: circular photos, one per session in
+       her plan — the four combinations plus the Yoga and Cardio
+       extras — each showing that session's lead exercise photo.
+       Tapping a circle starts that session exactly as picking
+       it in the combination picker does. Her plan only: on his
+       the row stays hidden and empty. */
+    var catsEl = document.getElementById("homeCats");
+    if (catsEl){
+      if (g !== "female"){
+        catsEl.hidden = true;
+      } else {
+        catsEl.hidden = false;
+        var catRow = document.getElementById("homeCatRow");
+        catRow.innerHTML = "";
+        var catLabels = { "Upper Body": "Upper Body", "Lower Body & Glutes": "Lower Body", "Full Body": "Full Body", "Glutes, Core & Cardio": "Glutes & Core", "Yoga": "Yoga", "Cardio": "Cardio" };
+        (PLANS.female || []).forEach(function(day, idx){
+          var lead = null;
+          (day.exercises || []).forEach(function(e2){ if (!lead && e2.img) lead = e2; });
+          if (!lead) return;
+          var chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "cat-chip";
+          chip.setAttribute("aria-label", "Train " + day.muscle);
+          var ph = document.createElement("img");
+          ph.className = "cat-photo";
+          ph.src = imgSrc(lead.img);
+          ph.alt = "";
+          ph.loading = "lazy";
+          var lb = document.createElement("span");
+          lb.className = "cat-label";
+          lb.textContent = catLabels[day.muscle] || day.muscle;
+          chip.appendChild(ph);
+          chip.appendChild(lb);
+          chip.addEventListener("click", function(){ startCombinationFromHome(idx); });
+          catRow.appendChild(chip);
+        });
+      }
+    }
   }
   /* ---------- Last session: the summary Home remembers ----------
      The Home button that used to browse the week's plan now opens
@@ -4346,6 +4545,19 @@
   function closeLastSession(){
     lastSessionOpen = false;
     applyChrome();
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+  /* A Categories circle on her Home: starts that session the
+     same way picking it in the combination picker does — through
+     the flow's own start path, so the one-time equipment question
+     still lands exactly as it does from the picker. */
+  function startCombinationFromHome(i){
+    appMode = "setup";
+    flowDismissed = false;
+    settingsOpen = false;
+    planStartFrom = "day";
+    applyChrome();
+    askTreadPlaceOrStart(i);
     window.scrollTo({ top: 0, behavior: "auto" });
   }
   function homeStart(){
@@ -5570,6 +5782,13 @@
   if (justRestored || profile.nickname){
     appMode = "home";
     applyChrome();
+    paintHome();
+  } else {
+    /* A first-run phone opens in the setup flow, but Home is
+       painted once anyway, so its card — the plan line with the
+       level included — is fully rendered behind the opening
+       questions and never flashes empty when the flow lands
+       there. */
     paintHome();
   }
   if (!profile.nickname) openNick();
