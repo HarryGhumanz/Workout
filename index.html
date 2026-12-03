@@ -730,10 +730,12 @@
     display:flex; flex-direction:column; }
   body.mode-setup #flowView .flow-card{ max-width:680px; margin:0 auto; width:100%; flex:1 0 auto; display:flex; flex-direction:column; }
   body.mode-setup #flowBody{ flex:1 1 auto; display:flex; flex-direction:column; }
-  /* The choices are the step's action: they sit at the same bottom
-     position on every question screen. */
-  body.mode-setup #flowBody .flow-choices{ margin-top:auto; padding-top:18px; }
-  body.mode-setup #flowBody .group-chips{ margin-top:auto; padding-top:18px; }
+  /* The choices belong with the question at the top of the card,
+     grouped directly under it — only the Home button rests at the
+     bottom of the step. The element just above Home keeps a clear
+     gap from it even on steps tall enough to scroll. */
+  body.mode-setup #flowBody .flow-home-btn{ margin-top:auto; }
+  body.mode-setup #flowBody > :nth-last-child(2){ margin-bottom:20px; }
   body.mode-training #cards{ position:fixed; inset:0; z-index:54; overflow-y:auto; overscroll-behavior:contain;
     background:var(--bg); padding:calc(42px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));
     display:flex; flex-direction:column; }
