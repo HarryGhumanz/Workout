@@ -17,10 +17,10 @@
      the page is served with its assets folder (the hosted page). A
      lone copy of this file opened through OneDrive gives iOS no
      icon it will accept, and it falls back to a page thumbnail. -->
-<link rel="apple-touch-icon" sizes="180x180" href="app-icon-180.png" />
-<link rel="apple-touch-icon" sizes="167x167" href="app-icon-167.png" />
-<link rel="apple-touch-icon" sizes="152x152" href="app-icon-152.png" />
-<link rel="apple-touch-icon-precomposed" sizes="180x180" href="app-icon-180.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="app-icon-180.png?v=2" />
+<link rel="apple-touch-icon" sizes="167x167" href="app-icon-167.png?v=2" />
+<link rel="apple-touch-icon" sizes="152x152" href="app-icon-152.png?v=2" />
+<link rel="apple-touch-icon-precomposed" sizes="180x180" href="app-icon-180.png?v=2" />
 <title>Ghumanz 4-Day Workout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -395,6 +395,19 @@
   .link-btn{ border:0; background:transparent; color:var(--accent); font-weight:700; font-size:.9rem; padding:6px 4px; min-height:44px; text-decoration:underline; text-underline-offset:3px; }
   .view-seg .seg-btn{ padding:8px 20px; }
 
+  /* ---------- Main nav & Settings ---------- */
+  /* The main screen carries only the Workout / Logs switch and the
+     Settings entry. Every standing choice (plan, goal, nickname,
+     her place / treadmill / level, his week) lives in the Settings
+     panels, which show only while Settings is open. */
+  .nav-bar{ padding-top:16px; }
+  .nav-card{ padding:10px 12px; }
+  .settings-entry-btn{ display:inline-flex; align-items:center; gap:8px; font-weight:700; }
+  .settings-entry-btn svg{ width:19px; height:19px; flex:none; }
+  .settings-title{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.9rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
+  .settings-sub{ margin:6px 0 4px; color:var(--ink-soft); font-size:.95rem; }
+  .settings-done-btn{ margin-top:14px; width:100%; }
+
   /* ---------- Female settings ---------- */
   .female-panel{ padding-top:14px; }
   .female-card{ padding:16px 18px; }
@@ -642,6 +655,41 @@
   .train-list-toggle .tlt-chev{ color:var(--ink-faint); font-size:1.3rem; }
   .train-footer{ display:flex; flex-wrap:wrap; gap:10px; padding:6px 0 10px; }
 
+  /* ---------- Her standing choices, inside Settings ---------- */
+  /* Her Gym/Home, treadmill and level controls live inside the
+     Settings panel itself (below plan, nickname and goal), not in a
+     separate panel: one bordered-off block within the same card. */
+  .female-settings{ margin-top:16px; border-top:1px solid var(--line); padding-top:14px; }
+  .female-settings h3{ margin:0 0 2px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.4rem; text-transform:uppercase; letter-spacing:.04em; }
+  .female-settings .fc-sub{ margin:0 0 12px; color:var(--ink-soft); font-size:.94rem; }
+
+  /* ---------- Exercise picker (Train mode) ---------- */
+  /* When a slot is reached, the NOW card is replaced by a picker:
+     4 to 6 library exercises for that slot's muscle, each a big
+     tappable row with its photo. The tap makes that exercise the
+     slot's NOW card. */
+  .pick-list{ display:grid; gap:9px; margin-top:16px; }
+  .pick-choice{ display:flex; align-items:center; gap:13px; width:100%; padding:10px 12px; text-align:left;
+    background:var(--tile); border:1px solid var(--line); border-radius:14px; color:var(--ink); min-height:72px; }
+  .pick-choice:active{ border-color:var(--accent); }
+  .pick-choice img{ width:76px; height:58px; object-fit:cover; border-radius:9px; flex:none; background:var(--surface-2); }
+  .pick-choice .pk-main{ flex:1; min-width:0; }
+  .pick-choice .pk-name{ display:block; font-size:1.08rem; font-weight:700; line-height:1.2; }
+  .pick-choice .pk-meta{ display:block; color:var(--ink-soft); font-size:.9rem; margin-top:2px; }
+  .pick-choice .pk-chev{ flex:none; color:var(--ink-faint); font-size:1.4rem; line-height:1; }
+
+  /* ---------- Effort & rest hints (Now card, text only) ---------- */
+  .train-hint{ margin:10px 0 0; color:var(--ink-soft); font-size:.95rem; line-height:1.4; }
+  .train-hint b{ color:var(--accent); font-weight:700; }
+  .train-hint + .train-hint{ margin-top:4px; }
+
+  /* ---------- Optional superset finisher ---------- */
+  .superset-offer{ margin-top:20px; padding:16px; background:var(--accent-soft); border:1px solid var(--accent); border-radius:14px; text-align:left; }
+  .superset-offer .so-tag{ display:block; font-size:.72rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); }
+  .superset-offer .so-title{ display:block; font-size:1.18rem; font-weight:800; line-height:1.25; margin-top:4px; }
+  .superset-offer .so-text{ margin:6px 0 0; color:var(--ink-soft); font-size:.95rem; }
+  .superset-offer .so-btn{ width:100%; margin-top:12px; min-height:54px; font-size:1.05rem; border-radius:12px; }
+
   @media (prefers-reduced-motion: reduce){
     .progress-fill, .day-btn, .seg-btn, .set-row, .set-row .box, button{ transition:none; }
     button:active{ transform:none; }
@@ -663,16 +711,27 @@
     </div>
   </div>
 </header>
-<section class="wrap profile-bar" aria-label="Your plan and profile">
-  <div class="panel profile-card">
-    <div class="profile-row">
-      <div class="seg plan-seg" role="group" aria-label="Choose the plan for this phone">
-        <button type="button" class="seg-btn" id="planMaleBtn" aria-pressed="true">Male</button>
-        <button type="button" class="seg-btn" id="planFemaleBtn" aria-pressed="false">Female</button>
-      </div>
+<section class="wrap nav-bar" id="navBar" aria-label="Workout and logs">
+  <div class="panel nav-card">
+    <div class="profile-row nav-row">
       <div class="seg view-seg" role="group" aria-label="Switch between workout and logs">
         <button type="button" class="seg-btn" id="viewWorkoutBtn" aria-pressed="true">Workout</button>
         <button type="button" class="seg-btn" id="viewLogsBtn" aria-pressed="false">Logs</button>
+      </div>
+      <button type="button" class="ghost-btn settings-entry-btn" id="settingsEntryBtn" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>Settings</button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap profile-bar" id="settingsPanel" aria-label="Settings">
+  <div class="panel profile-card">
+    <h2 class="settings-title">Settings</h2>
+    <p class="settings-sub">Your standing choices for this phone live here. Change any of them and today's workout rebuilds around the change.</p>
+    <div class="profile-row">
+      <span class="fc-label" id="planLabel">Plan for this phone</span>
+      <div class="seg plan-seg" role="group" aria-labelledby="planLabel">
+        <button type="button" class="seg-btn" id="planMaleBtn" aria-pressed="true">Male</button>
+        <button type="button" class="seg-btn" id="planFemaleBtn" aria-pressed="false">Female</button>
       </div>
     </div>
     <div class="profile-row">
@@ -683,10 +742,43 @@
       <div class="seg" role="group" aria-labelledby="goalLabel">
         <button type="button" class="seg-btn" id="goalLeanBtn" aria-pressed="false">Lean</button>
         <button type="button" class="seg-btn" id="goalBuildBtn" aria-pressed="false">Build Muscle</button>
+        <button type="button" class="seg-btn" id="goalShredBtn" aria-pressed="false">Shred</button>
         <button type="button" class="seg-btn" id="goalFitBtn" aria-pressed="false">Stay Fit</button>
       </div>
     </div>
     <p class="fc-note goal-desc" id="goalDesc"></p>
+    <div class="female-settings" id="femaleSettings" hidden>
+      <h3>Her 4-day plan</h3>
+      <p class="fc-sub">Four days a week, built for a working week. Set where she is training and how hard she wants to go — the day rebuilds itself around both.</p>
+      <p class="fc-principles">Start slow · Form first · Listen to your body · Stay consistent</p>
+      <div class="fc-group">
+        <span class="fc-label" id="placeLabel">Training at</span>
+        <div class="seg" role="group" aria-labelledby="placeLabel">
+          <button type="button" class="seg-btn" id="placeGymBtn" aria-pressed="true">Gym</button>
+          <button type="button" class="seg-btn" id="placeHomeBtn" aria-pressed="false">Home</button>
+        </div>
+      </div>
+      <div class="fc-group">
+        <span class="fc-label" id="treadLabel">Treadmill — on her scheduled days</span>
+        <div class="seg" role="group" aria-labelledby="treadLabel">
+          <button type="button" class="seg-btn" id="treadYesBtn" aria-pressed="true">Yes</button>
+          <button type="button" class="seg-btn" id="treadNoBtn" aria-pressed="false">No</button>
+        </div>
+        <p class="fc-note">Yes: her scheduled days include the treadmill finisher, and sessions she builds herself use it too. No: her days end with the last exercise instead.</p>
+      </div>
+      <div class="fc-group">
+        <span class="fc-label" id="levelLabel">Intensity — a gentle starter ramp, tap up when ready</span>
+        <div class="seg level-seg" role="group" aria-labelledby="levelLabel">
+          <button type="button" class="seg-btn" id="level1Btn" aria-pressed="true">1 · Foundation</button>
+          <button type="button" class="seg-btn" id="level2Btn" aria-pressed="false">2 · Building</button>
+          <button type="button" class="seg-btn" id="level3Btn" aria-pressed="false">3 · Progressing</button>
+          <button type="button" class="seg-btn" id="level4Btn" aria-pressed="false">4 · Confident</button>
+        </div>
+        <p class="fc-note" id="levelDesc"></p>
+        <p class="fc-note">A gentle ramp, not a rule: most people feel ready to step up about every week or two — Week 1 Foundation, Week 2 Building, Week 3 Progressing, Week 4 and beyond Confident. Nothing here moves on its own; she taps up only when she feels ready.</p>
+      </div>
+    </div>
+    <button type="button" class="ghost-btn settings-done-btn" id="settingsDoneBtn">Done</button>
   </div>
 </section>
 
@@ -694,32 +786,6 @@
   <div class="panel flow-card">
     <div id="flowBody"></div>
     <button type="button" class="link-btn flow-back-btn" id="flowBackBtn">← Back</button>
-  </div>
-</section>
-
-<section class="wrap female-panel" id="femalePanel" aria-label="Her plan settings" hidden>
-  <div class="panel female-card">
-    <h3>Her 4-day plan</h3>
-    <p class="fc-sub">Four days a week, built for a working week. Set where she is training and how hard she wants to go — the day rebuilds itself around both.</p>
-    <p class="fc-principles">Start slow · Form first · Listen to your body · Stay consistent</p>
-    <div class="fc-group">
-      <span class="fc-label" id="placeLabel">Training at</span>
-      <div class="seg" role="group" aria-labelledby="placeLabel">
-        <button type="button" class="seg-btn" id="placeGymBtn" aria-pressed="true">Gym</button>
-        <button type="button" class="seg-btn" id="placeHomeBtn" aria-pressed="false">Home</button>
-      </div>
-    </div>
-    <div class="fc-group">
-      <span class="fc-label" id="levelLabel">Intensity — a gentle starter ramp, tap up when ready</span>
-      <div class="seg level-seg" role="group" aria-labelledby="levelLabel">
-        <button type="button" class="seg-btn" id="level1Btn" aria-pressed="true">1 · Foundation</button>
-        <button type="button" class="seg-btn" id="level2Btn" aria-pressed="false">2 · Building</button>
-        <button type="button" class="seg-btn" id="level3Btn" aria-pressed="false">3 · Progressing</button>
-        <button type="button" class="seg-btn" id="level4Btn" aria-pressed="false">4 · Confident</button>
-      </div>
-      <p class="fc-note" id="levelDesc"></p>
-      <p class="fc-note">A gentle ramp, not a rule: most people feel ready to step up about every week or two — Week 1 Foundation, Week 2 Building, Week 3 Progressing, Week 4 and beyond Confident. Nothing here moves on its own; she taps up only when she feels ready.</p>
-    </div>
   </div>
 </section>
 
@@ -788,7 +854,7 @@
   <p class="foot-note">Your progress is saved on this device as you go, for each plan and each day separately. Leave for music or messages and come back: your session is still here when you return, right on the exercise you left. When the clock rolls past midnight, the finished day is banked into your Logs automatically — dated to the day you did it — and the next day starts fresh.</p>
   <div class="train-footer">
     <button type="button" class="ghost-btn" id="logsBtn">View Logs</button>
-    <button type="button" class="ghost-btn" id="settingsBtn" aria-expanded="false">Plan settings</button>
+    <button type="button" class="ghost-btn" id="settingsBtn" aria-expanded="false">Settings</button>
   </div>
 </main>
 <section class="wrap logs-wrap" id="logsView" aria-label="Workout logs" hidden>
@@ -843,6 +909,7 @@
     <p class="fin-sub">Everything is marked done — untick only what you skipped or did not finish, then save.</p>
     <div class="finish-list" id="finishList"></div>
     <p class="finish-summary" id="finishSummary" aria-live="polite"></p>
+    <div id="finishSuperset"></div>
     <div class="finish-actions">
       <button type="button" class="primary-btn" id="finishSaveBtn">Save workout</button>
       <button type="button" class="ghost-btn" id="finishCancelBtn">Keep training</button>
@@ -1171,7 +1238,7 @@
      between people: each family member's own phone keeps its own
      nickname, its own plan and its own logs. */
   var PROFILE_KEY = "ghumanz-profile-v1";
-  var profile = { nickname: "", gender: "male", maleWeek: "main", place: "gym", level: 1, goalMale: "", goalFemale: "" };
+  var profile = { nickname: "", gender: "male", maleWeek: "main", place: "gym", level: 1, goalMale: "", goalFemale: "", treadmill: "" };
   function saveProfile(){
     try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) { /* storage unavailable */ }
   }
@@ -1186,32 +1253,48 @@
       if (p.maleWeek === "alt" || p.maleWeek === "main") profile.maleWeek = p.maleWeek;
       if (p.place === "home" || p.place === "gym") profile.place = p.place;
       if (p.level === 2 || p.level === 3 || p.level === 4) profile.level = p.level;
-      if (p.goalMale === "lean" || p.goalMale === "build" || p.goalMale === "fit") profile.goalMale = p.goalMale;
-      if (p.goalFemale === "lean" || p.goalFemale === "build" || p.goalFemale === "fit") profile.goalFemale = p.goalFemale;
+      if (p.goalMale === "lean" || p.goalMale === "build" || p.goalMale === "shred" || p.goalMale === "fit") profile.goalMale = p.goalMale;
+      if (p.goalFemale === "lean" || p.goalFemale === "build" || p.goalFemale === "shred" || p.goalFemale === "fit") profile.goalFemale = p.goalFemale;
+      if (p.treadmill === "yes" || p.treadmill === "no") profile.treadmill = p.treadmill;
     } catch (e) { /* a damaged profile simply starts fresh */ }
   })();
 
   /* ---------- Training goal: sets & reps follow the goal ----------
      Asked once per person in the setup flow and remembered on this
      phone (profile.goalMale / profile.goalFemale); it can be changed
-     any time from the plan area at the top. Until a goal is picked,
+     any time in Settings. Until a goal is picked,
      sessions run on Stay Fit, the steady middle scheme.
-       Lean:         3 sets of 12-15 reps, moderate weight.
-       Build Muscle: big compound lifts 4 sets of 6-10 reps, heavier
-                     weight, reps dropping across the sets
-                     (10, 8, 8, 6); accessories stay at 3 sets
-                     (10, 8, 6).
-       Stay Fit:     3 sets of 10-12 reps (12, 11, 10).
+     The four schemes are encoded from the 2026 evidence review
+     (ACSM 2026 position stand and the recent meta-analyses behind
+     it): growth tracks weekly hard sets per muscle and effort, not
+     a magic rep range, so the goals differ mainly in load, rep band
+     and how much volume a session carries.
+       Lean:         hypertrophy-centre work — compounds 8–12 reps,
+                     isolation 12–20, 2–3 sets. No light "toning"
+                     scheme: the studies give it no advantage.
+       Build Muscle: compounds 6–10 reps, heavier; isolation 8–15.
+                     Beginners 3 sets compounds / 2 isolation;
+                     intermediates 4 sets on compounds (the cap),
+                     3 on isolation.
+       Shred:        the SAME loads and rep ranges as Build Muscle —
+                     in a deficit, keeping the weight on the bar is
+                     what protects muscle; light high-rep work is
+                     exactly what the evidence warns against. Sets
+                     stay at 3, never cut pre-emptively.
+       Stay Fit:     main lifts heavier (5–8 reps beginners, 6–8
+                     intermediates), everything else 8–15, 2–3 sets.
      Caps hold under every goal: nothing ever shows 5 sets, compounds
-     cap at 4 sets and everything else at 3. Timed work is not reps,
-     so treadmill minutes and second holds keep their own numbers.
-     On her plan the intensity level still wins on set count: the
-     level's sets stay exactly as they are (the goal never adds a
-     fourth set there) and the goal supplies the rep pattern. */
+     cap at 4 sets and everything else at 3. Beginners run the
+     shorter patterns (2–3 sets); on her plan, levels 1–2 count as
+     beginner and 3–4 as intermediate, and the level still wins on
+     set count there — the goal supplies the rep pattern only.
+     Timed work is not reps, so treadmill minutes and second holds
+     keep their own numbers. */
   var GOAL_INFO = {
-    lean: { label: "Lean", flowSub: "3 sets of 12–15 reps · moderate weight", desc: "Lean — 3 sets of 12–15 reps on every exercise, moderate weight." },
-    build: { label: "Build Muscle", flowSub: "Big lifts 4 sets of 6–10 reps, heavier weight · everything else 3 sets", desc: "Build Muscle — big compound lifts run 4 sets of 6–10 reps (10, 8, 8, 6), heavier weight; everything else stays at 3 sets." },
-    fit: { label: "Stay Fit", flowSub: "3 sets of 10–12 reps · steady and sustainable", desc: "Stay Fit — 3 sets of 10–12 reps on every exercise." }
+    lean: { label: "Lean", flowSub: "Compounds 8–12 reps · isolation 12–20 · moderate weight, 2–3 sets", desc: "Lean — compounds 8–12 reps, isolation 12–20 reps, moderate weight, 2–3 sets per exercise. Definition comes from the muscle you build plus fat loss, not from light high-rep work." },
+    build: { label: "Build Muscle", flowSub: "Compounds 6–10 reps, heavier weight · isolation 8–15 · up to 4 sets on big lifts", desc: "Build Muscle — compounds 6–10 reps with heavier weight (up to 4 sets on the big lifts), isolation 8–15 reps at 3 sets. Beginners run 3 sets on compounds and 2 on isolation." },
+    shred: { label: "Shred", flowSub: "Same weights and reps as Build Muscle — keep the load, lose the fat", desc: "Shred — the same loads and rep ranges as Build Muscle, 3 sets per exercise. Keeping the weight on the bar while you eat in a deficit is what protects muscle; switching to light high-rep work is what loses it." },
+    fit: { label: "Stay Fit", flowSub: "Main lifts 5–8 reps · everything else 8–15 · 2–3 sets, steady and sustainable", desc: "Stay Fit — main lifts in the 5–8 rep range, everything else 8–15 reps, 2–3 sets per exercise. The minimum effective dose, done consistently." }
   };
   var COMPOUNDS = {};
   ["Squats", "Leg Press", "Hack Squat Machine", "Romanian Deadlifts", "Dumbbell Romanian Deadlifts",
@@ -1225,17 +1308,24 @@
    "Single-Leg Hip Thrusts"].forEach(function(n){ COMPOUNDS[n] = true; });
   function goalFor(g){
     var v = g === "female" ? profile.goalFemale : profile.goalMale;
-    return (v === "lean" || v === "build" || v === "fit") ? v : "";
+    return (v === "lean" || v === "build" || v === "shred" || v === "fit") ? v : "";
   }
-  function goalPattern(goal, compound){
-    if (goal === "lean") return [15, 13, 12];
-    if (goal === "build") return compound ? [10, 8, 8, 6] : [10, 8, 6];
-    return [12, 11, 10];
+  /* Beginner or intermediate for scheme purposes. Her plan carries
+     the signal in its level (1–2 beginner, 3–4 intermediate); his
+     plan is the established trainee's plan and runs intermediate. */
+  function isBeginner(gender){
+    return gender === "female" ? profile.level <= 2 : false;
+  }
+  function goalPattern(goal, compound, beginner){
+    if (goal === "lean") return compound ? [12, 10, 8] : (beginner ? [15, 12] : [15, 13, 12]);
+    if (goal === "build") return compound ? (beginner ? [10, 8, 6] : [10, 8, 8, 6]) : (beginner ? [12, 10] : [12, 10, 8]);
+    if (goal === "shred") return compound ? [10, 8, 6] : (beginner ? [12, 10] : [12, 10, 8]);
+    return compound ? (beginner ? [8, 6] : [8, 7, 6]) : (beginner ? [12, 10] : [12, 10, 8]);
   }
   function applyGoalReps(ex, gender){
     if (!ex || ex.unit === "min" || ex.unit === "sec") return ex;
     var goal = goalFor(gender) || "fit";
-    var pat = goalPattern(goal, !!COMPOUNDS[ex.name]);
+    var pat = goalPattern(goal, !!COMPOUNDS[ex.name], isBeginner(gender));
     if (gender === "female"){
       var n = (ex.reps && ex.reps.length) ? ex.reps.length : 3;
       var out = pat.slice(0, n);
@@ -1261,7 +1351,10 @@
     }
   }
 
-  /* ---------- Treadmill finisher (her plan only, every day) ---------- */
+  /* ---------- Treadmill finisher (her plan only) ----------
+     Her scheduled days carry it unless her standing treadmill
+     choice in Settings is No (profile.treadmill); until she has
+     answered at all, it stays in, exactly as her plan has always run. */
   function treadmillFor(level){
     if (level === 1) return { group: "Treadmill Finisher", name: "Treadmill — Incline Walk", reps: [5, 8, 3], unit: "min",
       spec: "5 min easy warm-up · 8 min gentle walk at 4% incline · 3 min cool-down", img: "exercises/her-treadmill.jpg" };
@@ -1393,7 +1486,7 @@
         applyGoalReps(ex, "female");
         return ex;
       });
-      exercises.push(treadmillFor(level));
+      if (profile.treadmill !== "no") exercises.push(treadmillFor(level));
       return { day: d.day, short: d.short, weekday: d.weekday, muscle: d.muscle, muscleShort: d.muscleShort, exercises: exercises };
     });
   }
@@ -1475,7 +1568,7 @@
   var trainPos = freshTrainPos();
   var customDay = null;
   var sessionMode = "plan";
-  function startStage(){ return profile.gender === "female" ? "equip" : "mode"; }
+  function startStage(){ return "mode"; }
   /* Where setup begins: pick the plan if this phone has no nickname
      yet, ask the goal if this person has not picked one, otherwise go
      straight to today's choices. */
@@ -1495,6 +1588,17 @@
   var sessionStarted = false;
   var settingsOpen = false;
   var stepState = {};
+  /* Exercise-picker state: picks[key][dayIdx][exerciseIdx] holds the
+     exercise the person chose for that slot, so the choice (not the
+     dealt exercise) is what the session runs and what a reload
+     restores. extras["key|dayIdx"] holds exercises appended to a
+     day after it was built (the optional superset finisher), and
+     supState["key|dayIdx"] remembers that the finisher was started,
+     so it is only ever offered once. All three ride in the saved
+     progress alongside the ticks. */
+  var picks = { main: {}, alt: {}, female: {}, custom: {} };
+  var extras = {};
+  var supState = {};
   var femaleTreadPlace = "end";
   var pendingDayIdx = 0;
   var treadPlaceNext = "plan";
@@ -1518,7 +1622,8 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         done: done, week: week, selected: selected, day: todayKey(),
-        train: trainPos, customDay: customDay, sessionMode: sessionMode, stepState: stepState, treadPlace: femaleTreadPlace
+        train: trainPos, customDay: customDay, sessionMode: sessionMode, stepState: stepState, treadPlace: femaleTreadPlace,
+        picks: picks, extras: extras, supState: supState
       }));
     } catch (e) { /* storage unavailable: ticks live for this visit only */ }
   }
@@ -1578,7 +1683,7 @@
           muscle: dayPlan.muscle,
           done: dn,
           total: total,
-          pct: Math.round(dn / total * 100)
+          pct: Math.min(100, Math.round(dn / total * 100))
         };
         if (w === "female"){ rec.place = profile.place; rec.level = profile.level; }
         if (w === "custom" && rec.gender === "female"){ rec.place = dayPlan.place; rec.level = dayPlan.level; }
@@ -1587,6 +1692,140 @@
       });
     });
     if (added) writeHistory(history);
+  }
+
+  /* ---------- Exercise picker: libraries, caps, slot choices ----------
+     A session never deals one fixed exercise per slot any more.
+     Each slot offers 4 to 6 exercises for its muscle from the plan
+     library; the person's pick becomes the slot's exercise. His
+     library is the union of both weeks' plans, snapshotted here
+     BEFORE the per-muscle cap trims the plan days, so an exercise
+     the cap rotates out of a day stays available as a pick. Her
+     library is built on demand from every slot's variants at her
+     place (all levels), so a slot always has real alternatives.
+     The cap itself: at most 4 exercises per muscle in a session.
+     His plan days are trimmed to it here (her days never exceed it:
+     no raw or mapped group on her days runs past three). */
+  var MALE_PICKER_LIB = {};
+  (function buildMalePickerLib(){
+    var seen = {};
+    [PLAN, ALT_PLAN].forEach(function(plan){
+      plan.forEach(function(d){
+        d.exercises.forEach(function(ex){
+          if (!ex.group || seen[ex.name]) return;
+          seen[ex.name] = true;
+          (MALE_PICKER_LIB[ex.group] = MALE_PICKER_LIB[ex.group] || []).push({
+            group: ex.group, name: ex.name, reps: ex.reps.slice(), img: ex.img || null
+          });
+        });
+      });
+    });
+  })();
+  function capPlanExercises(days){
+    days.forEach(function(d){
+      var counts = {}, kept = [];
+      d.exercises.forEach(function(ex){
+        var g = ex.group || "";
+        if (g === "Treadmill Finisher"){ kept.push(ex); return; }
+        counts[g] = (counts[g] || 0) + 1;
+        if (counts[g] <= 4) kept.push(ex);
+      });
+      d.exercises = kept;
+    });
+  }
+  capPlanExercises(PLAN);
+  capPlanExercises(ALT_PLAN);
+  function femalePickerLib(place, level){
+    var lib = {}, seen = {};
+    FEMALE_GROUPS.forEach(function(g){ lib[g.id] = []; });
+    function addEx(gid, ex){
+      if (!gid || !lib[gid] || seen[ex.name]) return;
+      seen[ex.name] = true;
+      var c = { group: ex.group, name: ex.name, reps: ex.reps.slice(), img: ex.img || null };
+      if (ex.unit) c.unit = ex.unit;
+      if (ex.spec) c.spec = ex.spec;
+      lib[gid].push(c);
+    }
+    /* Her plan's own exercises for this place and level lead. */
+    resolveFemaleFor(place, level).forEach(function(d){
+      d.exercises.forEach(function(ex){ addEx(FEMALE_GROUP_MAP[ex.group], ex); });
+    });
+    /* Then every other level's variant of every slot, same place. */
+    FEMALE_DAYS.forEach(function(d){
+      d.slots.forEach(function(s){
+        [0, 1, 2].forEach(function(li){
+          var v = s[place][li];
+          if (!v) return;
+          var reps = v[1];
+          if (level === 4) reps = v[1].map(function(r){ return r + (v[3] === "sec" ? 10 : 2); });
+          var ex = { group: s.g, name: v[0], reps: reps.slice(), img: v[2] || null };
+          if (v[3]) ex.unit = v[3];
+          applyGoalReps(ex, "female");
+          addEx(FEMALE_GROUP_MAP[s.g], ex);
+        });
+      });
+    });
+    return lib;
+  }
+  /* The picker group a session slot draws its choices from. */
+  function slotGroupId(ex, female){
+    if (!ex) return "";
+    return female ? (FEMALE_GROUP_MAP[ex.group] || ex.group || "") : (ex.group || "");
+  }
+  /* A step the picker owns: a plain exercise slot — never the
+     warm-up or stretching, never the treadmill finisher, and never
+     the forearm extras that ride along with biceps and triceps. */
+  function isPickerStep(step){
+    return !!step && step.kind === "exercise" && step.ex && !step.ex.noPick && !step.ex.superset && step.ex.group !== "Treadmill Finisher" && step.ex.group !== "Warm-Up";
+  }
+  function slotResolved(key, di, day, step){
+    if (!step || step.kind !== "exercise") return true;
+    if (picks[key] && picks[key][di] && picks[key][di][step.ei]) return true;
+    return isExDone(key, di, day, step.ei);
+  }
+  /* The 4 to 6 choices for a slot: the library for its muscle,
+     minus anything already picked for another slot or already done
+     in this session, so a later slot never repeats an earlier one. */
+  function slotChoices(key, di, day, step, female){
+    var gid = slotGroupId(step.ex, female);
+    var lib;
+    if (female){
+      var place = sessionMode === "custom" && customDay ? customDay.place : profile.place;
+      var level = sessionMode === "custom" && customDay ? customDay.level : profile.level;
+      lib = femalePickerLib(place, level);
+    } else {
+      lib = MALE_PICKER_LIB;
+    }
+    var list = lib[gid] || [];
+    var used = {};
+    day.exercises.forEach(function(e2, ei2){
+      if (ei2 === step.ei) return;
+      if ((picks[key] && picks[key][di] && picks[key][di][ei2]) || isExDone(key, di, day, ei2)) used[e2.name] = true;
+    });
+    var out = [];
+    list.forEach(function(e2){ if (!used[e2.name] && out.length < 6) out.push(e2); });
+    if (!out.length) out = [step.ex];
+    return out;
+  }
+  /* A library choice dressed for display or for play: a copy with
+     the current goal's sets and reps applied. */
+  function dressedChoice(choiceEx, gender){
+    var c = { group: choiceEx.group, name: choiceEx.name, reps: (choiceEx.reps || [10, 10, 10]).slice(), img: choiceEx.img || null };
+    if (choiceEx.unit) c.unit = choiceEx.unit;
+    if (choiceEx.spec) c.spec = choiceEx.spec;
+    if (choiceEx.noPick) c.noPick = true;
+    return applyGoalReps(c, gender);
+  }
+  function pickExercise(key, di, day, step, choiceEx, gender){
+    var copy = dressedChoice(choiceEx, gender);
+    copy.group = day.exercises[step.ei].group || copy.group;
+    day.exercises[step.ei] = copy;
+    if (!picks[key]) picks[key] = {};
+    if (!picks[key][di]) picks[key][di] = {};
+    picks[key][di][step.ei] = copy;
+    saveProgress();
+    render();
+    scrollToDayStart();
   }
 
   (function loadProgress(){
@@ -1608,6 +1847,61 @@
         customDay = saved.customDay;
         PLANS.custom = [customDay];
       }
+      /* The person's exercise picks and any appended finisher
+         exercises go back onto the plan days before anything counts
+         ticks, so a reload mid-session keeps the exact session —
+         and a finished day banks with the exercises actually done.
+         Anything malformed is skipped, never fatal. */
+      function cleanSavedEx(o){
+        if (!o || typeof o !== "object" || typeof o.name !== "string" || !o.name) return null;
+        if (Object.prototype.toString.call(o.reps) !== "[object Array]" || !o.reps.length) return null;
+        var c = { group: typeof o.group === "string" ? o.group : "", name: o.name,
+          reps: o.reps.map(function(r){ var n = parseInt(r, 10); return isFinite(n) && n > 0 ? n : 10; }),
+          img: typeof o.img === "string" ? o.img : null };
+        if (o.unit === "min" || o.unit === "sec") c.unit = o.unit;
+        if (typeof o.spec === "string" && o.spec) c.spec = o.spec;
+        if (o.noPick) c.noPick = true;
+        if (o.superset) c.superset = true;
+        return c;
+      }
+      if (saved.day === todayKey() && saved.picks && typeof saved.picks === "object"){
+        ["main", "alt", "female"].forEach(function(w){
+          var byDay = saved.picks[w];
+          if (!byDay || typeof byDay !== "object" || !PLANS[w]) return;
+          Object.keys(byDay).forEach(function(diK){
+            var di = parseInt(diK, 10), dayPlan = PLANS[w][di];
+            var bySlot = byDay[diK];
+            if (!dayPlan || !bySlot || typeof bySlot !== "object") return;
+            Object.keys(bySlot).forEach(function(eiK){
+              var ei = parseInt(eiK, 10), c = cleanSavedEx(bySlot[eiK]);
+              if (!c || ei < 0 || ei >= dayPlan.exercises.length) return;
+              dayPlan.exercises[ei] = c;
+              if (!picks[w]) picks[w] = {};
+              if (!picks[w][di]) picks[w][di] = {};
+              picks[w][di][ei] = c;
+            });
+          });
+        });
+        if (saved.picks.custom && typeof saved.picks.custom === "object") picks.custom = saved.picks.custom;
+      }
+      if (saved.day === todayKey() && saved.extras && typeof saved.extras === "object"){
+        Object.keys(saved.extras).forEach(function(k){
+          var arr = saved.extras[k];
+          if (Object.prototype.toString.call(arr) !== "[object Array]") return;
+          var parts = k.split("|"), w = parts[0], di = parseInt(parts[1], 10);
+          var dayPlan = PLANS[w] ? PLANS[w][di] : null;
+          if (!dayPlan) return;
+          var kept = [];
+          arr.forEach(function(o){
+            var c = cleanSavedEx(o);
+            if (!c) return;
+            var present = dayPlan.exercises.some(function(e2){ return e2.name === c.name; });
+            if (!present){ dayPlan.exercises.push(c); kept.push(c); }
+          });
+          if (kept.length) extras[k] = kept;
+        });
+      }
+      if (saved.day === todayKey() && saved.supState && typeof saved.supState === "object") supState = saved.supState;
       if (saved.day && saved.day !== todayKey()){
         /* Midnight has passed since this progress was saved: bank the
            finished day into the Logs, dated to its own day, and let
@@ -1689,6 +1983,7 @@
   var finishOverlay = document.getElementById("finishOverlay");
   var finishListEl = document.getElementById("finishList");
   var finishSummaryEl = document.getElementById("finishSummary");
+  var finishSupersetEl = document.getElementById("finishSuperset");
   var trainProgressEl = document.getElementById("trainProgress");
   var reviewState = [];
 
@@ -1853,6 +2148,9 @@
     if (!day) return;
     var steps = sessionSteps(key, di, day);
     var cur = curIndex(key, di, { exercises: steps });
+    /* An unpicked slot has nothing to mark done: the picker is
+       showing, and only a pick can move the session on. */
+    if (isPickerStep(steps[cur]) && !slotResolved(key, di, day, steps[cur])) return;
     var nx = firstUndoneStep(key, di, day, steps, cur + 1);
     markStepDone(key, di, day, steps[cur]);
     if (nx === -1){
@@ -1880,7 +2178,16 @@
   function openFinish(){
     var day = activeDay();
     if (!day || !finishOverlay) return;
-    reviewState = sessionSteps(activeKey(), activeDayIdx(), day).map(function(){ return true; });
+    var k2 = activeKey(), d2 = activeDayIdx();
+    reviewState = sessionSteps(k2, d2, day).map(function(st){
+      if (st.kind !== "exercise") return true;
+      /* A slot that was never picked was never done: it starts
+         unticked, so it saves as nothing rather than as a phantom
+         exercise. A started superset only counts if it was done. */
+      if (isPickerStep(st) && !slotResolved(k2, d2, day, st)) return false;
+      if (st.ex.superset && !isStepDone(k2, d2, day, st)) return false;
+      return true;
+    });
     paintFinishList();
     finishOverlay.hidden = false;
   }
@@ -1889,18 +2196,20 @@
     var key = activeKey(), di = activeDayIdx(), day = activeDay();
     if (!day) return;
     var steps = sessionSteps(key, di, day);
+    var finFemale = key === "female" || (key === "custom" && customDay && customDay.gender === "female");
     finishListEl.innerHTML = "";
     steps.forEach(function(step, si){
       var ex = step.ex;
+      var finPicker = isPickerStep(step) && !slotResolved(key, di, day, step);
       var b = document.createElement("button");
       b.type = "button";
       b.className = "finish-row" + (reviewState[si] ? "" : " off");
       b.setAttribute("aria-pressed", reviewState[si] ? "true" : "false");
-      b.setAttribute("aria-label", ex.name + (reviewState[si] ? " — done, tap to mark skipped" : " — skipped, tap to mark done"));
+      b.setAttribute("aria-label", (finPicker ? slotGroupId(ex, finFemale) + " exercise, not chosen" : ex.name) + (reviewState[si] ? " — done, tap to mark skipped" : " — skipped, tap to mark done"));
       b.innerHTML = '<span class="fin-box" aria-hidden="true">✓</span><span class="fin-main"><span class="fin-name"></span><span class="fin-meta"></span></span><span class="fin-state"></span>';
-      b.querySelector(".fin-name").textContent = ex.name;
+      b.querySelector(".fin-name").textContent = finPicker ? slotGroupId(ex, finFemale) + " exercise — not chosen" : ex.name;
       b.querySelector(".fin-meta").textContent = step.kind === "exercise"
-        ? (ex.group ? ex.group + " · " : "") + setsSummary(ex)
+        ? (finPicker ? "No exercise was picked for this slot" : (ex.superset ? "Superset finisher · " : "") + (ex.group ? ex.group + " · " : "") + setsSummary(ex))
         : (ex.spec || ex.group || "");
       b.querySelector(".fin-state").textContent = reviewState[si] ? "Done" : "Skipped";
       b.addEventListener("click", function(){ reviewState[si] = !reviewState[si]; paintFinishList(); });
@@ -1914,7 +2223,40 @@
         if (step.kind === "exercise") setsDone += step.ex.reps.length;
       }
     });
-    finishSummaryEl.textContent = stDone + " of " + steps.length + " steps · " + setsDone + " of " + setsTotal + " sets will be saved";
+    finishSummaryEl.textContent = stDone + " of " + steps.length + " exercises · " + setsDone + " of " + setsTotal + " sets will be saved";
+    paintFinishSuperset();
+  }
+  /* The same one optional superset finisher offered on the
+     session-complete card belongs on this Finish screen too: it is
+     the screen every completion path lands on — the scheduled day
+     plans included, whose Finish Workout / Review & Finish buttons
+     open this sheet directly, sometimes before the complete card
+     is ever seen. Offered once (supState guards it), labelled
+     Optional and not part of the plan, starting only on tap via
+     the same startSuperset the card uses, so a started finisher
+     joins the session and counts in Logs, and a skipped one
+     records nothing. */
+  function paintFinishSuperset(){
+    if (!finishSupersetEl) return;
+    finishSupersetEl.innerHTML = "";
+    var key = activeKey(), di = activeDayIdx(), day = activeDay();
+    if (!day) return;
+    if (supState[key + "|" + di]) return;
+    var female = key === "female" || (key === "custom" && customDay && customDay.gender === "female");
+    var pair = supersetPair(key, di, day, female);
+    if (!pair) return;
+    var offer = document.createElement("div");
+    offer.className = "superset-offer";
+    offer.innerHTML = '<span class="so-tag">Optional · Not part of the plan</span><span class="so-title"></span><p class="so-text"></p>';
+    offer.querySelector(".so-title").textContent = "Superset finisher: " + pair[0].name + " + " + pair[1].name;
+    offer.querySelector(".so-text").textContent = "Still have energy? One optional round of lifting: these two work opposite muscles, so you can run them back to back, one set of each. Start it only if you want it — skip it and the session finishes as normal, with nothing extra recorded.";
+    var soBtn = document.createElement("button");
+    soBtn.type = "button";
+    soBtn.className = "primary-btn so-btn";
+    soBtn.textContent = "Start the superset";
+    soBtn.addEventListener("click", function(){ closeFinish(); startSuperset(key, di, day, female); });
+    offer.appendChild(soBtn);
+    finishSupersetEl.appendChild(offer);
   }
   function saveFinish(){
     var key = activeKey(), di = activeDayIdx(), day = activeDay();
@@ -1973,12 +2315,12 @@
     var ex;
     if (profile.gender === "female"){
       ex = kind === "reverse"
-        ? { group: "Forearms", name: "Reverse-Grip Barbell Forearm Curl", reps: [12, 12, 10], img: "exercises/her-reverse-grip-forearm-curl.jpg" }
-        : { group: "Forearms", name: "Underhand Barbell Forearm Curl", reps: [12, 12, 10], img: "exercises/her-underhand-barbell-forearm-curl.jpg" };
+        ? { group: "Forearms", name: "Reverse-Grip Barbell Forearm Curl", reps: [12, 12, 10], img: "exercises/her-reverse-grip-forearm-curl.jpg", noPick: true }
+        : { group: "Forearms", name: "Underhand Barbell Forearm Curl", reps: [12, 12, 10], img: "exercises/her-underhand-barbell-forearm-curl.jpg", noPick: true };
     } else {
       ex = kind === "reverse"
-        ? { group: "Forearms", name: "Reverse-Grip Barbell Forearm Curl", reps: [15, 12, 10], img: "exercises/photo-reverse-grip-forearm-curl.jpg" }
-        : { group: "Forearms", name: "Underhand Barbell Forearm Curl", reps: [15, 12, 10], img: "exercises/photo-underhand-barbell-forearm-curl.jpg" };
+        ? { group: "Forearms", name: "Reverse-Grip Barbell Forearm Curl", reps: [15, 12, 10], img: "exercises/photo-reverse-grip-forearm-curl.jpg", noPick: true }
+        : { group: "Forearms", name: "Underhand Barbell Forearm Curl", reps: [15, 12, 10], img: "exercises/photo-underhand-barbell-forearm-curl.jpg", noPick: true };
     }
     return applyGoalReps(ex, profile.gender);
   }
@@ -2051,7 +2393,7 @@
   }
   function finishBuild(){
     if (buildMode === "one" && buildMajor){
-      assembleSession([buildMajor], buildMajor, function(){ return 5; });
+      assembleSession([buildMajor], buildMajor, function(){ return 4; });
     } else if (buildMode === "two" && buildMajor && buildPartner){
       var major = buildMajor;
       assembleSession([buildMajor, buildPartner], buildMajor + " + " + buildPartner, function(g){ return g.id === major ? 4 : 3; });
@@ -2059,12 +2401,38 @@
       assembleSession(planGroups().map(function(g){ return g.id; }), "Full Body", function(g){ return g.rank <= 1 ? 2 : 1; });
     }
   }
+  /* Her build flow mirrors his question for question — mode, major,
+     partner — and then it builds. Her standing choices (gym or
+     home, treadmill, level) are not asked again here: they live in
+     Settings, and the build uses them silently, exactly as his
+     build uses his standing week. Two exceptions, each a single
+     question on its own screen like every other step: the treadmill
+     question, asked only while it has never been answered anywhere,
+     and where the treadmill goes in the session, a per-session
+     choice. Nothing else renders until she answers. */
   function afterMuscles(){
-    if (profile.gender === "female"){ flowStep = "equip"; paintFlow(); }
+    if (profile.gender !== "female"){ finishBuild(); return; }
+    buildPlace = profile.place;
+    buildLevel = profile.level;
+    if (!profile.treadmill){ flowStep = "tread"; paintFlow(); return; }
+    buildTreadmill = profile.treadmill === "yes";
+    if (buildTreadmill){ treadPlaceNext = "custom"; flowStep = "treadPlace"; paintFlow(); }
     else finishBuild();
   }
+  /* Her treadmill answer is a standing choice: the Build flow asks
+     it only while it has never been answered, remembers that first
+     answer on this phone, and from then on builds with it silently.
+     It lives in Settings afterwards, where it can be changed any
+     time. Her place and level are never asked in the build flow at
+     all — the build reads them from those same standing choices. */
+  function answerTreadmill(v){
+    if (profile.treadmill) return;
+    profile.treadmill = v;
+    saveProfile();
+    PLANS.female = resolveFemale();
+  }
   function askTreadPlaceOrStart(i){
-    if (profile.gender === "female"){
+    if (profile.gender === "female" && profile.treadmill !== "no"){
       pendingDayIdx = i;
       treadPlaceNext = "plan";
       flowStep = "treadPlace";
@@ -2102,6 +2470,133 @@
   }
   function planInProgress(){
     return doneSets(week, todayIdx) > 0;
+  }
+
+  /* ---------- Exercise picker card (Train mode) ----------
+     When the session reaches a slot that has not been picked yet,
+     this card replaces the NOW card: the slot's choices, each with
+     its photo and scheme. One tap picks, and the pick becomes the
+     NOW card. */
+  function pickerCardEl(key, di, day, step, cur, total, doneSteps, steps, female){
+    var gender = female ? "female" : "male";
+    var gid = slotGroupId(step.ex, female);
+    var body = document.createElement("div");
+    body.className = "train-body";
+    var kicker = document.createElement("div");
+    kicker.className = "train-kicker";
+    var kspan = document.createElement("span");
+    kspan.textContent = "Your pick - " + (cur + 1) + " of " + total;
+    kicker.appendChild(kspan);
+    var gspan = document.createElement("span");
+    gspan.className = "train-group";
+    gspan.textContent = gid;
+    kicker.appendChild(gspan);
+    body.appendChild(kicker);
+    var nm = document.createElement("h3");
+    nm.className = "train-name";
+    nm.textContent = "Pick your " + gid + " exercise";
+    body.appendChild(nm);
+    var spec = document.createElement("p");
+    spec.className = "train-spec";
+    spec.textContent = "Machine busy or the dumbbells gone? Pick whichever of these is free — " + gid + " gets worked either way.";
+    body.appendChild(spec);
+    var list = document.createElement("div");
+    list.className = "pick-list";
+    slotChoices(key, di, day, step, female).forEach(function(choiceEx){
+      var shown = dressedChoice(choiceEx, gender);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pick-choice";
+      b.setAttribute("aria-label", "Pick " + choiceEx.name + " — " + setsSummary(shown));
+      if (choiceEx.img){
+        var im = document.createElement("img");
+        im.src = imgSrc(choiceEx.img);
+        im.alt = "";
+        im.loading = "lazy";
+        b.appendChild(im);
+      }
+      var main = document.createElement("span");
+      main.className = "pk-main";
+      main.innerHTML = '<span class="pk-name"></span><span class="pk-meta"></span>';
+      main.querySelector(".pk-name").textContent = choiceEx.name;
+      main.querySelector(".pk-meta").textContent = setsSummary(shown);
+      b.appendChild(main);
+      var chev = document.createElement("span");
+      chev.className = "pk-chev";
+      chev.setAttribute("aria-hidden", "true");
+      chev.textContent = "›";
+      b.appendChild(chev);
+      b.addEventListener("click", function(){ pickExercise(key, di, day, step, choiceEx, gender); });
+      list.appendChild(b);
+    });
+    body.appendChild(list);
+    var dots = document.createElement("div");
+    dots.className = "train-dots";
+    dots.setAttribute("aria-label", doneSteps + " of " + total + " exercises done");
+    steps.forEach(function(st, i){
+      var d = document.createElement("span");
+      d.className = "train-dot" + (isStepDone(key, di, day, st) ? " done" : (i === cur ? " now" : ""));
+      dots.appendChild(d);
+    });
+    var dl = document.createElement("span");
+    dl.className = "train-dots-label";
+    dl.textContent = doneSteps + " of " + total + " exercises done";
+    dots.appendChild(dl);
+    body.appendChild(dots);
+    return body;
+  }
+
+  /* ---------- Optional superset finisher ----------
+     Offered once, on the session-complete screen, after the last
+     planned exercise: one antagonist pair (opposite muscles — a
+     biceps exercise with a triceps exercise) from the library, for
+     anyone who still has energy. It is clearly optional and not
+     part of the plan. It starts only on a tap; started, its two
+     exercises join the session as ordinary steps and bank into the
+     Logs like any other work. Skipped, nothing is recorded. */
+  function supersetPair(key, di, day, female){
+    var used = {};
+    day.exercises.forEach(function(e2){ used[e2.name] = true; });
+    var a = null, b = null;
+    if (female){
+      var place = sessionMode === "custom" && customDay ? customDay.place : profile.place;
+      var level = sessionMode === "custom" && customDay ? customDay.level : profile.level;
+      var arms = femalePickerLib(place, level)["Arms"] || [];
+      var curls = arms.filter(function(e2){ return /curl/i.test(e2.name); });
+      var exts = arms.filter(function(e2){ return /pushdown|extension|kickback|dip/i.test(e2.name); });
+      a = curls.filter(function(e2){ return !used[e2.name]; })[0] || curls[0] || null;
+      b = exts.filter(function(e2){ return !used[e2.name] && (!a || e2.name !== a.name); })[0] ||
+          exts.filter(function(e2){ return !a || e2.name !== a.name; })[0] || null;
+    } else {
+      var bi = MALE_PICKER_LIB["Biceps"] || [], tr = MALE_PICKER_LIB["Triceps"] || [];
+      a = bi.filter(function(e2){ return !used[e2.name]; })[0] || bi[0] || null;
+      b = tr.filter(function(e2){ return !used[e2.name]; })[0] || tr[0] || null;
+    }
+    if (!a || !b || a.name === b.name) return null;
+    return [a, b];
+  }
+  function startSuperset(key, di, day, female){
+    var pair = supersetPair(key, di, day, female);
+    if (!pair) return;
+    var gender = female ? "female" : "male";
+    var exA = dressedChoice(pair[0], gender);
+    var exB = dressedChoice(pair[1], gender);
+    exA.superset = true;
+    exB.superset = true;
+    exA.spec = "Superset finisher: one set here, then straight into " + exB.name + " with no rest between. Rest after the pair, then repeat.";
+    exB.spec = "Superset finisher: come straight from " + exA.name + " into this set, no rest between. Rest after the pair, then repeat.";
+    var firstEi = day.exercises.length;
+    day.exercises.push(exA);
+    day.exercises.push(exB);
+    if (key !== "custom") extras[key + "|" + di] = [exA, exB];
+    supState[key + "|" + di] = "started";
+    var steps = sessionSteps(key, di, day);
+    for (var i = 0; i < steps.length; i++){
+      if (steps[i].kind === "exercise" && steps[i].ei === firstEi){ trainPos[key][di] = i; break; }
+    }
+    saveProgress();
+    render();
+    scrollToDayStart();
   }
 
   /* ---------- Follow-the-flow setup screens ---------- */
@@ -2165,9 +2660,9 @@
       choice(w1, "Female", "Four days a week · Gym or Home, four levels", profile.gender === "female" ? "This phone's plan" : "", function(){ chooseGender("female"); }, profile.gender === "female");
     } else if (flowStep === "goal"){
       q("What's your goal?");
-      sub("Asked once for this plan — every exercise's sets and reps follow it. You can change it later in Plan settings.");
+      sub("Asked once for this plan — every exercise's sets and reps follow it. You can change it any time in Settings.");
       var wg = choices();
-      ["lean", "build", "fit"].forEach(function(id){
+      ["lean", "build", "shred", "fit"].forEach(function(id){
         choice(wg, GOAL_INFO[id].label, GOAL_INFO[id].flowSub, goalFor(profile.gender) === id ? "Your goal" : "", function(){
           storeGoal(profile.gender, id);
           flowStep = "path";
@@ -2231,22 +2726,12 @@
       var w8 = choices();
       choice(w8, "Treadmill first", "Warm-up walk, then stretching, then the exercises", "", function(){ femaleTreadPlace = "first"; saveProgress(); treadPlaceGo(); }, femaleTreadPlace === "first");
       choice(w8, "Stretching first", "Stretching and exercises first — the treadmill finishes the session", "", function(){ femaleTreadPlace = "end"; saveProgress(); treadPlaceGo(); }, femaleTreadPlace !== "first");
-    } else if (flowStep === "equip"){
-      q("Do you have equipment?");
-      var w5 = choices();
-      choice(w5, "Gym — with equipment", "Her gym exercise variants", "", function(){ buildPlace = "gym"; flowStep = "tread"; paintFlow(); }, buildPlace === "gym");
-      choice(w5, "Home — no equipment", "Home variants only, nothing needed", "", function(){ buildPlace = "home"; flowStep = "tread"; paintFlow(); }, buildPlace === "home");
     } else if (flowStep === "tread"){
       q("Do you have a treadmill?");
+      sub("Asked once — your answer is remembered as her standing choice, and you can change it any time in Settings.");
       var w6 = choices();
-      choice(w6, "Yes", "The treadmill finisher closes the session", "", function(){ buildTreadmill = true; flowStep = "level"; paintFlow(); }, false);
-      choice(w6, "No", "No finisher — the session ends with the last exercise", "", function(){ buildTreadmill = false; flowStep = "level"; paintFlow(); }, false);
-    } else if (flowStep === "level"){
-      q("Select your level");
-      var w7 = choices();
-      [[1, "Level 1 · Foundation", "Form first, light and kind"], [2, "Level 2 · Building", "Free weights and harder variations"], [3, "Level 3 · Progressing", "The toughest version of every move"], [4, "Level 4 · Confident", "The top step — extra reps on every set"]].forEach(function(L){
-        choice(w7, L[1], L[2], "", function(){ buildLevel = L[0]; if (buildTreadmill){ treadPlaceNext = "custom"; flowStep = "treadPlace"; paintFlow(); } else finishBuild(); }, buildLevel === L[0]);
-      });
+      choice(w6, "Yes", "The treadmill finisher closes the session", "", function(){ buildTreadmill = true; answerTreadmill("yes"); treadPlaceNext = "custom"; flowStep = "treadPlace"; paintFlow(); }, false);
+      choice(w6, "No", "No finisher — the session ends with the last exercise", "", function(){ buildTreadmill = false; answerTreadmill("no"); finishBuild(); }, false);
     }
   }
   function chooseGender(g){
@@ -2260,25 +2745,44 @@
     else if (flowStep === "day" || flowStep === "mode") flowStep = "path";
     else if (flowStep === "major") flowStep = "mode";
     else if (flowStep === "partner") flowStep = "major";
-    else if (flowStep === "equip") flowStep = buildMode === "full" ? "mode" : (buildMode === "one" ? "major" : "partner");
-    else if (flowStep === "tread") flowStep = "equip";
-    else if (flowStep === "level") flowStep = "tread";
-    else if (flowStep === "treadPlace") flowStep = treadPlaceNext === "custom" ? "level" : "path";
+    else if (flowStep === "tread") flowStep = buildMode === "full" ? "mode" : (buildMode === "one" ? "major" : "partner");
+    else if (flowStep === "treadPlace") flowStep = treadPlaceNext === "custom" ? (buildMode === "full" ? "mode" : (buildMode === "one" ? "major" : "partner")) : "path";
     paintFlow();
   }
-  /* One screen at a time: setup shows only the flow card, training
-     shows only the session (plan settings tucked behind a toggle),
-     logs show only the logs and the profile bar to switch back. */
+  /* One screen at a time: setup shows only the flow card; the main
+     screens (training and logs) show only the nav bar — Workout /
+     Logs plus the Settings entry — over today's workout or the logs.
+     Every standing choice lives in the Settings panels, which appear
+     only while Settings is open from that nav bar. */
   function applyChrome(){
     var setup = appMode === "setup", training = appMode === "training", logs = appMode === "logs";
     if (flowViewEl) flowViewEl.style.display = setup ? "" : "none";
     if (workoutMain) workoutMain.style.display = training ? "" : "none";
     if (weekbarEl) weekbarEl.style.display = "none";
     if (logsView) logsView.hidden = !logs;
-    var prof = document.querySelector(".profile-bar");
-    if (prof) prof.style.display = (logs || (training && settingsOpen)) ? "" : "none";
-    if (femalePanel) femalePanel.hidden = !(training && settingsOpen && profile.gender === "female");
-    if (weekSwitchSection) weekSwitchSection.style.display = (training && settingsOpen && profile.gender !== "female") ? "" : "none";
+    var mainScreen = training || logs;
+    var nav = document.getElementById("navBar");
+    if (nav) nav.style.display = mainScreen ? "" : "none";
+    var showSettings = mainScreen && settingsOpen;
+    var prof = document.getElementById("settingsPanel");
+    if (prof) prof.style.display = showSettings ? "" : "none";
+    if (femalePanel) femalePanel.hidden = profile.gender !== "female";
+    if (weekSwitchSection) weekSwitchSection.style.display = (showSettings && profile.gender !== "female") ? "" : "none";
+    var eb = document.getElementById("settingsEntryBtn");
+    if (eb) eb.setAttribute("aria-expanded", showSettings ? "true" : "false");
+    var sb = document.getElementById("settingsBtn");
+    if (sb) sb.setAttribute("aria-expanded", showSettings ? "true" : "false");
+  }
+  function toggleSettings(){
+    settingsOpen = !settingsOpen;
+    /* Repaint on open so the panel always shows the current goal,
+       plan and standing choices — including anything picked in the
+       setup flow since the panel was last open. */
+    if (settingsOpen) paintProfileUI(); else applyChrome();
+    if (settingsOpen){
+      var sp = document.getElementById("settingsPanel");
+      if (sp) sp.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   function render(){
@@ -2296,11 +2800,11 @@
       metaEl.textContent = day.exercises.length + " exercises · " + totalSets(day) + " sets · built from your plan" +
         (isFemale ? " · " + (day.place === "home" ? "Home" : "Gym") + " · Level " + day.level : "") +
         " · Goal: " + GOAL_INFO[goalFor(day.gender) || "fit"].label +
-        " · tap Next as you finish each step";
+        " · tap Next as you finish each exercise";
     } else {
       dayNameEl.textContent = day.day;
       muscleEl.textContent = day.muscle;
-      metaEl.textContent = day.exercises.length + " exercises · " + totalSets(day) + " sets · no tapping between sets — tap Next as you finish each step" +
+      metaEl.textContent = day.exercises.length + " exercises · " + totalSets(day) + " sets · no tapping between sets — tap Next as you finish each exercise" +
         (week === "female" ? " · " + (profile.place === "gym" ? "Gym" : "Home") + " · Level " + profile.level : "") +
         " · Goal: " + GOAL_INFO[goalFor(profile.gender) || "fit"].label;
     }
@@ -2322,7 +2826,7 @@
       ch.textContent = "Session complete";
       compBody.appendChild(ch);
       var cp = document.createElement("p");
-      cp.textContent = "Every step of " + day.muscle + " is done — " + totalSets(day) + " sets in the bank for today. Review it before you finish, or just leave it: it banks into Logs at midnight either way.";
+      cp.textContent = "Every exercise of " + day.muscle + " is done — " + totalSets(day) + " sets in the bank for today. Review it before you finish, or just leave it: it banks into Logs at midnight either way.";
       compBody.appendChild(cp);
       var cbtn = document.createElement("button");
       cbtn.type = "button";
@@ -2330,13 +2834,39 @@
       cbtn.textContent = "Review & Finish";
       cbtn.addEventListener("click", openFinish);
       compBody.appendChild(cbtn);
+      /* One optional superset finisher, offered once, here at the
+         end of the session: an antagonist pair from the library.
+         Starting it adds its two exercises to the session; leaving
+         it records nothing. */
+      if (!supState[key + "|" + di]){
+        var pair0 = supersetPair(key, di, day, !!isFemale);
+        if (pair0){
+          var offer = document.createElement("div");
+          offer.className = "superset-offer";
+          offer.innerHTML = '<span class="so-tag">Optional · Not part of the plan</span><span class="so-title"></span><p class="so-text"></p>';
+          offer.querySelector(".so-title").textContent = "Superset finisher: " + pair0[0].name + " + " + pair0[1].name;
+          offer.querySelector(".so-text").textContent = "Still have energy? One optional round of lifting: these two work opposite muscles, so you can run them back to back, one set of each. Start it only if you want it — skip it and the session finishes as normal, with nothing extra recorded.";
+          var soBtn = document.createElement("button");
+          soBtn.type = "button";
+          soBtn.className = "primary-btn so-btn";
+          soBtn.textContent = "Start the superset";
+          soBtn.addEventListener("click", function(){ startSuperset(key, di, day, !!isFemale); });
+          offer.appendChild(soBtn);
+          compBody.appendChild(offer);
+        }
+      }
       comp.appendChild(compBody);
       cardsEl.appendChild(comp);
     } else {
       var step = steps[cur];
       var ex = step.ex;
+      var showPicker = isPickerStep(step) && !slotResolved(key, di, day, step);
       var card = document.createElement("article");
       card.className = "card train-now";
+      if (showPicker){
+        card.appendChild(pickerCardEl(key, di, day, step, cur, total, doneSteps, steps, !!isFemale));
+        cardsEl.appendChild(card);
+      } else {
       if (ex.img){
         var media = document.createElement("div");
         media.className = "ex-media";
@@ -2358,9 +2888,9 @@
       var kicker = document.createElement("div");
       kicker.className = "train-kicker";
       var kspan = document.createElement("span");
-      kspan.textContent = (step.kind === "exercise" ? "Now" : "Warm-Up") + " · Step " + (cur + 1) + " of " + total;
+      kspan.textContent = (step.kind === "exercise" && ex.group !== "Warm-Up" ? "Now" : "Warm-up") + " - " + (cur + 1) + " of " + total;
       kicker.appendChild(kspan);
-      if (ex.group){
+      if (ex.group && ex.group !== "Warm-Up"){
         var gspan = document.createElement("span");
         gspan.className = "train-group";
         gspan.textContent = ex.group;
@@ -2381,9 +2911,24 @@
       spec.className = "train-spec";
       spec.textContent = ex.spec ? ex.spec : setsSummary(ex);
       body.appendChild(spec);
+      /* Plain-text coaching hints, no timers: how close to push,
+         and how long to rest before the next set — the rest stated
+         as an instruction, big lifts versus isolation. */
+      if (step.kind === "exercise" && !ex.unit){
+        var hint1 = document.createElement("p");
+        hint1.className = "train-hint";
+        hint1.textContent = "Effort: stop 1 to 3 reps before failure on most sets; save true failure for the last set of a small isolation exercise.";
+        body.appendChild(hint1);
+        var hint2 = document.createElement("p");
+        hint2.className = "train-hint";
+        hint2.textContent = COMPOUNDS[ex.name]
+          ? "Rest: take about 2 to 3 minutes of break before the next set."
+          : "Rest: take about 60 to 90 seconds of break before the next set.";
+        body.appendChild(hint2);
+      }
       var dots = document.createElement("div");
       dots.className = "train-dots";
-      dots.setAttribute("aria-label", doneSteps + " of " + total + " steps done");
+      dots.setAttribute("aria-label", doneSteps + " of " + total + " exercises done");
       steps.forEach(function(st, i){
         var d = document.createElement("span");
         d.className = "train-dot" + (isStepDone(key, di, day, st) ? " done" : (i === cur ? " now" : ""));
@@ -2391,7 +2936,7 @@
       });
       var dl = document.createElement("span");
       dl.className = "train-dots-label";
-      dl.textContent = doneSteps + " of " + total + " steps done";
+      dl.textContent = doneSteps + " of " + total + " exercises done";
       dots.appendChild(dl);
       body.appendChild(dots);
       var nxIdx = firstUndoneStep(key, di, day, steps, cur + 1);
@@ -2401,8 +2946,10 @@
       if (nxIdx === -1){
         nextBtn.innerHTML = "<span>Done — Finish &amp; Review</span>";
       } else {
-        nextBtn.innerHTML = '<span>Done — Next Step<span class="tn-sub"></span></span>';
-        nextBtn.querySelector(".tn-sub").textContent = "Next: " + steps[nxIdx].ex.name;
+        var nxStep0 = steps[nxIdx];
+        var nxPicker0 = isPickerStep(nxStep0) && !slotResolved(key, di, day, nxStep0);
+        nextBtn.innerHTML = "<span>" + (nxStep0.kind === "exercise" ? "Done — Next Exercise" : "Done — Next") + '<span class="tn-sub"></span></span>';
+        nextBtn.querySelector(".tn-sub").textContent = "Next: " + (nxPicker0 ? "Choose your " + slotGroupId(nxStep0.ex, !!isFemale) + " exercise" : nxStep0.ex.name);
       }
       nextBtn.addEventListener("click", onNext);
       body.appendChild(nextBtn);
@@ -2413,8 +2960,9 @@
         var up = document.createElement("button");
         up.type = "button";
         up.className = "train-upnext";
-        up.setAttribute("aria-label", "Up next: " + nx.name + " — tap when you finish the current step to move on");
-        if (nx.img){
+        var nxPicker = isPickerStep(steps[nxIdx]) && !slotResolved(key, di, day, steps[nxIdx]);
+        up.setAttribute("aria-label", "Up next: " + (nxPicker ? "choose your " + slotGroupId(nx, !!isFemale) + " exercise" : nx.name) + " — tap when you finish the current exercise to move on");
+        if (nx.img && !nxPicker){
           var uim = document.createElement("img");
           uim.src = imgSrc(nx.img);
           uim.alt = "";
@@ -2424,8 +2972,8 @@
         var umain = document.createElement("span");
         umain.className = "tu-main";
         umain.innerHTML = '<span class="tu-kicker">Up next</span><span class="tu-name"></span><span class="tu-meta"></span>';
-        umain.querySelector(".tu-name").textContent = nx.name;
-        umain.querySelector(".tu-meta").textContent = nx.spec ? nx.spec : setsSummary(nx);
+        umain.querySelector(".tu-name").textContent = nxPicker ? "Your pick: " + slotGroupId(nx, !!isFemale) : nx.name;
+        umain.querySelector(".tu-meta").textContent = nxPicker ? "Choose from " + slotChoices(key, di, day, steps[nxIdx], !!isFemale).length + " exercises when you get there" : (nx.spec ? nx.spec : setsSummary(nx));
         up.appendChild(umain);
         var chev = document.createElement("span");
         chev.className = "tu-chev";
@@ -2435,6 +2983,7 @@
         up.addEventListener("click", onNext);
         cardsEl.appendChild(up);
       }
+      }
     }
     /* The rest of the session stays as a quiet collapsed list:
        present when needed, never competing with the NOW card. */
@@ -2443,13 +2992,13 @@
     listToggle.className = "train-list-toggle";
     listToggle.setAttribute("aria-expanded", "false");
     listToggle.innerHTML = '<span class="tlt-text"></span><span class="tlt-chev" aria-hidden="true">›</span>';
-    listToggle.querySelector(".tlt-text").textContent = (isCustom ? "Session steps" : "Today's steps") + " · " + total;
+    listToggle.querySelector(".tlt-text").textContent = (isCustom ? "Session exercises" : "Today's exercises") + " · " + total;
     cardsEl.appendChild(listToggle);
     var listBody = document.createElement("div");
     listBody.hidden = true;
     var note = document.createElement("p");
     note.className = "train-list-note";
-    note.textContent = "Machine busy? Tap any step to jump to it and do it out of order — nothing counts until you tap Next on the step you finished.";
+    note.textContent = "Every exercise is your pick from 4 to 6 options when you reach it, so a busy machine never stalls you. Tap any exercise to jump to it and do it out of order — nothing counts until you tap Next on the exercise you finished.";
     listBody.appendChild(note);
     steps.forEach(function(st, i){
       var ex2 = st.ex;
@@ -2459,16 +3008,19 @@
       row.className = "train-row" + (done2 ? " done" : (i === cur && !allDone ? " now" : ""));
       row.innerHTML = '<span class="tr-num" aria-hidden="true"></span><span class="tr-main"><span class="tr-name"></span><span class="tr-meta"></span></span><span class="tr-state"></span>';
       row.querySelector(".tr-num").textContent = done2 ? "✓" : (i + 1);
-      row.querySelector(".tr-name").textContent = ex2.name;
+      var rowPicker = isPickerStep(st) && !slotResolved(key, di, day, st);
+      row.querySelector(".tr-name").textContent = rowPicker ? "Choose your " + slotGroupId(ex2, !!isFemale) + " exercise" : ex2.name;
       row.querySelector(".tr-meta").textContent = st.kind === "exercise"
-        ? (ex2.group ? ex2.group + " · " : "") + setsSummary(ex2)
+        ? (ex2.superset ? "Superset finisher · " : "") + (rowPicker ? slotGroupId(ex2, !!isFemale) + " · you pick when you reach it" : (ex2.group ? ex2.group + " · " : "") + setsSummary(ex2))
         : (ex2.spec || ex2.group || "");
-      row.querySelector(".tr-state").textContent = done2 ? "Done" : (i === cur && !allDone ? "Now" : "");
+      row.querySelector(".tr-state").textContent = done2 ? "Done" : (i === cur && !allDone ? (rowPicker ? "Pick" : "Now") : "");
       row.addEventListener("click", function(){
         if (i === cur){ scrollToDayStart(); return; }
         var stepsNow = sessionSteps(key, di, day);
-        var nxNow = firstUndoneStep(key, di, day, stepsNow, curIndex(key, di, { exercises: stepsNow }) + 1);
-        if (!allDone && i === nxNow) onNext();
+        var curNow = curIndex(key, di, { exercises: stepsNow });
+        var curPicker = isPickerStep(stepsNow[curNow]) && !slotResolved(key, di, day, stepsNow[curNow]);
+        var nxNow = firstUndoneStep(key, di, day, stepsNow, curNow + 1);
+        if (!allDone && i === nxNow && !curPicker) onNext();
         else jumpTo(i);
       });
       listBody.appendChild(row);
@@ -2524,7 +3076,7 @@
       var steps = sessionSteps(key, di, day);
       var stDn = 0;
       steps.forEach(function(st){ if (isStepDone(key, di, day, st)) stDn++; });
-      trainProgressEl.textContent = stDn + " of " + steps.length + " steps · " + dn + " of " + total + " sets done";
+      trainProgressEl.textContent = stDn + " of " + steps.length + " exercises · " + dn + " of " + total + " sets done";
     }
     if (total > 0 && dn === total){
       finishTextEl.innerHTML = "";
@@ -2703,7 +3255,7 @@
   var planFemaleBtn = document.getElementById("planFemaleBtn");
   var viewWorkoutBtn = document.getElementById("viewWorkoutBtn");
   var viewLogsBtn = document.getElementById("viewLogsBtn");
-  var femalePanel = document.getElementById("femalePanel");
+  var femalePanel = document.getElementById("femaleSettings");
   var weekSwitchSection = document.getElementById("weekSwitchSection");
   var heroDaysChip = document.getElementById("heroDaysChip");
   var nickNameEl = document.getElementById("nickName");
@@ -2714,11 +3266,14 @@
   var flowBackBtn = document.getElementById("flowBackBtn");
   var goalLeanBtn = document.getElementById("goalLeanBtn");
   var goalBuildBtn = document.getElementById("goalBuildBtn");
+  var goalShredBtn = document.getElementById("goalShredBtn");
   var goalFitBtn = document.getElementById("goalFitBtn");
   var goalDescEl = document.getElementById("goalDesc");
   var placeGymBtn = document.getElementById("placeGymBtn");
   var placeHomeBtn = document.getElementById("placeHomeBtn");
   var levelBtns = [document.getElementById("level1Btn"), document.getElementById("level2Btn"), document.getElementById("level3Btn"), document.getElementById("level4Btn")];
+  var treadYesBtn = document.getElementById("treadYesBtn");
+  var treadNoBtn = document.getElementById("treadNoBtn");
   var levelDescEl = document.getElementById("levelDesc");
   var LEVEL_DESCS = {
     1: "<strong>Level 1 · Foundation — the first week or two.</strong> Form first, light and kind: machines, walls and supported moves while each movement becomes familiar. Starting slow is the point.",
@@ -2732,8 +3287,9 @@
     document.body.setAttribute("data-gender", profile.gender);
     planMaleBtn.setAttribute("aria-pressed", profile.gender === "male" ? "true" : "false");
     planFemaleBtn.setAttribute("aria-pressed", profile.gender === "female" ? "true" : "false");
-    femalePanel.hidden = currentView === "logs" || profile.gender !== "female";
-    weekSwitchSection.style.display = (currentView === "logs" || profile.gender === "female") ? "none" : "";
+    /* Settings panel visibility belongs to applyChrome (called at
+       the end of this function): the standing-choice panels show
+       only while Settings is open, never on the main screen. */
     heroDaysChip.textContent = profile.gender === "female" ? "Mon · Wed · Fri · Sat" : "Mon · Wed · Fri · Sat";
     placeGymBtn.setAttribute("aria-pressed", profile.place === "gym" ? "true" : "false");
     placeHomeBtn.setAttribute("aria-pressed", profile.place === "home" ? "true" : "false");
@@ -2741,13 +3297,15 @@
       if (b) b.setAttribute("aria-pressed", profile.level === i + 1 ? "true" : "false");
     });
     levelDescEl.innerHTML = LEVEL_DESCS[profile.level] || LEVEL_DESCS[1];
+    if (treadYesBtn) treadYesBtn.setAttribute("aria-pressed", profile.treadmill === "no" ? "false" : "true");
+    if (treadNoBtn) treadNoBtn.setAttribute("aria-pressed", profile.treadmill === "no" ? "true" : "false");
     var curGoal = goalFor(profile.gender);
     if (goalLeanBtn) goalLeanBtn.setAttribute("aria-pressed", curGoal === "lean" ? "true" : "false");
     if (goalBuildBtn) goalBuildBtn.setAttribute("aria-pressed", curGoal === "build" ? "true" : "false");
     if (goalFitBtn) goalFitBtn.setAttribute("aria-pressed", curGoal === "fit" ? "true" : "false");
     if (goalDescEl) goalDescEl.textContent = curGoal
       ? GOAL_INFO[curGoal].desc + " Every exercise below follows it."
-      : "No goal picked yet — sessions run on Stay Fit (3 sets of 10–12 reps) until you pick one here or in the setup flow.";
+      : "No goal picked yet — sessions run on Stay Fit (3 sets of 10–12 reps) until you pick one here in Settings or in the setup flow.";
     nickNameEl.textContent = profile.nickname || "not set yet";
     nickAvatarEl.textContent = profile.nickname ? profile.nickname.charAt(0) : "?";
     logsNickEl.textContent = profile.nickname || "This phone";
@@ -2766,6 +3324,7 @@
     buildMode = "";
     buildPlace = profile.place;
     buildLevel = profile.level;
+    buildTreadmill = profile.treadmill !== "no";
     if (customDay && customDay.gender !== g){ customDay = null; PLANS.custom = []; done.custom = [{}]; trainPos.custom = [0]; }
     computeToday();
     selected = todayIdx;
@@ -2790,6 +3349,15 @@
     paintProfileUI();
     render();
   }
+  function setTreadmill(v){
+    if (profile.treadmill === v){ paintProfileUI(); return; }
+    profile.treadmill = v;
+    saveProfile();
+    buildTreadmill = v === "yes";
+    PLANS.female = resolveFemale();
+    paintProfileUI();
+    render();
+  }
   function setGoal(g){
     if (goalFor(profile.gender) === g){ paintProfileUI(); return; }
     storeGoal(profile.gender, g);
@@ -2798,6 +3366,7 @@
   }
   if (goalLeanBtn) goalLeanBtn.addEventListener("click", function(){ setGoal("lean"); });
   if (goalBuildBtn) goalBuildBtn.addEventListener("click", function(){ setGoal("build"); });
+  if (goalShredBtn) goalShredBtn.addEventListener("click", function(){ setGoal("shred"); });
   if (goalFitBtn) goalFitBtn.addEventListener("click", function(){ setGoal("fit"); });
   planMaleBtn.addEventListener("click", function(){ setGender("male"); });
   planFemaleBtn.addEventListener("click", function(){ setGender("female"); });
@@ -2806,6 +3375,8 @@
   levelBtns.forEach(function(b, i){
     if (b) b.addEventListener("click", function(){ setLevel(i + 1); });
   });
+  if (treadYesBtn) treadYesBtn.addEventListener("click", function(){ setTreadmill("yes"); });
+  if (treadNoBtn) treadNoBtn.addEventListener("click", function(){ setTreadmill("no"); });
   document.getElementById("finishBtn").addEventListener("click", openFinish);
   document.getElementById("finishSaveBtn").addEventListener("click", saveFinish);
   document.getElementById("finishCancelBtn").addEventListener("click", closeFinish);
@@ -2819,14 +3390,12 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
   document.getElementById("logsBtn").addEventListener("click", function(){ setView("logs"); });
-  document.getElementById("settingsBtn").addEventListener("click", function(){
-    settingsOpen = !settingsOpen;
-    this.setAttribute("aria-expanded", settingsOpen ? "true" : "false");
+  document.getElementById("settingsBtn").addEventListener("click", toggleSettings);
+  document.getElementById("settingsEntryBtn").addEventListener("click", toggleSettings);
+  document.getElementById("settingsDoneBtn").addEventListener("click", function(){
+    settingsOpen = false;
     applyChrome();
-    if (settingsOpen){
-      var prof = document.querySelector(".profile-bar");
-      if (prof) prof.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   /* ---------- Workout / Logs view switching ---------- */
@@ -2834,6 +3403,7 @@
   var workoutMain = document.querySelector("main");
   var weekbarEl = document.querySelector(".weekbar");
   function setView(v){
+    settingsOpen = false;
     if (v === "logs"){
       appMode = "logs";
       currentView = "logs";
@@ -3216,14 +3786,15 @@
         var data = JSON.parse(String(reader.result || ""));
         if (!data || data.app !== "ghumanz-workout-backup") throw new Error("not a Ghumanz backup");
         if (data.profile && typeof data.profile === "object"){
-          var np = { nickname: "", gender: "male", maleWeek: "main", place: "gym", level: 1, goalMale: "", goalFemale: "" };
+          var np = { nickname: "", gender: "male", maleWeek: "main", place: "gym", level: 1, goalMale: "", goalFemale: "", treadmill: "" };
           if (typeof data.profile.nickname === "string") np.nickname = data.profile.nickname;
           if (data.profile.gender === "female" || data.profile.gender === "male") np.gender = data.profile.gender;
           if (data.profile.maleWeek === "alt" || data.profile.maleWeek === "main") np.maleWeek = data.profile.maleWeek;
           if (data.profile.place === "home" || data.profile.place === "gym") np.place = data.profile.place;
           if (data.profile.level === 2 || data.profile.level === 3 || data.profile.level === 4) np.level = data.profile.level;
-          if (data.profile.goalMale === "lean" || data.profile.goalMale === "build" || data.profile.goalMale === "fit") np.goalMale = data.profile.goalMale;
-          if (data.profile.goalFemale === "lean" || data.profile.goalFemale === "build" || data.profile.goalFemale === "fit") np.goalFemale = data.profile.goalFemale;
+          if (data.profile.goalMale === "lean" || data.profile.goalMale === "build" || data.profile.goalMale === "shred" || data.profile.goalMale === "fit") np.goalMale = data.profile.goalMale;
+          if (data.profile.goalFemale === "lean" || data.profile.goalFemale === "build" || data.profile.goalFemale === "shred" || data.profile.goalFemale === "fit") np.goalFemale = data.profile.goalFemale;
+          if (data.profile.treadmill === "yes" || data.profile.treadmill === "no") np.treadmill = data.profile.treadmill;
           profile = np;
           saveProfile();
         }
@@ -3280,6 +3851,17 @@
     };
     trainPos = freshTrainPos();
     stepState = {};
+    /* Yesterday's appended finisher exercises come back off the
+       plan days (they were banked above); yesterday's picks stay on
+       as the dealt exercises, unresolved, so today picks afresh. */
+    Object.keys(extras).forEach(function(k){
+      var parts = k.split("|"), w = parts[0], di = parseInt(parts[1], 10);
+      var dayPlan = PLANS[w] ? PLANS[w][di] : null;
+      if (dayPlan && extras[k].length) dayPlan.exercises.splice(dayPlan.exercises.length - extras[k].length, extras[k].length);
+    });
+    picks = { main: {}, alt: {}, female: {}, custom: {} };
+    extras = {};
+    supState = {};
     customDay = null;
     PLANS.custom = [];
     sessionMode = "plan";
@@ -3302,6 +3884,7 @@
   flowStep = firstFlowStep();
   buildPlace = profile.place;
   buildLevel = profile.level;
+  buildTreadmill = profile.treadmill !== "no";
   paintProfileUI();
   if (!profile.nickname) openNick();
   /* Render the workout FIRST and mark the page booted, so the day
@@ -3324,6 +3907,9 @@
     };
     trainPos = freshTrainPos();
     stepState = {};
+    picks = { main: {}, alt: {}, female: {}, custom: {} };
+    extras = {};
+    supState = {};
     customDay = null;
     PLANS.custom = [];
     sessionMode = "plan";

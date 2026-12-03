@@ -8,7 +8,9 @@ A family workout app that runs entirely in the browser. No accounts, no database
 
 - Two plans behind one switch: **Male** (brass gold) and **Female** (soft pink). Each phone remembers its choice and opens on the same plan next time.
 - First open asks for a **nickname** once. Every tick and every log on that phone is kept under that name, so each family member's record stays separate.
-- A **Goal** question is asked once per person (Lean, Build Muscle, or Stay Fit) and remembered on that phone; it can be changed anytime from the Goal row in the plan area. Every exercise's sets and reps come from the goal: Lean 3 sets of 12 to 15, Build Muscle 4 sets of 6 to 10 on big lifts and 3 sets on accessories, Stay Fit 3 sets of 10 to 12. No exercise ever shows 5 sets, and the Now card shows sets and reps once, in the summary line at the top.
+- A **Goal** question is asked once per person and remembered on that phone: Lean, Build Muscle, Shred, or Stay Fit. Sets and reps for every exercise come from the goal, using schemes built from recent exercise-science research (3 sets standard, big lifts capped at 4, no 5-set exercises; Shred keeps the same weights and reps as Build Muscle). The Now card shows sets and reps once, in the summary line at the top, plus plain-text effort and rest hints (no timers).
+- Answered setup questions (plan, goal, nickname, and on the Female side Gym/Home, treadmill, and level) live in **Settings**, behind the gear button. **View Logs** stays outside Settings, one tap away.
+- In Train mode each exercise slot offers 4 to 6 exercises for that muscle to pick from, so a busy gym never blocks the session; a session holds at most 4 exercises per muscle, with the forearm extras riding along on arm days. One optional superset finisher (an opposite-muscle pair) is offered at the end of every session; it is not part of the plan, starts only when tapped, and counts in Logs only if done.
 
 ## Male plan
 
