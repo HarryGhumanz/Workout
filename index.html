@@ -6013,17 +6013,16 @@
     function pad(n){ return (n < 10 ? "0" : "") + n; }
     return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   }
+  /* Day streak counts training days only: the number of
+     distinct days with a banked session in this person's Logs.
+     Calendar gaps and rest days between training days are
+     ignored entirely — they never break or reset it, whatever
+     the weekly pattern — so it grows by one on each training
+     day. Same rule on both plans. */
   function dayStreak(records){
     var set = {};
     records.forEach(function(r){ if (r && r.date) set[r.date] = true; });
-    var cur = new Date();
-    if (!set[dateKeyOf(cur)]){
-      cur.setDate(cur.getDate() - 1);
-      if (!set[dateKeyOf(cur)]) return 0;
-    }
-    var n = 0;
-    while (set[dateKeyOf(cur)]){ n++; cur.setDate(cur.getDate() - 1); }
-    return n;
+    return Object.keys(set).length;
   }
   var JOURNEY_STAGES = [
     { name: "Started Strong", weeks: "Week 1", need: 1, desc: "First workout banked, goals set, routine established — the hardest step is already done." },
