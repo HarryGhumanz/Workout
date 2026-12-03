@@ -824,10 +824,6 @@
     <h1 class="plan-name"><span class="brand">Ghumanz</span></h1>
     <div class="hero-bottom">
       <p class="tagline">Four days a week.</p>
-      <div class="hero-chips">
-        <span class="today-line"><span class="dot" aria-hidden="true"></span><span id="todayLine">Today</span></span>
-        <span class="hero-chip" id="heroDaysChip">Mon · Wed · Fri · Sat</span>
-      </div>
     </div>
   </div>
 </header>
@@ -935,7 +931,6 @@
     <p class="home-status" id="homeStatus"></p>
     <div class="home-links">
       <button type="button" class="ghost-btn" id="homeLogsBtn">View Logs</button>
-      <button type="button" class="ghost-btn" id="homeSettingsBtn">Settings</button>
       <button type="button" class="ghost-btn" id="homeBrowseBtn">Browse the week</button>
     </div>
   </div>
@@ -2544,15 +2539,8 @@
   }
 
   function updateTodayLine(){
-    var todayPlan = PLANS[week][todayIdx];
-    if (isToday){
-      document.getElementById("todayLine").textContent =
-        "Today: " + todayPlan.muscle + " day.";
-    } else {
-      document.getElementById("todayLine").textContent =
-        "No session today. Next up: " + todayPlan.muscle + ".";
-    }
-    document.getElementById("todayBtn").textContent = isToday ? "Jump to today" : "Jump to next session";
+    var btn = document.getElementById("todayBtn");
+    if (btn) btn.textContent = isToday ? "Jump to today" : "Jump to next session";
   }
   updateTodayLine();
 
@@ -4446,7 +4434,6 @@
   var malePanel = document.getElementById("maleSettings");
   var maleTierBtns = [document.getElementById("maleTier1Btn"), document.getElementById("maleTier2Btn")];
   var weekSwitchSection = document.getElementById("weekSwitchSection");
-  var heroDaysChip = document.getElementById("heroDaysChip");
   var nickNameEl = document.getElementById("nickName");
   var nickAvatarEl = document.getElementById("nickAvatar");
   var logsNickEl = document.getElementById("logsNick");
@@ -4471,7 +4458,6 @@
     /* Settings panel visibility belongs to applyChrome (called at
        the end of this function): the standing-choice panels show
        only while Settings is open, never on the main screen. */
-    heroDaysChip.textContent = profile.gender === "female" ? "Mon · Wed · Fri · Sat" : "Mon · Wed · Fri · Sat";
     var equipNow = equipFor(profile.gender);
     placeGymBtn.setAttribute("aria-pressed", equipNow === "gym" ? "true" : "false");
     placeHomeBtn.setAttribute("aria-pressed", equipNow === "home" ? "true" : "false");
@@ -4592,7 +4578,6 @@
   document.getElementById("homeStartBtn").addEventListener("click", homeStart);
   document.getElementById("homeMoreBtn").addEventListener("click", homeAnother);
   document.getElementById("homeLogsBtn").addEventListener("click", function(){ setView("logs"); });
-  document.getElementById("homeSettingsBtn").addEventListener("click", toggleSettings);
   document.getElementById("homeBrowseBtn").addEventListener("click", function(){ flowDismissed = true; setView("workout"); });
   document.getElementById("finishCancelBtn").addEventListener("click", closeFinish);
   if (flowBackBtn) flowBackBtn.addEventListener("click", flowBack);
