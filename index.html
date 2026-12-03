@@ -366,7 +366,7 @@
 
   /* ---------- Profile bar (plan switch, nickname, view) ---------- */
   .profile-bar{ padding-top:16px; }
-  .profile-card{ padding:14px 18px; }
+  .profile-card{ padding:20px; }
   .profile-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
   .profile-row + .profile-row{ margin-top:10px; }
   .plan-seg .seg-btn{ padding:8px 22px; }
@@ -605,6 +605,24 @@
   body.mode-home #homeView:not([hidden]){ flex:1 1 auto; display:flex; flex-direction:column; width:100%; }
   body.mode-home .home-card{ flex:1 1 auto; display:flex; flex-direction:column; }
   body.mode-home .home-links{ margin-top:auto; padding-top:22px; }
+  /* In the home flex column, .wrap sections carry margin:0 auto,
+     and auto margins make a flex item shrink-wrap to its content
+     instead of stretching: the nav card and the Settings panel
+     collapsed to whatever their widest row needed (Settings down
+     to about 60% of the screen, its rows cramped) while the Home
+     card, which has its own width rule above, stayed full width.
+     Every wrap section spans the full width here, so all cards
+     share the same margins. */
+  body.mode-home > .wrap{ width:100%; }
+  /* Settings is a page of its own, not a narrow card stacked over
+     Home: while it is open on Home, the Home card is not shown at
+     all, the Settings panel stretches to fill the screen height,
+     and its Done button rests at the bottom, the way Home's link
+     row does. */
+  body.mode-home.settings-open #homeView{ display:none; }
+  body.mode-home.settings-open #settingsPanel{ flex:1 1 auto; display:flex; flex-direction:column; }
+  body.mode-home.settings-open #settingsPanel .profile-card{ flex:1 1 auto; display:flex; flex-direction:column; }
+  body.mode-home.settings-open .settings-done-btn{ margin-top:auto; }
 
   /* ---------- Finish review ---------- */
   .finish-overlay{ position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; background:var(--bg); }
@@ -811,7 +829,7 @@
   .so-pic img{ display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:10px; background:var(--surface-2); }
   .so-pic figcaption{ margin-top:6px; text-align:center; font-weight:700; font-size:.98rem; line-height:1.2; color:var(--ink); }
   /* ---------- Settings: lean row list + one-choice editor ---------- */
-  .set-row{ display:flex; align-items:center; gap:10px; width:100%; padding:15px 2px; background:none; border:none; border-bottom:1px solid var(--line); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+  .set-row{ display:flex; align-items:center; gap:14px; width:100%; padding:17px 6px; background:none; border:none; border-bottom:1px solid var(--line); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
   #settingsList .set-row:last-child{ border-bottom:none; }
   .set-label{ font-weight:700; font-size:1.02rem; }
   .set-value{ margin-left:auto; color:var(--ink-soft); font-weight:600; text-align:right; }
@@ -1838,6 +1856,19 @@
   var picks = { main: {}, alt: {}, female: {}, custom: {} };
   var extras = {};
   var supState = {};
+  /* The SESSION COMPLETE card is a moment, not a state: it may
+     show only for a session whose last step was finished in the
+     live flow and which has not been closed since. completeLive
+     holds that one live moment per day ("key|dayIdx"). It is set
+     only by the tap that completes a session, and cleared the
+     moment the session is closed — Done on the card, Review &
+     Finish saved, leaving for Home — and by any navigation into
+     the workout view (Browse the week, the Workout tab). It is
+     never saved to storage, so reopening the app cannot restore
+     it either: a finished day's ticks alone never bring the card
+     back. Browsing a finished day shows the plan's session view
+     with every step ticked, like any other day. */
+  var completeLive = {};
   var femaleTreadPlace = "end";
   var pendingDayIdx = 0;
   var treadPlaceNext = "plan";
@@ -2743,6 +2774,9 @@
     var nx = firstUndoneStep(key, di, day, steps, cur + 1);
     markStepDone(key, di, day, steps[cur]);
     if (nx === -1){
+      /* This tap finished the session: the completion card is
+         live from this moment, and only from this moment. */
+      completeLive[key + "|" + di] = true;
       saveProgress();
       render();
       openFinish();
@@ -2883,6 +2917,9 @@
        ways out: View Logs, or Done back to the start. No picker, no
        End session, no live controls remain behind it. */
     sessionStarted = false;
+    /* Review & Finish completed closes the session: the
+       completion card is dismissed for good along with it. */
+    delete completeLive[key + "|" + di];
     settingsOpen = false;
     appMode = "setup";
     if (key === "custom") sessionMode = "plan";
@@ -3842,6 +3879,9 @@
      resumed from the start flow as before. */
   function goHome(){
     settingsOpen = false;
+    /* Leaving for Home closes any finished session for good: its
+       completion card is dismissed here and never comes back. */
+    completeLive = {};
     flowDismissed = true;
     appMode = "home";
     applyChrome();
@@ -3950,12 +3990,16 @@
     document.body.classList.toggle("mode-setup", setup);
     document.body.classList.toggle("mode-training", training);
     document.body.classList.toggle("mode-home", home);
+    document.body.classList.toggle("settings-open", settingsOpen);
     if (flowViewEl) flowViewEl.style.display = setup ? "" : "none";
     if (workoutMain) workoutMain.style.display = training ? "" : "none";
     if (weekbarEl) weekbarEl.style.display = "none";
-    if (logsView) logsView.hidden = !logs;
+    if (logsView) logsView.hidden = !logs || settingsOpen;
     var homeEl = document.getElementById("homeView");
-    if (homeEl) homeEl.hidden = !home;
+    /* While Settings is open it is the only page on screen: Home
+       (and Logs) are hidden outright, not left peeking out from
+       behind or below the panel. */
+    if (homeEl) homeEl.hidden = !home || settingsOpen;
     if (cardsEl) cardsEl.style.display = home ? "none" : "";
     if (home) paintHome();
     var mainScreen = training || logs || home;
@@ -4054,7 +4098,13 @@
     steps.forEach(function(st){ if (isStepDone(key, di, day, st)) doneSteps++; });
     var allDone = firstUndoneStep(key, di, day, steps, 0) === -1;
     paintStepBar(total, doneSteps, allDone ? -1 : cur);
-    if (allDone){
+    /* A fully-ticked day renders the completion card ONLY while
+       its finishing moment is still live (see completeLive). A
+       finished day reached any other way — Browse the week, the
+       Workout tab, a reopen, switching days — renders the normal
+       session view below, every step ticked, so browsing is never
+       hijacked by a session that is already over. */
+    if (allDone && completeLive[key + "|" + di]){
       var comp = document.createElement("article");
       comp.className = "card train-now";
       var compBody = document.createElement("div");
@@ -4724,12 +4774,19 @@
       currentView = "logs";
     } else {
       currentView = "workout";
+      /* Entering the workout view is browsing, never a return to
+         a finished session's completion card: dismiss any live
+         completion moment and repaint below, so Browse the week
+         and the Workout tab always land on the plan's session
+         view, whatever state today's session is in. */
+      completeLive = {};
       appMode = (sessionStarted || flowDismissed) ? "training" : "setup";
     }
     viewWorkoutBtn.setAttribute("aria-pressed", appMode === "logs" ? "false" : "true");
     viewLogsBtn.setAttribute("aria-pressed", appMode === "logs" ? "true" : "false");
     paintProfileUI();
     if (appMode === "logs"){ renderLogs(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else if (appMode === "training"){ render(); }
   }
   viewWorkoutBtn.addEventListener("click", function(){ setView("workout"); });
   viewLogsBtn.addEventListener("click", function(){ setView("logs"); });
@@ -5044,6 +5101,7 @@
     picks = { main: {}, alt: {}, female: {}, custom: {} };
     extras = {};
     supState = {};
+    completeLive = {};
     customDay = null;
     PLANS.custom = [];
     sessionMode = "plan";
@@ -5100,6 +5158,7 @@
     picks = { main: {}, alt: {}, female: {}, custom: {} };
     extras = {};
     supState = {};
+    completeLive = {};
     customDay = null;
     PLANS.custom = [];
     sessionMode = "plan";
