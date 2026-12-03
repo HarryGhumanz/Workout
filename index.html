@@ -631,6 +631,31 @@
      the Logs page computes, in the plan's accent (the shared
      .stat-tile styles carry the accent and label treatment). */
   .home-stats{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:20px; }
+  /* This week rings: concentric rings, one per combination in
+     this person's plan, each filling with the sets logged for
+     that combination since Monday against its full-session set
+     count. Shades of the plan accent, outermost ring full accent,
+     inner rings progressively lighter tints; the legend beside
+     the rings carries the same shades and the week's set counts. */
+  .home-rings{ margin-top:22px; }
+  .rings-flex{ display:flex; align-items:center; gap:18px; margin-top:12px; }
+  .rings-svg{ flex:none; width:152px; height:152px; }
+  .rings-svg svg{ display:block; width:100%; height:100%; }
+  .ring-track{ fill:none; stroke:var(--line); }
+  .ring-arc{ fill:none; stroke:var(--accent); stroke-linecap:round; }
+  .ring-shade-0{ background-color:var(--accent); }
+  .ring-shade-1{ stroke:color-mix(in srgb, var(--accent) 76%, #ffffff); background-color:color-mix(in srgb, var(--accent) 76%, #ffffff); }
+  .ring-shade-2{ stroke:color-mix(in srgb, var(--accent) 55%, #ffffff); background-color:color-mix(in srgb, var(--accent) 55%, #ffffff); }
+  .ring-shade-3{ stroke:color-mix(in srgb, var(--accent) 36%, #ffffff); background-color:color-mix(in srgb, var(--accent) 36%, #ffffff); }
+  .rings-legend{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:11px; }
+  .ring-row{ display:flex; align-items:center; gap:9px; }
+  .ring-dot{ width:11px; height:11px; border-radius:50%; flex:none; }
+  .ring-name{ flex:1 1 auto; min-width:0; font-size:.95rem; font-weight:600; color:var(--ink); line-height:1.25; }
+  .ring-count{ font-size:.88rem; font-weight:700; color:var(--ink-soft); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  @media (max-width:380px){
+    .rings-flex{ flex-direction:column; }
+    .rings-legend{ width:100%; }
+  }
   /* Muscle coverage: one bar per combination in this person's
      plan, filled with the total sets banked for it in their own
      Logs and scaled to the most-trained combination, in the plan
@@ -1146,6 +1171,13 @@
       <div class="stat-tile"><span class="stat-num" id="homeStatWeek">0</span><span class="stat-lab">Sessions this week</span></div>
       <div class="stat-tile"><span class="stat-num" id="homeStatSets">0</span><span class="stat-lab">Total sets</span></div>
       <div class="stat-tile"><span class="stat-num" id="homeStatStreak">0</span><span class="stat-lab">Day streak</span></div>
+    </div>
+    <div class="home-rings">
+      <p class="coverage-title">This week</p>
+      <div class="rings-flex">
+        <div class="rings-svg" id="homeRings" aria-hidden="true"></div>
+        <div class="rings-legend" id="homeRingsLegend"></div>
+      </div>
     </div>
     <div class="home-coverage">
       <p class="coverage-title">Muscle coverage</p>
@@ -4307,8 +4339,9 @@
     var bits = [g === "female" ? "Female plan" : "Male plan", equipFor(g) === "home" ? "No equipment" : "Gym"];
     var gl = goalFor(g);
     if (gl && GOAL_INFO[gl]) bits.push(GOAL_INFO[gl].label);
-    if (g === "female") bits.push("Level " + profile.level + " " + ["Foundation", "Building", "Progressing", "Confident"][profile.level - 1]);
-    else { var lt = levelFor("male"); bits.push("Level " + lt + " " + (lt === 1 ? "Beginner" : "Intermediate")); }
+    var LEVEL_NAMES = ["Foundation", "Building", "Progressing", "Confident"];
+    if (g === "female") bits.push("Level " + profile.level + " " + LEVEL_NAMES[profile.level - 1]);
+    else { var lt = levelFor("male"); bits.push("Level " + lt + " " + LEVEL_NAMES[lt - 1]); }
     document.getElementById("homePlan").textContent = bits.join(" · ");
     var recEl = document.getElementById("homeRec");
     var btn = document.getElementById("homeStartBtn");
@@ -4361,6 +4394,70 @@
     if (hsEl) hsEl.textContent = setsTotal;
     var hkEl = document.getElementById("homeStatStreak");
     if (hkEl) hkEl.textContent = dayStreak(myLogs);
+    /* This week rings: one concentric ring per combination in
+       this person's plan, filled by the sets logged for that
+       combination since Monday (the same week the stats strip
+       counts) against that combination's full-session set count
+       in the current plan — a full session's worth closes the
+       ring. Records resolve to combinations exactly as the
+       coverage bars below do; custom sessions and her Yoga /
+       Cardio extras are not plan combinations and never land
+       on a ring. Real Logs numbers only: a combination not
+       trained this week stays an empty track at 0. */
+    var ringsEl = document.getElementById("homeRings");
+    var ringsLegendEl = document.getElementById("homeRingsLegend");
+    if (ringsEl && ringsLegendEl){
+      var rNames = sessionNames();
+      var rDays = sessionDays();
+      var weekSets = {};
+      rNames.forEach(function(n){ weekSets[n] = 0; });
+      myLogs.forEach(function(r){
+        if (r.plan === "custom") return;
+        var d = parseKey(r.date);
+        if (!d || d < wkStart) return;
+        var nm = r.muscle;
+        if (!nm || weekSets[nm] === undefined){
+          nm = null;
+          var days = PLANS[r.plan] || [];
+          days.forEach(function(dd){ if (dd.short && dd.short.toLowerCase() === r.day) nm = dd.muscle; });
+        }
+        if (nm && weekSets[nm] !== undefined) weekSets[nm] += r.done || 0;
+      });
+      var fullSets = {};
+      rNames.forEach(function(n){
+        fullSets[n] = 0;
+        rDays.forEach(function(d){ if (d.muscle === n) fullSets[n] = totalSets(d); });
+      });
+      var svgParts = [];
+      rNames.forEach(function(n, i){
+        var rad = 83 - i * 17;
+        var circ = 2 * Math.PI * rad;
+        var frac = fullSets[n] ? Math.min(1, weekSets[n] / fullSets[n]) : 0;
+        svgParts.push('<circle class="ring-track" cx="90" cy="90" r="' + rad + '" stroke-width="12"/>');
+        if (frac > 0){
+          svgParts.push('<circle class="ring-arc ring-shade-' + i + '" cx="90" cy="90" r="' + rad + '" stroke-width="12" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - frac)).toFixed(1) + '" transform="rotate(-90 90 90)"/>');
+        }
+      });
+      ringsEl.innerHTML = '<svg viewBox="0 0 180 180" aria-hidden="true">' + svgParts.join("") + "</svg>";
+      ringsLegendEl.innerHTML = "";
+      rNames.forEach(function(n, i){
+        var row = document.createElement("div");
+        row.className = "ring-row";
+        var dot = document.createElement("span");
+        dot.className = "ring-dot ring-shade-" + i;
+        dot.setAttribute("aria-hidden", "true");
+        var nmEl = document.createElement("span");
+        nmEl.className = "ring-name";
+        nmEl.textContent = n;
+        var ctEl = document.createElement("span");
+        ctEl.className = "ring-count";
+        ctEl.textContent = fullSets[n] ? weekSets[n] + " of " + fullSets[n] + " sets" : weekSets[n] + (weekSets[n] === 1 ? " set" : " sets");
+        row.appendChild(dot);
+        row.appendChild(nmEl);
+        row.appendChild(ctEl);
+        ringsLegendEl.appendChild(row);
+      });
+    }
     /* Muscle coverage under the stats strip: total sets banked
        per combination in this person's plan, from their own Logs
        only, bars scaled to the most-trained combination. Custom
