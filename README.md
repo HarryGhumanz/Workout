@@ -1,6 +1,6 @@
-# Ghumanz Workout
+# Workout
 
-A family workout app that runs entirely in the browser. No accounts, no database, no server storing your data. Everything personal stays on the phone it was earned on. The app does the work; the person trains.
+The Ghumanz family workout app (it installs under the name "Workout"). It runs entirely in the browser. No accounts, no database, no server storing your data. Everything personal stays on the phone it was earned on. The app does the work; the person trains.
 
 **Live site:** https://harryghumanz.github.io/Workout/
 
