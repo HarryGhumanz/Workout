@@ -606,6 +606,11 @@
   .home-start{ width:100%; margin-top:16px; min-height:64px; font-size:1.25rem; border-radius:14px; }
   .home-more{ margin-top:12px; }
   .home-status{ margin:16px 0 0; color:var(--ink-soft); font-size:.98rem; }
+  /* Home stats strip: three numbers from this person's own Logs —
+     sessions this week, total sets, day streak — the same figures
+     the Logs page computes, in the plan's accent (the shared
+     .stat-tile styles carry the accent and label treatment). */
+  .home-stats{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:20px; }
   .home-links{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
   .home-links .ghost-btn{ flex:1 1 30%; min-height:52px; }
   /* Last session summary: a few compact lines — the session name,
@@ -711,6 +716,12 @@
   .flow-choice .fc-sub{ color:var(--ink-soft); font-size:.93rem; font-weight:500; }
   .flow-choice .fc-tag{ font-size:.7rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
   .flow-choice.suggested{ border-color:var(--accent); background:var(--accent-soft); }
+  /* Combination cards lead with a photo: one of the combination's
+     own exercise photos from the plan (hers on her plan, his on
+     his), with the name and counts in a body strip under it. */
+  .flow-choice.has-photo{ padding:0; overflow:hidden; gap:0; }
+  .flow-choice .fc-photo{ display:block; width:100%; aspect-ratio:2/1; object-fit:cover; background:var(--surface-2); }
+  .flow-choice .fc-body{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:13px 16px 15px; }
   .flow-quiet{ margin-top:14px; }
   .flow-back-btn{ margin:0 0 16px; min-height:44px; }
 
@@ -1025,6 +1036,11 @@
     <button type="button" class="primary-btn home-start" id="homeStartBtn">Start</button>
     <button type="button" class="link-btn home-more" id="homeMoreBtn" hidden>Train another session</button>
     <p class="home-status" id="homeStatus"></p>
+    <div class="home-stats" role="group" aria-label="Your training so far">
+      <div class="stat-tile"><span class="stat-num" id="homeStatWeek">0</span><span class="stat-lab">This week</span></div>
+      <div class="stat-tile"><span class="stat-num" id="homeStatSets">0</span><span class="stat-lab">Total sets</span></div>
+      <div class="stat-tile"><span class="stat-num" id="homeStatStreak">0</span><span class="stat-lab">Day streak</span></div>
+    </div>
     <div class="home-links">
       <button type="button" class="ghost-btn" id="homeLastBtn">Last session</button>
     </div>
@@ -3818,6 +3834,44 @@
       wrap.appendChild(b);
       return b;
     }
+    /* A combination card with a photo on top: the picture is one of
+       the combination's own exercise photos from this plan — the
+       first exercise of the day that carries one — so her picker
+       shows her photos and his shows his. The combination name and
+       its exercise/set counts sit in the body strip under the
+       photo. A day with no photo at all falls back to the plain
+       text card. */
+    function comboPhoto(day){
+      var img = null;
+      (day.exercises || []).forEach(function(ex){ if (!img && ex.img) img = ex.img; });
+      return img;
+    }
+    function photoChoice(wrap, day, subTxt, tag, onClick, suggested){
+      var img = comboPhoto(day);
+      if (!img) return choice(wrap, day.muscle, subTxt, tag, onClick, suggested);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "flow-choice has-photo" + (suggested ? " suggested" : "");
+      var im = document.createElement("img");
+      im.className = "fc-photo";
+      im.alt = "";
+      im.src = imgSrc(img);
+      b.appendChild(im);
+      var body = document.createElement("span");
+      body.className = "fc-body";
+      var html = "";
+      if (tag) html += '<span class="fc-tag"></span>';
+      html += '<span class="fc-title"></span>';
+      if (subTxt) html += '<span class="fc-sub"></span>';
+      body.innerHTML = html;
+      if (tag) body.querySelector(".fc-tag").textContent = tag;
+      body.querySelector(".fc-title").textContent = day.muscle;
+      if (subTxt) body.querySelector(".fc-sub").textContent = subTxt;
+      b.appendChild(body);
+      b.addEventListener("click", onClick);
+      wrap.appendChild(b);
+      return b;
+    }
     function chips(list, onPick, suggestedId, altId){
       var row = document.createElement("div");
       row.className = "group-chips";
@@ -3942,7 +3996,7 @@
       var wa = choices();
       sessionDays().forEach(function(day, i){
         if (i === altIdx) return;
-        choice(wa, day.muscle, day.exercises.length + " exercises · " + totalSets(day) + " sets", "", function(){ planStartFrom = "alt"; askTreadPlaceOrStart(i); }, false);
+        photoChoice(wa, day, day.exercises.length + " exercises · " + totalSets(day) + " sets", "", function(){ planStartFrom = "alt"; askTreadPlaceOrStart(i); }, false);
       });
       choice(wa, "Build my own", "One muscle · Two muscles · Full body", "", function(){
         buildMode = ""; buildMajor = null; buildPartner = null;
@@ -3954,7 +4008,7 @@
       q("Which combination?");
       var w3 = choices();
       PLANS[week].forEach(function(day, i){
-        choice(w3, day.muscle, day.exercises.length + " exercises · " + totalSets(day) + " sets", i === todayIdx ? "Suggested" : "", function(){ planStartFrom = "day"; askTreadPlaceOrStart(i); }, i === todayIdx);
+        photoChoice(w3, day, day.exercises.length + " exercises · " + totalSets(day) + " sets", i === todayIdx ? "Suggested" : "", function(){ planStartFrom = "day"; askTreadPlaceOrStart(i); }, i === todayIdx);
       });
     } else if (flowStep === "mode"){
       q("Single muscle or multiple?");
@@ -4115,6 +4169,24 @@
       recEl.textContent = rec ? rec.reason : "Ready when you are.";
       statusEl.textContent = "Today is " + todayName + " · nothing trained yet today.";
     }
+    /* The stats strip under the status line: this person's own
+       Logs only, the same figures the Logs page computes —
+       sessions since Monday, every set banked, and the day
+       streak. Nothing here is estimated or invented. */
+    var myLogs = historyForGender();
+    var wkStart = weekStartDate(new Date());
+    var inWeek = 0, setsTotal = 0;
+    myLogs.forEach(function(r){
+      setsTotal += r.done || 0;
+      var d = parseKey(r.date);
+      if (d && d >= wkStart) inWeek++;
+    });
+    var hwEl = document.getElementById("homeStatWeek");
+    if (hwEl) hwEl.textContent = inWeek;
+    var hsEl = document.getElementById("homeStatSets");
+    if (hsEl) hsEl.textContent = setsTotal;
+    var hkEl = document.getElementById("homeStatStreak");
+    if (hkEl) hkEl.textContent = dayStreak(myLogs);
   }
   /* ---------- Last session: the summary Home remembers ----------
      The Home button that used to browse the week's plan now opens
