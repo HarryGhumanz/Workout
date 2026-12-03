@@ -1037,7 +1037,7 @@
     <button type="button" class="link-btn home-more" id="homeMoreBtn" hidden>Train another session</button>
     <p class="home-status" id="homeStatus"></p>
     <div class="home-stats" role="group" aria-label="Your training so far">
-      <div class="stat-tile"><span class="stat-num" id="homeStatWeek">0</span><span class="stat-lab">This week</span></div>
+      <div class="stat-tile"><span class="stat-num" id="homeStatWeek">0</span><span class="stat-lab">Sessions this week</span></div>
       <div class="stat-tile"><span class="stat-num" id="homeStatSets">0</span><span class="stat-lab">Total sets</span></div>
       <div class="stat-tile"><span class="stat-num" id="homeStatStreak">0</span><span class="stat-lab">Day streak</span></div>
     </div>
@@ -3846,9 +3846,10 @@
       (day.exercises || []).forEach(function(ex){ if (!img && ex.img) img = ex.img; });
       return img;
     }
-    function photoChoice(wrap, day, subTxt, tag, onClick, suggested){
+    function photoChoice(wrap, day, subTxt, tag, onClick, suggested, titleText){
       var img = comboPhoto(day);
-      if (!img) return choice(wrap, day.muscle, subTxt, tag, onClick, suggested);
+      var cardTitle = titleText || day.muscle;
+      if (!img) return choice(wrap, cardTitle, subTxt, tag, onClick, suggested);
       var b = document.createElement("button");
       b.type = "button";
       b.className = "flow-choice has-photo" + (suggested ? " suggested" : "");
@@ -3865,7 +3866,7 @@
       if (subTxt) html += '<span class="fc-sub"></span>';
       body.innerHTML = html;
       if (tag) body.querySelector(".fc-tag").textContent = tag;
-      body.querySelector(".fc-title").textContent = day.muscle;
+      body.querySelector(".fc-title").textContent = cardTitle;
       if (subTxt) body.querySelector(".fc-sub").textContent = subTxt;
       b.appendChild(body);
       b.addEventListener("click", onClick);
@@ -3952,12 +3953,15 @@
       sub("Asked once only.");
       var wq = choices();
       sessionNames().forEach(function(name, idx){
-        choice(wq, name, "", "", function(){
+        var sDay = sessionDays()[idx];
+        var pickSession = function(){
           pendingRec = recAfterSession(idx, name);
           recManual = true;
           flowStep = "rec";
           paintFlow();
-        }, false);
+        };
+        if (sDay) photoChoice(wq, sDay, sDay.exercises.length + " exercises · " + totalSets(sDay) + " sets", "", pickSession, false, name);
+        else choice(wq, name, "", "", pickSession, false);
       });
       choice(wq, "I haven't trained yet", "", "", function(){
         pendingRec = recFirstSession("Fresh start. First in your pattern: " + sessionNames()[0] + ".");
@@ -3977,7 +3981,9 @@
       q(rec.reason);
       sub("Train this?");
       var wr = choices();
-      choice(wr, "Train " + rec.label, "", "Recommended", function(){ acceptRecommendation(); }, true);
+      var recDay = (typeof rec.dayIdx === "number") ? sessionDays()[rec.dayIdx] : null;
+      if (recDay) photoChoice(wr, recDay, recDay.exercises.length + " exercises · " + totalSets(recDay) + " sets", "Recommended", function(){ acceptRecommendation(); }, true, "Train " + rec.label);
+      else choice(wr, "Train " + rec.label, "", "Recommended", function(){ acceptRecommendation(); }, true);
       choice(wr, "Something different", "", "", function(){
         flowStep = "alt";
         paintFlow();
