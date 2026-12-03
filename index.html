@@ -539,6 +539,19 @@
   .train-complete{ padding:30px 22px; text-align:center; }
   .train-complete h3{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:2.1rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; color:var(--accent); }
   .train-complete p{ margin:10px auto 0; color:var(--ink-soft); max-width:44ch; }
+  /* Session complete: what was just done, as compact rows in the
+     same style as the session list and the Finish review — a gold
+     tick, the exercise name, and its sets on one short line each.
+     The list fills the middle of the card between the headline and
+     the actions pinned to the bottom. */
+  .complete-summary{ margin:20px 0 0; text-align:left; }
+  .complete-row{ display:flex; align-items:center; gap:12px; padding:10px 2px; border-top:1px solid var(--line); }
+  .complete-check{ flex:none; width:27px; height:27px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:flex; align-items:center; justify-content:center; font-size:.9rem; font-weight:800; }
+  .complete-main{ flex:1; min-width:0; }
+  .complete-name{ display:block; font-weight:700; font-size:1rem; line-height:1.25; }
+  .complete-meta{ display:block; color:var(--ink-soft); font-size:.86rem; margin-top:1px; }
+  /* The plain way out of the complete screen, under Review & Finish. */
+  .complete-done-btn{ width:100%; margin-top:10px; min-height:56px; font-size:1.05rem; border-radius:16px; }
   .train-upnext{ display:flex; align-items:center; gap:14px; width:100%; margin-top:14px; padding:12px; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); color:var(--ink); }
   .train-upnext img{ width:84px; height:64px; object-fit:cover; border-radius:10px; flex:none; background:var(--surface-2); }
   .train-upnext .tu-main{ flex:1; min-width:0; }
@@ -4054,12 +4067,49 @@
       var cp = document.createElement("p");
       cp.textContent = "All " + totalSets(day) + " sets done — already in your Logs.";
       compBody.appendChild(cp);
+      /* The session summary: what was just done, one compact row
+         per step — every exercise with its sets — so the complete
+         screen shows the completed work instead of an empty gap
+         between the headline and the actions. */
+      var sum = document.createElement("div");
+      sum.className = "complete-summary";
+      sum.setAttribute("aria-label", "What you did in this session");
+      steps.forEach(function(st){
+        var exs = st.ex;
+        var row = document.createElement("div");
+        row.className = "complete-row";
+        row.innerHTML = '<span class="complete-check" aria-hidden="true">✓</span><span class="complete-main"><span class="complete-name"></span><span class="complete-meta"></span></span>';
+        row.querySelector(".complete-name").textContent = exs.name;
+        row.querySelector(".complete-meta").textContent = st.kind === "exercise"
+          ? (exs.superset ? "Superset finisher · " : "") + (exs.group ? exs.group + " · " : "") + setsSummary(exs)
+          : (exs.spec || exs.group || "");
+        sum.appendChild(row);
+      });
+      compBody.appendChild(sum);
       var cbtn = document.createElement("button");
       cbtn.type = "button";
       cbtn.className = "train-next-btn";
       cbtn.textContent = "Review & Finish";
       cbtn.addEventListener("click", openFinish);
       compBody.appendChild(cbtn);
+      /* A plain way out for anyone who wants neither the review
+         nor the superset: everything done is already synced to
+         Logs as it was ticked, so Done simply closes the finished
+         session and goes Home, exactly as finishing from the
+         review sheet closes it. */
+      var doneBtn = document.createElement("button");
+      doneBtn.type = "button";
+      doneBtn.className = "ghost-btn complete-done-btn";
+      doneBtn.textContent = "Done";
+      doneBtn.addEventListener("click", function(){
+        saveProgress();
+        sessionStarted = false;
+        settingsOpen = false;
+        if (key === "custom") sessionMode = "plan";
+        resetRecState();
+        goHome();
+      });
+      compBody.appendChild(doneBtn);
       /* One optional superset finisher, offered once, here at the
          end of the session: an antagonist pair from the library.
          Starting it adds the pair as one combined step; leaving
