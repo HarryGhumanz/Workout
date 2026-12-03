@@ -507,22 +507,6 @@
   .stat-row-4{ grid-template-columns:repeat(4, 1fr); }
   @media (max-width:560px){ .stat-row-4{ grid-template-columns:repeat(2, 1fr); } }
 
-  /* ---------- Progress photos (in Logs) ---------- */
-  .photos-head{ margin-top:22px; }
-  .photos-head h3{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.3rem; text-transform:uppercase; letter-spacing:.04em; }
-  .photos-sub{ margin:4px 0 0; color:var(--ink-soft); font-size:.92rem; }
-  .photos-actions{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; }
-  .photos-status{ color:var(--accent); font-size:.9rem; font-weight:600; }
-  .photos-status:empty{ display:none; }
-  .photo-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:14px; }
-  @media (max-width:560px){ .photo-grid{ grid-template-columns:repeat(2, 1fr); } }
-  .photo-item{ background:var(--tile); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
-  .photo-item img{ display:block; width:100%; height:170px; object-fit:cover; background:var(--surface-2); }
-  @media (max-width:560px){ .photo-item img{ height:150px; } }
-  .photo-meta{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; }
-  .photo-date{ font-size:.85rem; font-weight:700; white-space:nowrap; }
-  .photo-del{ border:1px solid var(--line); background:var(--surface); color:var(--ink-soft); border-radius:999px; padding:4px 11px; font-size:.8rem; font-weight:600; min-height:36px; }
-
   /* ---------- Backup & restore (in Logs) ---------- */
   .backup-row{ margin-top:20px; border-top:1px solid var(--line); padding-top:16px; }
   .backup-row h3{ margin:0 0 4px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.3rem; text-transform:uppercase; letter-spacing:.04em; }
@@ -646,7 +630,55 @@
   .flow-choice .fc-tag{ font-size:.7rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
   .flow-choice.suggested{ border-color:var(--accent); background:var(--accent-soft); }
   .flow-quiet{ margin-top:14px; }
-  .flow-back-btn{ margin-top:18px; }
+  .flow-back-btn{ margin:0 0 16px; min-height:44px; }
+
+  /* ---------- Segmented step progress (pinned top bar) ---------- */
+  /* One small rectangle per step of the flow and the session,
+     pinned to the top of every step screen. A segment fills with
+     the plan accent (gold for him, pink for her) as its step is
+     completed; the current step's segment glows half-lit, so the
+     session is always visibly moving forward. It replaces the old
+     progress dots as the primary indicator. */
+  .step-bar{ position:fixed; top:0; left:0; right:0; z-index:55; display:flex; gap:3px;
+    padding:calc(8px + env(safe-area-inset-top)) 12px 8px; pointer-events:none; }
+  .step-bar[hidden]{ display:none; }
+  .step-seg{ flex:1 1 0; height:6px; border-radius:2px; background:rgba(148,170,205,.28);
+    transition:background .3s ease, box-shadow .3s ease; }
+  .step-seg.on{ background:var(--accent); }
+  .step-seg.now{ background:var(--accent); opacity:.45; box-shadow:0 0 8px var(--accent-soft); }
+
+  /* ---------- Strict step screens ---------- */
+  /* Each training step is its own full screen: the step card fills
+     the viewport when a step change lands on it, so the previous
+     step never peeks above or below and there is nothing to scroll
+     between steps. A clear Back control sits at the top of the
+     card — back one step, or out to change the session. */
+  .cards.train-mode .train-now{ min-height:calc(100dvh - 108px); }
+  .step-back-btn{ min-height:40px; padding:6px 14px; font-size:.9rem; margin-bottom:14px; }
+
+  /* ---------- Celebration (workout finished & saved) ---------- */
+  .celebrate-overlay{ position:fixed; inset:0; z-index:70; display:flex; align-items:center; justify-content:center;
+    background:rgba(3,7,14,.9); overflow:hidden; padding:20px; }
+  .celebrate-overlay[hidden]{ display:none; }
+  .celebrate-fx{ position:absolute; inset:0; pointer-events:none; }
+  .celebrate-splash{ position:absolute; border-radius:50%; filter:blur(1px); opacity:.55; }
+  .confetti{ position:absolute; top:-24px; border-radius:2px; opacity:.95;
+    animation-name:confetti-fall; animation-timing-function:linear; animation-fill-mode:forwards; }
+  @keyframes confetti-fall{
+    to{ transform:translateY(108vh) rotate(680deg); }
+  }
+  .celebrate-card{ position:relative; text-align:center; max-width:560px; }
+  .celebrate-title{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:800; text-transform:uppercase;
+    font-size:clamp(2.7rem, 12vw, 5rem); line-height:.98; letter-spacing:.01em; color:var(--accent);
+    text-shadow:3px 3px 0 rgba(3,7,14,.85), -2px -2px 0 rgba(230,166,184,.35), 0 0 34px var(--accent-soft); }
+  .celebrate-title .cz-l{ display:inline-block; }
+  .celebrate-sub{ margin:16px auto 0; font-size:1.18rem; font-weight:700; color:var(--ink); max-width:40ch; }
+  .celebrate-stats{ margin:8px auto 0; color:var(--ink-soft); font-size:1rem; font-weight:600; }
+  .celebrate-btn{ margin-top:24px; min-height:56px; padding:12px 42px; font-size:1.1rem; border-radius:14px; }
+  @media (prefers-reduced-motion: reduce){
+    .confetti{ animation:none; display:none; }
+    .step-seg{ transition:none; }
+  }
   .goal-desc{ margin:10px 0 0; }
   .train-progress-line{ margin:8px 0 0; color:var(--accent); font-weight:700; font-size:.98rem; font-variant-numeric:tabular-nums; }
   .train-progress-line:empty{ display:none; }
@@ -689,6 +721,30 @@
   .superset-offer .so-title{ display:block; font-size:1.18rem; font-weight:800; line-height:1.25; margin-top:4px; }
   .superset-offer .so-text{ margin:6px 0 0; color:var(--ink-soft); font-size:.95rem; }
   .superset-offer .so-btn{ width:100%; margin-top:12px; min-height:54px; font-size:1.05rem; border-radius:12px; }
+  /* The pair shown as photos, the way the picker presents them:
+     side by side, names underneath, wording kept to the label. */
+  .so-pics{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  .so-pic{ margin:0; min-width:0; }
+  .so-pic img{ display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:10px; background:var(--surface-2); }
+  .so-pic figcaption{ margin-top:6px; text-align:center; font-weight:700; font-size:.98rem; line-height:1.2; color:var(--ink); }
+  /* ---------- Settings: lean row list + one-choice editor ---------- */
+  .set-row{ display:flex; align-items:center; gap:10px; width:100%; padding:15px 2px; background:none; border:none; border-bottom:1px solid var(--line); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+  #settingsList .set-row:last-child{ border-bottom:none; }
+  .set-label{ font-weight:700; font-size:1.02rem; }
+  .set-value{ margin-left:auto; color:var(--ink-soft); font-weight:600; text-align:right; }
+  .set-chev{ color:var(--ink-soft); font-size:1.3rem; line-height:1; flex:none; }
+  .set-back{ margin:2px 0 10px; padding:0; }
+  .set-edit-title{ margin:0 0 14px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.55rem; letter-spacing:.02em; text-transform:uppercase; color:var(--ink); }
+  .set-block .seg{ width:100%; }
+  .set-compare-btn{ margin-top:14px; }
+  /* The combined superset step's photo pair sits at the card top. */
+  .pair-media{ margin-top:0; padding:14px 14px 0; }
+  /* The glanceable motivational line on the last steps: large and
+     bold, readable across the gym — never tiny print. */
+  .train-cheer{ margin:18px 0 0; font-size:1.55rem; font-weight:800; line-height:1.15; color:var(--accent); }
+  /* End session early: quiet, always findable on the step screens
+     once something is done — never louder than the Next button. */
+  .end-session-btn{ display:block; margin:16px auto 0; min-height:40px; padding:6px 18px; font-size:.92rem; color:var(--ink-soft); }
 
   @media (prefers-reduced-motion: reduce){
     .progress-fill, .day-btn, .seg-btn, .set-row, .set-row .box, button{ transition:none; }
@@ -697,6 +753,12 @@
 </style>
 </head>
 <body>
+
+<!-- Segmented step progress: one segment per step of the flow and
+     the session, pinned to the top of every step screen. Segments
+     fill in the plan's accent (gold for him, pink for her) as each
+     question is answered and each exercise is completed. -->
+<div class="step-bar" id="stepBar" hidden aria-hidden="true"></div>
 
 <header class="hero">
   <img class="hero-bg" src="data:image/webp;base64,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" alt="" aria-hidden="true" />
@@ -726,56 +788,74 @@
 <section class="wrap profile-bar" id="settingsPanel" aria-label="Settings">
   <div class="panel profile-card">
     <h2 class="settings-title">Settings</h2>
-    <p class="settings-sub">Your standing choices for this phone live here. Change any of them and today's workout rebuilds around the change.</p>
-    <div class="profile-row">
-      <span class="fc-label" id="planLabel">Plan for this phone</span>
-      <div class="seg plan-seg" role="group" aria-labelledby="planLabel">
-        <button type="button" class="seg-btn" id="planMaleBtn" aria-pressed="true">Male</button>
-        <button type="button" class="seg-btn" id="planFemaleBtn" aria-pressed="false">Female</button>
+    <!-- Super lean: a short list of label/value rows, nothing
+         expanded. Tapping a row opens only that one choice as a
+         small focused editor; picking closes back to the list.
+         No explanatory paragraphs anywhere in Settings. -->
+    <div id="settingsList">
+      <button type="button" class="set-row" data-editor="plan"><span class="set-label">Plan</span><span class="set-value" id="setValPlan">Male</span><span class="set-chev" aria-hidden="true">›</span></button>
+      <button type="button" class="set-row" data-editor="name"><span class="set-label">Name</span><span class="set-value" id="setValName">—</span><span class="set-chev" aria-hidden="true">›</span></button>
+      <button type="button" class="set-row" data-editor="goal"><span class="set-label">Goal</span><span class="set-value" id="setValGoal">—</span><span class="set-chev" aria-hidden="true">›</span></button>
+      <button type="button" class="set-row" id="setRowTier" data-editor="tier"><span class="set-label">Level</span><span class="set-value" id="setValTier">—</span><span class="set-chev" aria-hidden="true">›</span></button>
+      <button type="button" class="set-row" id="setRowWeek" data-editor="week"><span class="set-label">Week</span><span class="set-value" id="setValWeek">—</span><span class="set-chev" aria-hidden="true">›</span></button>
+      <button type="button" class="set-row" id="setRowPlace" data-editor="place"><span class="set-label">Training at</span><span class="set-value" id="setValPlace">—</span><span class="set-chev" aria-hidden="true">›</span></button>
+      <button type="button" class="set-row" id="setRowTread" data-editor="treadmill"><span class="set-label">Treadmill</span><span class="set-value" id="setValTread">—</span><span class="set-chev" aria-hidden="true">›</span></button>
+      <button type="button" class="set-row" id="setRowLevel" data-editor="level"><span class="set-label">Level</span><span class="set-value" id="setValLevel">—</span><span class="set-chev" aria-hidden="true">›</span></button>
+    </div>
+    <div id="settingsEditor" hidden>
+      <button type="button" class="link-btn set-back" id="settingsBackBtn">← Settings</button>
+      <h3 class="set-edit-title" id="settingsEditTitle">Plan</h3>
+      <div class="set-block" data-block="plan">
+        <div class="seg plan-seg" role="group" aria-label="Plan">
+          <button type="button" class="seg-btn" id="planMaleBtn" aria-pressed="true">Male</button>
+          <button type="button" class="seg-btn" id="planFemaleBtn" aria-pressed="false">Female</button>
+        </div>
       </div>
-    </div>
-    <div class="profile-row">
-      <span class="nick-line"><span class="nick-avatar" id="nickAvatar" aria-hidden="true">?</span><span>Training as <b id="nickName">…</b> on this phone</span><button type="button" class="link-btn" id="nickChangeBtn">Change name</button></span>
-    </div>
-    <div class="profile-row">
-      <span class="fc-label" id="goalLabel">Your goal — sets &amp; reps follow it</span>
-      <div class="seg" role="group" aria-labelledby="goalLabel">
-        <button type="button" class="seg-btn" id="goalLeanBtn" aria-pressed="false">Lean</button>
-        <button type="button" class="seg-btn" id="goalBuildBtn" aria-pressed="false">Build Muscle</button>
-        <button type="button" class="seg-btn" id="goalShredBtn" aria-pressed="false">Shred</button>
-        <button type="button" class="seg-btn" id="goalFitBtn" aria-pressed="false">Stay Fit</button>
+      <div class="set-block" data-block="name" hidden>
+        <span class="nick-line"><span class="nick-avatar" id="nickAvatar" aria-hidden="true">?</span><span>Training as <b id="nickName">…</b> on this phone</span><button type="button" class="link-btn" id="nickChangeBtn">Change name</button></span>
       </div>
-    </div>
-    <p class="fc-note goal-desc" id="goalDesc"></p>
-    <div class="female-settings" id="femaleSettings" hidden>
-      <h3>Her 4-day plan</h3>
-      <p class="fc-sub">Four days a week, built for a working week. Set where she is training and how hard she wants to go — the day rebuilds itself around both.</p>
-      <p class="fc-principles">Start slow · Form first · Listen to your body · Stay consistent</p>
-      <div class="fc-group">
-        <span class="fc-label" id="placeLabel">Training at</span>
-        <div class="seg" role="group" aria-labelledby="placeLabel">
+      <div class="set-block" data-block="goal" hidden>
+        <div class="seg" role="group" aria-label="Goal">
+          <button type="button" class="seg-btn" id="goalLeanBtn" aria-pressed="false">Lean</button>
+          <button type="button" class="seg-btn" id="goalBuildBtn" aria-pressed="false">Build Muscle</button>
+          <button type="button" class="seg-btn" id="goalShredBtn" aria-pressed="false">Shred</button>
+          <button type="button" class="seg-btn" id="goalFitBtn" aria-pressed="false">Stay Fit</button>
+        </div>
+      </div>
+      <div class="set-block" data-block="tier" hidden>
+        <div class="seg" role="group" aria-label="Level">
+          <button type="button" class="seg-btn" id="maleTier1Btn" aria-pressed="false">Beginner</button>
+          <button type="button" class="seg-btn" id="maleTier2Btn" aria-pressed="true">Intermediate</button>
+        </div>
+      </div>
+      <div class="set-block" data-block="week" hidden>
+        <div class="seg" role="group" aria-label="Week selection">
+          <button type="button" class="seg-btn" id="weekMainBtn" aria-pressed="true">Weeks 1 &amp; 3 · Main</button>
+          <button type="button" class="seg-btn" id="weekAltBtn" aria-pressed="false">Weeks 2 &amp; 4 · Alternative</button>
+        </div>
+        <button type="button" class="ghost-btn set-compare-btn" id="compareBtn" aria-expanded="false">Compare the two weeks</button>
+        <p class="ws-note" id="weekNote"></p>
+        <div class="review" id="reviewPanel" hidden></div>
+      </div>
+      <div class="set-block" data-block="place" hidden>
+        <div class="seg" role="group" aria-label="Training at">
           <button type="button" class="seg-btn" id="placeGymBtn" aria-pressed="true">Gym</button>
           <button type="button" class="seg-btn" id="placeHomeBtn" aria-pressed="false">Home</button>
         </div>
       </div>
-      <div class="fc-group">
-        <span class="fc-label" id="treadLabel">Treadmill — on her scheduled days</span>
-        <div class="seg" role="group" aria-labelledby="treadLabel">
+      <div class="set-block" data-block="treadmill" hidden>
+        <div class="seg" role="group" aria-label="Treadmill">
           <button type="button" class="seg-btn" id="treadYesBtn" aria-pressed="true">Yes</button>
           <button type="button" class="seg-btn" id="treadNoBtn" aria-pressed="false">No</button>
         </div>
-        <p class="fc-note">Yes: her scheduled days include the treadmill finisher, and sessions she builds herself use it too. No: her days end with the last exercise instead.</p>
       </div>
-      <div class="fc-group">
-        <span class="fc-label" id="levelLabel">Intensity — a gentle starter ramp, tap up when ready</span>
-        <div class="seg level-seg" role="group" aria-labelledby="levelLabel">
+      <div class="set-block" data-block="level" hidden>
+        <div class="seg level-seg" role="group" aria-label="Level">
           <button type="button" class="seg-btn" id="level1Btn" aria-pressed="true">1 · Foundation</button>
           <button type="button" class="seg-btn" id="level2Btn" aria-pressed="false">2 · Building</button>
           <button type="button" class="seg-btn" id="level3Btn" aria-pressed="false">3 · Progressing</button>
           <button type="button" class="seg-btn" id="level4Btn" aria-pressed="false">4 · Confident</button>
         </div>
-        <p class="fc-note" id="levelDesc"></p>
-        <p class="fc-note">A gentle ramp, not a rule: most people feel ready to step up about every week or two — Week 1 Foundation, Week 2 Building, Week 3 Progressing, Week 4 and beyond Confident. Nothing here moves on its own; she taps up only when she feels ready.</p>
       </div>
     </div>
     <button type="button" class="ghost-btn settings-done-btn" id="settingsDoneBtn">Done</button>
@@ -784,22 +864,8 @@
 
 <section class="wrap flow-wrap" id="flowView" aria-label="Set up today's session">
   <div class="panel flow-card">
+    <button type="button" class="ghost-btn flow-back-btn" id="flowBackBtn">← Back</button>
     <div id="flowBody"></div>
-    <button type="button" class="link-btn flow-back-btn" id="flowBackBtn">← Back</button>
-  </div>
-</section>
-
-<section class="wrap week-switch" id="weekSwitchSection" aria-label="Choose your week">
-  <div class="panel week-card">
-    <div class="ws-row">
-      <div class="seg" role="group" aria-label="Week selection">
-        <button type="button" class="seg-btn" id="weekMainBtn" aria-pressed="true">Weeks 1 &amp; 3 · Main</button>
-        <button type="button" class="seg-btn" id="weekAltBtn" aria-pressed="false">Weeks 2 &amp; 4 · Alternative</button>
-      </div>
-      <button type="button" class="ghost-btn" id="compareBtn" aria-expanded="false">Compare the two weeks</button>
-    </div>
-    <p class="ws-note" id="weekNote"></p>
-    <div class="review" id="reviewPanel" hidden></div>
   </div>
 </section>
 
@@ -827,7 +893,7 @@
       <button type="button" class="ghost-btn" id="todayBtn">Jump to today</button>
       <button type="button" class="primary-btn" id="finishBtn">Finish Workout</button>
       <button type="button" class="link-btn" id="changeSessionBtn">← Change session</button>
-      <span class="save-note">Progress saves on this device as you go. At midnight the day banks itself into Logs and starts fresh.</span>
+      <span class="save-note">Every finished exercise lands in Logs right away.</span>
     </div>
   </section>
 
@@ -860,7 +926,7 @@
 <section class="wrap logs-wrap" id="logsView" aria-label="Workout logs" hidden>
   <div class="panel logs-card">
     <h2>Logs · <span class="logs-nick" id="logsNick">…</span></h2>
-    <p class="logs-sub" id="logsSub">Every finished day on this phone is banked here on its own at midnight, under this phone's nickname.</p>
+    <p class="logs-sub" id="logsSub">Today's session appears here as you train, under this phone's nickname.</p>
     <div class="journey-head">
       <h3>Your Fitness Journey</h3>
       <p class="journey-sub" id="journeySub">Milestones unlock on their own as this phone's banked sessions build up, week by week.</p>
@@ -872,23 +938,12 @@
       <div class="stat-tile"><span class="stat-num" id="statStreak">0</span><span class="stat-lab">Day streak</span></div>
       <div class="stat-tile"><span class="stat-num" id="statStages">0 of 5</span><span class="stat-lab">Stages reached</span></div>
     </div>
-    <div class="photos-head">
-      <h3>Progress Photos</h3>
-      <p class="photos-sub">Your own before-and-after timeline, kept only on this phone — nothing is uploaded anywhere. Add a photo now and then, and watch the weeks change you.</p>
-    </div>
-    <div class="photos-actions">
-      <label class="primary-btn" for="photoInput" style="display:inline-flex; align-items:center;">Add a progress photo</label>
-      <input type="file" id="photoInput" accept="image/*" hidden />
-      <span class="photos-status" id="photoStatus" aria-live="polite"></span>
-    </div>
-    <div class="photo-grid" id="photoGrid"></div>
-    <p class="logs-empty" id="photosEmpty">No progress photos yet — your first one starts the timeline.</p>
     <div class="chart-head">
       <h3>Recent sessions</h3>
       <span class="legend"><span><span class="sw" style="background:#f0b73f"></span>Male plan</span><span><span class="sw" style="background:#e6a6b8"></span>Female plan</span></span>
     </div>
     <div class="chart-box" id="chartBox"></div>
-    <p class="logs-empty" id="logsEmpty">Nothing banked yet. Finish a day's session and, when the clock rolls past midnight, that day lands here by itself, dated to the day it was done.</p>
+    <p class="logs-empty" id="logsEmpty">Nothing here yet. Finish an exercise and today's session shows up right away.</p>
     <div class="log-list" id="logList"></div>
     <div class="backup-row">
       <h3>Keep a copy</h3>
@@ -906,14 +961,27 @@
 <div class="finish-overlay" id="finishOverlay" hidden>
   <div class="panel finish-sheet" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
     <h2 id="finishTitle">Review your workout</h2>
-    <p class="fin-sub">Everything is marked done — untick only what you skipped or did not finish, then save.</p>
+    <p class="fin-sub" id="finishSub">Untick anything you skipped.</p>
     <div class="finish-list" id="finishList"></div>
     <p class="finish-summary" id="finishSummary" aria-live="polite"></p>
     <div id="finishSuperset"></div>
     <div class="finish-actions">
-      <button type="button" class="primary-btn" id="finishSaveBtn">Save workout</button>
+      <button type="button" class="primary-btn" id="finishSaveBtn">Done</button>
       <button type="button" class="ghost-btn" id="finishCancelBtn">Keep training</button>
     </div>
+  </div>
+</div>
+
+<!-- Celebration: the reward screen shown once a workout is finished
+     and saved — graffiti lettering and confetti in the plan's accent
+     colours, then it dismisses back to the usual view. -->
+<div class="celebrate-overlay" id="celebrateOverlay" hidden>
+  <div class="celebrate-fx" id="celebrateFx" aria-hidden="true"></div>
+  <div class="celebrate-card">
+    <h2 class="celebrate-title" id="celebrateTitle">Congratulations!</h2>
+    <p class="celebrate-sub" id="celebrateSub"></p>
+    <p class="celebrate-stats" id="celebrateStats"></p>
+    <button type="button" class="primary-btn celebrate-btn" id="celebrateBtn">Done</button>
   </div>
 </div>
 
@@ -1238,7 +1306,7 @@
      between people: each family member's own phone keeps its own
      nickname, its own plan and its own logs. */
   var PROFILE_KEY = "ghumanz-profile-v1";
-  var profile = { nickname: "", gender: "male", maleWeek: "main", place: "gym", level: 1, goalMale: "", goalFemale: "", treadmill: "" };
+  var profile = { nickname: "", gender: "male", maleWeek: "main", place: "gym", level: 1, levelMale: 2, goalMale: "", goalFemale: "", treadmill: "", nudgeMale: "", nudgeFemale: "" };
   function saveProfile(){
     try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) { /* storage unavailable */ }
   }
@@ -1253,6 +1321,9 @@
       if (p.maleWeek === "alt" || p.maleWeek === "main") profile.maleWeek = p.maleWeek;
       if (p.place === "home" || p.place === "gym") profile.place = p.place;
       if (p.level === 2 || p.level === 3 || p.level === 4) profile.level = p.level;
+      if (p.levelMale === 1 || p.levelMale === 2) profile.levelMale = p.levelMale;
+      if (typeof p.nudgeMale === "string") profile.nudgeMale = p.nudgeMale;
+      if (typeof p.nudgeFemale === "string") profile.nudgeFemale = p.nudgeFemale;
       if (p.goalMale === "lean" || p.goalMale === "build" || p.goalMale === "shred" || p.goalMale === "fit") profile.goalMale = p.goalMale;
       if (p.goalFemale === "lean" || p.goalFemale === "build" || p.goalFemale === "shred" || p.goalFemale === "fit") profile.goalFemale = p.goalFemale;
       if (p.treadmill === "yes" || p.treadmill === "no") profile.treadmill = p.treadmill;
@@ -1312,9 +1383,18 @@
   }
   /* Beginner or intermediate for scheme purposes. Her plan carries
      the signal in its level (1–2 beginner, 3–4 intermediate); his
-     plan is the established trainee's plan and runs intermediate. */
+     plan carries it in his own standing tier (levelMale: 1 beginner,
+     2 intermediate), which starts at intermediate — the established
+     trainee's plan — and changes only in Settings or by accepting a
+     level-up suggestion the logs have earned. */
+  function levelFor(gender){
+    return gender === "female" ? profile.level : (profile.levelMale === 1 ? 1 : 2);
+  }
+  function maxLevelFor(gender){
+    return gender === "female" ? 4 : 2;
+  }
   function isBeginner(gender){
-    return gender === "female" ? profile.level <= 2 : false;
+    return gender === "female" ? profile.level <= 2 : levelFor("male") === 1;
   }
   function goalPattern(goal, compound, beginner){
     if (goal === "lean") return compound ? [12, 10, 8] : (beginner ? [15, 12] : [15, 13, 12]);
@@ -1571,10 +1651,14 @@
   function startStage(){ return "mode"; }
   /* Where setup begins: pick the plan if this phone has no nickname
      yet, ask the goal if this person has not picked one, otherwise go
-     straight to today's choices. */
+     straight to the session start — which is history-based now (see
+     sessionStartStep below): standing answers are never re-asked,
+     only the one-time last-session question when no logs exist. */
   function firstFlowStep(){
     if (!profile.nickname) return "plan";
-    return goalFor(profile.gender) ? "path" : "goal";
+    if (!goalFor(profile.gender)) return "goal";
+    resetRecState();
+    return sessionStartStep();
   }
   var buildStage = startStage();
   var buildMajor = null;
@@ -1626,6 +1710,24 @@
         picks: picks, extras: extras, supState: supState
       }));
     } catch (e) { /* storage unavailable: ticks live for this visit only */ }
+    /* Saving is automatic and continuous: every progress write also
+       refreshes today's Logs record, so a crash, a closed app or a
+       swipe-away mid-session loses nothing — the work is already in
+       Logs. There is no Save button anywhere any more. */
+    syncTodayLog();
+  }
+  /* Rebuild today's Logs records from the live tick maps: today's
+     old records are replaced by whatever the ticks say now, so the
+     Logs always show today's session exactly as far as it has
+     actually got. The midnight rollover still banks under the
+     tick day as before; its identical-record check means a session
+     already synced here is never duplicated there. */
+  function syncTodayLog(){
+    var dateStr = (typeof stateDay === "string" && stateDay) ? stateDay : todayKey();
+    var history = readHistory();
+    var kept = history.filter(function(r){ return !r || r.date !== dateStr; });
+    if (kept.length !== history.length) writeHistory(kept);
+    bankMaps(done, dateStr);
   }
 
   /* Progress history — the data behind the Logs page. There is no
@@ -1825,7 +1927,7 @@
     picks[key][di][step.ei] = copy;
     saveProgress();
     render();
-    scrollToDayStart();
+    scrollToStep();
   }
 
   (function loadProgress(){
@@ -1862,6 +1964,10 @@
         if (typeof o.spec === "string" && o.spec) c.spec = o.spec;
         if (o.noPick) c.noPick = true;
         if (o.superset) c.superset = true;
+        if (o.superset && Object.prototype.toString.call(o.supersetPair) === "[object Array]" && o.supersetPair.length === 2){
+          var sp = o.supersetPair.map(function(m){ return cleanSavedEx(m); });
+          if (sp[0] && sp[1]) c.supersetPair = sp;
+        }
         return c;
       }
       if (saved.day === todayKey() && saved.picks && typeof saved.picks === "object"){
@@ -1999,6 +2105,166 @@
     var y = head.getBoundingClientRect().top + window.pageYOffset - barH - 8;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "smooth" });
+  }
+  /* Step changes land differently from day changes: instantly, at
+     the top of the step card itself, with no smooth glide and no
+     leftover scroll position — the new step is the whole screen,
+     the previous one nowhere peeking above or below. */
+  function scrollToStep(){
+    var card = cardsEl ? cardsEl.querySelector(".train-now") : null;
+    if (!card){ scrollToDayStart(); return; }
+    var y = card.getBoundingClientRect().top + window.pageYOffset - 64;
+    window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
+  }
+  /* The step screens' Back control: back one step (moving the NOW
+     card only — going back counts nothing, exactly like jumping
+     from the session list), or, on the first step, out to the setup
+     flow to change the session. */
+  function stepBack(){
+    var key = activeKey(), di = activeDayIdx(), day = activeDay();
+    if (!day) return;
+    var steps = sessionSteps(key, di, day);
+    var cur = curIndex(key, di, { exercises: steps });
+    if (cur > 0){ jumpTo(cur - 1); return; }
+    appMode = "setup";
+    resetRecState();
+    flowStep = goalFor(profile.gender) ? sessionStartStep() : "goal";
+    settingsOpen = false;
+    applyChrome();
+    paintFlow();
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+  function stepBackBtnEl(cur){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "ghost-btn step-back-btn";
+    b.textContent = cur > 0 ? "← Back" : "← Change session";
+    b.setAttribute("aria-label", cur > 0 ? "Back to the previous step" : "Back to change the session");
+    b.addEventListener("click", stepBack);
+    return b;
+  }
+  /* End session early: a quiet button on the step screens once
+     anything is done. It opens the Finish sheet in early mode —
+     one confirm tap there, and the partial session saves through
+     the same path as a completed one. */
+  function endSessionBtnEl(){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "ghost-btn end-session-btn";
+    b.textContent = "End session";
+    b.setAttribute("aria-label", "End the session here and save what is done");
+    b.addEventListener("click", function(){ openFinish(true); });
+    return b;
+  }
+
+  /* ---------- Segmented step progress ---------- */
+  var stepBarEl = document.getElementById("stepBar");
+  var barState = { total: 0, filled: 0, current: -1 };
+  function paintStepBar(total, filled, current){
+    if (typeof total === "number"){ barState.total = total; barState.filled = filled; barState.current = current; }
+    if (!stepBarEl) return;
+    var show = appMode === "setup" || appMode === "training";
+    stepBarEl.hidden = !show;
+    if (!show) return;
+    if (stepBarEl.children.length !== barState.total){
+      stepBarEl.innerHTML = "";
+      for (var i = 0; i < barState.total; i++){
+        var s = document.createElement("span");
+        s.className = "step-seg";
+        stepBarEl.appendChild(s);
+      }
+    }
+    for (var j = 0; j < stepBarEl.children.length; j++){
+      stepBarEl.children[j].className = "step-seg" + (j < barState.filled ? " on" : (j === barState.current ? " now" : ""));
+    }
+  }
+  /* The questions this visit is expected to walk through, in order,
+     so the setup bar has one segment per question. The builder
+     detour joins the route only once the person is actually in it,
+     and her treadmill steps appear only on her side. */
+  function flowRoute(){
+    var route = [];
+    if (!profile.nickname) route.push("plan");
+    if (!goalFor(profile.gender)) route.push("goal");
+    if (levelupShown || levelSuggestionDue()) route.push("levelup");
+    if (customResumable() || planInProgress()) route.push("path");
+    var inBuilder = ["mode", "major", "partner", "tread"].indexOf(flowStep) >= 0 ||
+      (flowStep === "treadPlace" && treadPlaceNext === "custom");
+    if ((recManual || !historyForGender().length) && flowStep !== "treadPlace") route.push("lastq");
+    route.push("rec");
+    if (inBuilder){
+      route.push("mode", "major");
+      if (buildMode === "two") route.push("partner");
+      if (profile.gender === "female"){
+        if (!profile.treadmill) route.push("tread");
+        else if (profile.treadmill === "yes") route.push("treadPlace");
+      }
+    } else if (flowStep === "treadPlace" && treadPlaceNext === "plan"){
+      route.push("treadPlace");
+    }
+    return route;
+  }
+  function paintFlowBar(){
+    if (appMode !== "setup"){ paintStepBar(); return; }
+    var route = flowRoute();
+    var idx = route.indexOf(flowStep);
+    if (idx >= 0) paintStepBar(route.length, idx, idx);
+    else paintStepBar();
+  }
+
+  /* ---------- Celebration: the reward at the end ---------- */
+  var celebrateOverlay = document.getElementById("celebrateOverlay");
+  var celebrateFx = document.getElementById("celebrateFx");
+  var celebrateTimer = null;
+  function showCelebration(subText, statsText){
+    if (!celebrateOverlay) return;
+    var title = document.getElementById("celebrateTitle");
+    var palette = ["#f0b73f", "#e6a6b8", "#ffffff"];
+    title.innerHTML = "";
+    "Congratulations!".split("").forEach(function(ch, i){
+      var s = document.createElement("span");
+      s.className = "cz-l";
+      s.textContent = ch;
+      s.style.color = palette[i % palette.length];
+      s.style.transform = "rotate(" + ((i % 5) - 2) * 2.2 + "deg) translateY(" + ((i % 3) - 1) * 2 + "px)";
+      title.appendChild(s);
+    });
+    document.getElementById("celebrateSub").textContent = subText;
+    document.getElementById("celebrateStats").textContent = statsText;
+    celebrateFx.innerHTML = "";
+    for (var k = 0; k < 7; k++){
+      var sp = document.createElement("span");
+      sp.className = "celebrate-splash";
+      var sz = 60 + ((k * 53) % 130);
+      sp.style.width = sz + "px";
+      sp.style.height = sz + "px";
+      sp.style.left = ((k * 29 + 6) % 88) + "%";
+      sp.style.top = ((k * 37 + 4) % 82) + "%";
+      sp.style.background = "radial-gradient(circle, " + palette[k % palette.length] + " 0%, transparent 68%)";
+      celebrateFx.appendChild(sp);
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce){
+      for (var c = 0; c < 42; c++){
+        var cf = document.createElement("span");
+        cf.className = "confetti";
+        cf.style.left = ((c * 23.7) % 100) + "%";
+        cf.style.width = (6 + (c % 3) * 3) + "px";
+        cf.style.height = (9 + (c % 4) * 3) + "px";
+        cf.style.background = palette[c % palette.length];
+        cf.style.animationDuration = (2.4 + (c % 5) * 0.35) + "s";
+        cf.style.animationDelay = ((c % 7) * 0.12) + "s";
+        celebrateFx.appendChild(cf);
+      }
+    }
+    celebrateOverlay.hidden = false;
+    if (celebrateTimer) clearTimeout(celebrateTimer);
+    celebrateTimer = setTimeout(hideCelebration, 6000);
+  }
+  function hideCelebration(){
+    if (celebrateTimer){ clearTimeout(celebrateTimer); celebrateTimer = null; }
+    if (celebrateOverlay) celebrateOverlay.hidden = true;
+    if (celebrateFx) celebrateFx.innerHTML = "";
   }
 
   function updateTodayLine(){
@@ -2161,7 +2427,7 @@
       trainPos[key][di] = nx;
       saveProgress();
       render();
-      scrollToDayStart();
+      scrollToStep();
     }
   }
   /* Jumping from the list counts nothing: it only moves the NOW card,
@@ -2171,14 +2437,38 @@
     trainPos[key][di] = idx;
     saveProgress();
     render();
-    scrollToDayStart();
+    scrollToStep();
   }
 
   /* ---------- Finish review: one screen, at the end only ---------- */
-  function openFinish(){
+  /* The sheet has two entries. The normal Finish pre-ticks
+     everything (untick what you skipped). End-session-early —
+     the small End session button on the step screens — pre-ticks
+     only what was actually done: life cuts sessions short, and
+     the unstarted remainder simply does not happen. Saving from
+     either entry runs the identical path into the Logs. */
+  var finishEarly = false;
+  function openFinish(early){
     var day = activeDay();
     if (!day || !finishOverlay) return;
     var k2 = activeKey(), d2 = activeDayIdx();
+    finishEarly = !!early;
+    var titleEl = document.getElementById("finishTitle");
+    var subEl = document.getElementById("finishSub");
+    var saveBtn = document.getElementById("finishSaveBtn");
+    if (titleEl) titleEl.textContent = finishEarly ? "End session early" : "Review your workout";
+    if (subEl) subEl.textContent = finishEarly
+      ? "Only what you did is ticked."
+      : "Untick anything you skipped.";
+    if (saveBtn) saveBtn.textContent = finishEarly ? "End session" : "Done";
+    if (finishEarly){
+      reviewState = sessionSteps(k2, d2, day).map(function(st){
+        return isStepDone(k2, d2, day, st);
+      });
+      paintFinishList();
+      finishOverlay.hidden = false;
+      return;
+    }
     reviewState = sessionSteps(k2, d2, day).map(function(st){
       if (st.kind !== "exercise") return true;
       /* A slot that was never picked was never done: it starts
@@ -2223,7 +2513,7 @@
         if (step.kind === "exercise") setsDone += step.ex.reps.length;
       }
     });
-    finishSummaryEl.textContent = stDone + " of " + steps.length + " exercises · " + setsDone + " of " + setsTotal + " sets will be saved";
+    finishSummaryEl.textContent = stDone + " of " + steps.length + " exercises · " + setsDone + " of " + setsTotal + " sets done";
     paintFinishSuperset();
   }
   /* The same one optional superset finisher offered on the
@@ -2239,24 +2529,15 @@
   function paintFinishSuperset(){
     if (!finishSupersetEl) return;
     finishSupersetEl.innerHTML = "";
+    /* Ending early is about stopping, not adding: no offer then. */
+    if (finishEarly) return;
     var key = activeKey(), di = activeDayIdx(), day = activeDay();
     if (!day) return;
     if (supState[key + "|" + di]) return;
     var female = key === "female" || (key === "custom" && customDay && customDay.gender === "female");
     var pair = supersetPair(key, di, day, female);
     if (!pair) return;
-    var offer = document.createElement("div");
-    offer.className = "superset-offer";
-    offer.innerHTML = '<span class="so-tag">Optional · Not part of the plan</span><span class="so-title"></span><p class="so-text"></p>';
-    offer.querySelector(".so-title").textContent = "Superset finisher: " + pair[0].name + " + " + pair[1].name;
-    offer.querySelector(".so-text").textContent = "Still have energy? One optional round of lifting: these two work opposite muscles, so you can run them back to back, one set of each. Start it only if you want it — skip it and the session finishes as normal, with nothing extra recorded.";
-    var soBtn = document.createElement("button");
-    soBtn.type = "button";
-    soBtn.className = "primary-btn so-btn";
-    soBtn.textContent = "Start the superset";
-    soBtn.addEventListener("click", function(){ closeFinish(); startSuperset(key, di, day, female); });
-    offer.appendChild(soBtn);
-    finishSupersetEl.appendChild(offer);
+    finishSupersetEl.appendChild(supersetOfferEl(pair, function(){ closeFinish(); startSuperset(key, di, day, female); }));
   }
   function saveFinish(){
     var key = activeKey(), di = activeDayIdx(), day = activeDay();
@@ -2272,10 +2553,15 @@
     closeFinish();
     render();
     if (nx >= 0){
-      finishTextEl.textContent = "Workout saved for today — " + doneSets(key, di) + " of " + totalSets(day) + " sets done. It banks into Logs at midnight.";
+      finishTextEl.textContent = "In your Logs — " + doneSets(key, di) + " of " + totalSets(day) + " sets done.";
       bannerEl.classList.add("show");
+      scrollToDayStart();
+    } else {
+      /* Finished and saved: the celebration moment, then back to
+         the usual view. */
+      scrollToDayStart();
+      showCelebration(day.muscle + " — done.", totalSets(day) + " sets · " + day.exercises.length + " exercises");
     }
-    scrollToDayStart();
   }
 
   /* ---------- Build My Own: groups, pairings, assembly ---------- */
@@ -2389,7 +2675,7 @@
     saveProgress();
     applyChrome();
     render();
-    scrollToDayStart();
+    scrollToStep();
   }
   function finishBuild(){
     if (buildMode === "one" && buildMajor){
@@ -2453,7 +2739,7 @@
     settingsOpen = false;
     applyChrome();
     render();
-    scrollToDayStart();
+    scrollToStep();
   }
   function resumeCustom(){
     if (!customDay) return;
@@ -2463,7 +2749,7 @@
     settingsOpen = false;
     applyChrome();
     render();
-    scrollToDayStart();
+    scrollToStep();
   }
   function customResumable(){
     return !!(customDay && customDay.dateKey === todayKey() && customDay.gender === profile.gender);
@@ -2482,6 +2768,7 @@
     var gid = slotGroupId(step.ex, female);
     var body = document.createElement("div");
     body.className = "train-body";
+    body.appendChild(stepBackBtnEl(cur));
     var kicker = document.createElement("div");
     kicker.className = "train-kicker";
     var kspan = document.createElement("span");
@@ -2498,7 +2785,7 @@
     body.appendChild(nm);
     var spec = document.createElement("p");
     spec.className = "train-spec";
-    spec.textContent = "Machine busy or the dumbbells gone? Pick whichever of these is free — " + gid + " gets worked either way.";
+    spec.textContent = "Pick whichever is free.";
     body.appendChild(spec);
     var list = document.createElement("div");
     list.className = "pick-list";
@@ -2530,19 +2817,7 @@
       list.appendChild(b);
     });
     body.appendChild(list);
-    var dots = document.createElement("div");
-    dots.className = "train-dots";
-    dots.setAttribute("aria-label", doneSteps + " of " + total + " exercises done");
-    steps.forEach(function(st, i){
-      var d = document.createElement("span");
-      d.className = "train-dot" + (isStepDone(key, di, day, st) ? " done" : (i === cur ? " now" : ""));
-      dots.appendChild(d);
-    });
-    var dl = document.createElement("span");
-    dl.className = "train-dots-label";
-    dl.textContent = doneSteps + " of " + total + " exercises done";
-    dots.appendChild(dl);
-    body.appendChild(dots);
+    if (doneSteps > 0) body.appendChild(endSessionBtnEl());
     return body;
   }
 
@@ -2551,8 +2826,8 @@
      planned exercise: one antagonist pair (opposite muscles — a
      biceps exercise with a triceps exercise) from the library, for
      anyone who still has energy. It is clearly optional and not
-     part of the plan. It starts only on a tap; started, its two
-     exercises join the session as ordinary steps and bank into the
+     part of the plan. It starts only on a tap; started, the pair
+     joins the session as ONE combined step and banks into the
      Logs like any other work. Skipped, nothing is recorded. */
   function supersetPair(key, di, day, female){
     var used = {};
@@ -2575,20 +2850,66 @@
     if (!a || !b || a.name === b.name) return null;
     return [a, b];
   }
+  /* The superset offer, shared by the session-complete card and
+     the Finish sheet: in a gym, pictures speak louder than words,
+     so the pair is presented the way the picker and Now cards
+     present exercises — both photos side by side, names underneath,
+     and the wording kept to the Optional label and the Start
+     button. */
+  function supersetOfferEl(pair, onStart){
+    var offer = document.createElement("div");
+    offer.className = "superset-offer";
+    var tag = document.createElement("span");
+    tag.className = "so-tag";
+    tag.textContent = "Optional";
+    offer.appendChild(tag);
+    var pics = document.createElement("div");
+    pics.className = "so-pics";
+    pair.forEach(function(ex){
+      var fig = document.createElement("figure");
+      fig.className = "so-pic";
+      if (ex.img){
+        var im = document.createElement("img");
+        im.src = imgSrc(ex.img);
+        im.alt = "Photo of " + ex.name + " being performed";
+        im.loading = "lazy";
+        fig.appendChild(im);
+      }
+      var cap = document.createElement("figcaption");
+      cap.textContent = ex.name;
+      fig.appendChild(cap);
+      pics.appendChild(fig);
+    });
+    offer.appendChild(pics);
+    var soBtn = document.createElement("button");
+    soBtn.type = "button";
+    soBtn.className = "primary-btn so-btn";
+    soBtn.textContent = "Start the superset";
+    soBtn.addEventListener("click", onStart);
+    offer.appendChild(soBtn);
+    return offer;
+  }
   function startSuperset(key, di, day, female){
     var pair = supersetPair(key, di, day, female);
     if (!pair) return;
     var gender = female ? "female" : "male";
     var exA = dressedChoice(pair[0], gender);
     var exB = dressedChoice(pair[1], gender);
-    exA.superset = true;
-    exB.superset = true;
-    exA.spec = "Superset finisher: one set here, then straight into " + exB.name + " with no rest between. Rest after the pair, then repeat.";
-    exB.spec = "Superset finisher: come straight from " + exA.name + " into this set, no rest between. Rest after the pair, then repeat.";
+    /* ONE superset, not two exercises: the pair joins the session
+       as a single combined step — both photos on one card, one
+       Done that completes the pair together, run until failure. */
+    var combo = {
+      group: "Superset",
+      name: exA.name + " + " + exB.name,
+      reps: exA.reps.slice(),
+      img: exA.img || null,
+      superset: true,
+      supersetPair: [exA, exB],
+      spec: "No rest between. Until failure."
+    };
     var firstEi = day.exercises.length;
-    day.exercises.push(exA);
-    day.exercises.push(exB);
-    if (key !== "custom") extras[key + "|" + di] = [exA, exB];
+    day.exercises.push(combo);
+    if (key !== "custom") extras[key + "|" + di] = [combo];
     supState[key + "|" + di] = "started";
     var steps = sessionSteps(key, di, day);
     for (var i = 0; i < steps.length; i++){
@@ -2596,7 +2917,267 @@
     }
     saveProgress();
     render();
-    scrollToDayStart();
+    scrollToStep();
+  }
+
+  /* ---------- Session start: history-based recommendation ----------
+     The old start asked whether to stick to the scheduled routine,
+     but the schedule does not know what the person actually trained.
+     Now the start reads the Logs: the most recent banked session for
+     this plan says what was trained last, and the recommendation is
+     whatever comes next — never a repeat of last session's muscles
+     (his side), preferring muscles not yet trained this week, in the
+     plan's natural order. Only when the Logs hold nothing for this
+     plan does the flow ask, once, what was trained last time; a
+     "fresh start" answer falls back to the scheduled day. As logs
+     grow, detection comes from the logs alone and the question is
+     never asked again. Standing answers (plan, goal, her place,
+     treadmill and level, his week and tier) are never re-asked here
+     either — they live in Settings. The one exception is the level
+     suggestion: when about two weeks of consistent, well-completed
+     logged sessions earn it, one gentle step may offer the next
+     level — never more often than once a fortnight, never without
+     an answer, and never at the top level. */
+  var pendingRec = null;
+  var recManual = false;
+  var levelupShown = false;
+  var modeFrom = "rec";
+  var dayFrom = "rec";
+  var planStartFrom = "rec";
+  function resetRecState(){
+    pendingRec = null;
+    recManual = false;
+    levelupShown = false;
+    modeFrom = "rec";
+    dayFrom = "rec";
+    planStartFrom = "rec";
+  }
+  function parseKey(k){
+    var p = String(k || "").split("-");
+    if (p.length !== 3) return null;
+    var d = new Date(+p[0], (+p[1]) - 1, +p[2]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function historyForGender(){
+    var g = profile.gender;
+    return readHistory().filter(function(r){ return r && r.gender === g && parseKey(r.date); });
+  }
+  /* The muscle groups a banked record trained, in this plan's group
+     ids. Plan records resolve through their day's exercises (her
+     slot names map through FEMALE_GROUP_MAP); custom records carry
+     their group ids in the label itself. */
+  function groupsOfRecord(r){
+    var valid = {};
+    planGroups().forEach(function(g){ valid[g.id] = true; });
+    var out = [];
+    function push(id){ if (id && valid[id] && out.indexOf(id) < 0) out.push(id); }
+    if (r.plan === "custom"){
+      if (/full body/i.test(r.muscle || "")) return planGroups().map(function(g){ return g.id; });
+      (r.muscle || "").split("+").forEach(function(s){ push(s.trim()); });
+      return out;
+    }
+    var days = PLANS[r.plan] || [];
+    var day = null;
+    days.forEach(function(d){ if (d.short && d.short.toLowerCase() === r.day) day = d; });
+    if (day){
+      day.exercises.forEach(function(ex){
+        push(profile.gender === "female" ? FEMALE_GROUP_MAP[ex.group] : ex.group);
+      });
+      if (out.length) return out;
+    }
+    (r.muscle || "").split(/[&+]/).forEach(function(s){ push(s.trim()); });
+    return out;
+  }
+  function labelOfRecord(r, groups){
+    if (r.plan === "custom") return groups.length ? groups.join(" & ") : (r.muscle || "your last session");
+    return r.muscle || (groups.length ? groups.join(" & ") : "your last session");
+  }
+  function weekStartDate(d){
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+    return x;
+  }
+  /* His rotation, in the plan's natural order: the two pairings,
+     then Shoulders, then Legs, then Abs. */
+  var MALE_ROTATION = [["Chest", "Triceps"], ["Back", "Biceps"], ["Shoulders"], ["Legs"], ["Abs"]];
+  function recommendMaleGroups(lastGroups, weekGroups){
+    var lastSet = {}, weekSet = {};
+    lastGroups.forEach(function(g){ lastSet[g] = true; });
+    weekGroups.forEach(function(g){ weekSet[g] = true; });
+    var startIdx = -1;
+    if (lastGroups.length){
+      for (var i = 0; i < MALE_ROTATION.length; i++){
+        if (MALE_ROTATION[i].indexOf(lastGroups[0]) >= 0){ startIdx = i; break; }
+      }
+    }
+    function freeOf(u, set){ return u.every(function(g){ return !set[g]; }); }
+    for (var pass = 0; pass < 3; pass++){
+      for (var k = 1; k <= MALE_ROTATION.length; k++){
+        var u = MALE_ROTATION[(startIdx + k) % MALE_ROTATION.length];
+        if (pass === 0 && freeOf(u, lastSet) && freeOf(u, weekSet)) return u.slice();
+        if (pass === 1 && freeOf(u, lastSet)) return u.slice();
+        if (pass === 2) return u.slice();
+      }
+    }
+    return MALE_ROTATION[0].slice();
+  }
+  /* Her side follows her plan's own pattern: the four days in order.
+     Her muscles repeat across the week by design (glutes and lower
+     body more than once), so nothing is hard-blocked — the next
+     session is the next day in her pattern, preferring one whose
+     muscles are not yet trained this week when the pattern offers
+     one. Accepting starts that plan day itself. */
+  function femaleDayGroups(di){
+    var out = [];
+    var day = PLANS.female[di];
+    if (!day) return out;
+    day.exercises.forEach(function(ex){
+      var gid = FEMALE_GROUP_MAP[ex.group];
+      if (gid && out.indexOf(gid) < 0) out.push(gid);
+    });
+    return out;
+  }
+  function recommendFemaleDay(lastGroups, weekGroups, lastDayIdx){
+    var n = PLANS.female.length;
+    if (!n) return 0;
+    /* A banked plan day names its own place in the pattern — her
+       days share groups by design, so overlap guessing would tie.
+       Overlap is only the fallback for custom sessions. */
+    var lastIdx = (typeof lastDayIdx === "number" && lastDayIdx >= 0) ? lastDayIdx : 0;
+    if (typeof lastDayIdx !== "number" || lastDayIdx < 0){
+      var bestOverlap = -1;
+      for (var i = 0; i < n; i++){
+        var gs = femaleDayGroups(i), ov = 0;
+        gs.forEach(function(g){ if (lastGroups.indexOf(g) >= 0) ov++; });
+        if (ov > bestOverlap){ bestOverlap = ov; lastIdx = i; }
+      }
+    }
+    var weekSet = {};
+    weekGroups.forEach(function(g){ weekSet[g] = true; });
+    for (var k = 1; k <= n; k++){
+      var di = (lastIdx + k) % n;
+      var fresh = femaleDayGroups(di).some(function(g){ return !weekSet[g]; });
+      if (fresh) return di;
+    }
+    return (lastIdx + 1) % n;
+  }
+  function scheduledRec(){
+    var tp = PLANS[week][todayIdx];
+    return { kind: "fresh", dayIdx: todayIdx, label: tp.day + " · " + tp.muscle,
+             reason: "No sessions in the Logs yet, so the plan's scheduled day is the place to start." };
+  }
+  function buildRecommendation(lastGroups, lastLabel, lastDayIdx){
+    var hist = historyForGender();
+    var ws = weekStartDate(new Date());
+    var weekGroups = [];
+    hist.forEach(function(r){
+      if (parseKey(r.date) >= ws){
+        groupsOfRecord(r).forEach(function(g){ if (weekGroups.indexOf(g) < 0) weekGroups.push(g); });
+      }
+    });
+    if (profile.gender === "female"){
+      var di = recommendFemaleDay(lastGroups, weekGroups, lastDayIdx);
+      var fday = PLANS.female[di];
+      return { kind: "day", dayIdx: di, label: fday.day + " · " + fday.muscle,
+               reason: "You trained " + lastLabel + " last time. Next in your pattern: " + fday.muscle + "." };
+    }
+    var recGroups = recommendMaleGroups(lastGroups, weekGroups);
+    return { kind: "groups", groups: recGroups, label: recGroups.join(" & "),
+             reason: "You trained " + lastLabel + " last time. Next in line: " + recGroups.join(" & ") + "." };
+  }
+  function computeAutoRec(){
+    var hist = historyForGender();
+    var last = null, lastDate = null;
+    hist.forEach(function(r){
+      var d = parseKey(r.date);
+      if (!lastDate || d >= lastDate){ last = r; lastDate = d; }
+    });
+    if (!last) return scheduledRec();
+    var groups = groupsOfRecord(last);
+    var dayIdx = null;
+    if (last.plan === "female"){
+      PLANS.female.forEach(function(d, i){ if (d.short && d.short.toLowerCase() === last.day) dayIdx = i; });
+    }
+    return buildRecommendation(groups, labelOfRecord(last, groups), dayIdx);
+  }
+  /* Accepting the recommendation runs the existing machinery: his
+     groups go through the builder (which asks her treadmill
+     questions on her side via afterMuscles), her pattern day and
+     the fresh-start scheduled day start as plan days. */
+  function acceptRecommendation(){
+    var rec = pendingRec;
+    if (!rec) return;
+    if (rec.kind === "fresh"){ planStartFrom = "rec"; askTreadPlaceOrStart(rec.dayIdx); return; }
+    if (rec.kind === "day"){ planStartFrom = "rec"; askTreadPlaceOrStart(rec.dayIdx); return; }
+    buildMajor = rec.groups[0];
+    if (rec.groups.length > 1){ buildMode = "two"; buildPartner = rec.groups[1]; }
+    else { buildMode = "one"; buildPartner = null; }
+    afterMuscles();
+  }
+  function enterRecommend(){
+    pendingRec = null;
+    recManual = false;
+    flowStep = historyForGender().length ? "rec" : "lastq";
+    paintFlow();
+  }
+  /* ---------- The level suggestion (the one standing-answer exception) ---------- */
+  function levelSuggestionDue(){
+    var g = profile.gender;
+    if (levelFor(g) >= maxLevelFor(g)) return false;
+    var stamped = g === "female" ? profile.nudgeFemale : profile.nudgeMale;
+    var sd = parseKey(stamped);
+    if (sd){
+      var today = new Date();
+      var t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      if ((t0 - sd) / 86400000 < 14) return false;
+    }
+    var hist = historyForGender();
+    var now = new Date();
+    var t0b = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var recent = hist.filter(function(r){
+      var d = parseKey(r.date);
+      var age = (t0b - d) / 86400000;
+      return age >= 0 && age < 14;
+    });
+    if (recent.length < 6) return false;
+    var older = 0, newer = 0, pctSum = 0;
+    recent.forEach(function(r){
+      var age = (t0b - parseKey(r.date)) / 86400000;
+      if (age >= 7) older++; else newer++;
+      pctSum += (typeof r.pct === "number" ? r.pct : 0);
+    });
+    if (older < 2 || newer < 2) return false;
+    return (pctSum / recent.length) >= 75;
+  }
+  function stampLevelSuggestion(){
+    if (profile.gender === "female") profile.nudgeFemale = todayKey();
+    else profile.nudgeMale = todayKey();
+    saveProfile();
+  }
+  function applyLevelUp(){
+    if (profile.gender === "female"){
+      if (profile.level < 4){
+        profile.level += 1;
+        saveProfile();
+        PLANS.female = resolveFemale();
+      }
+    } else if (profile.levelMale !== 2){
+      profile.levelMale = 2;
+      saveProfile();
+      applyGoalToMalePlans();
+    }
+    paintProfileUI();
+    render();
+  }
+  /* Where a settled phone (nickname and goal in place) starts its
+     session: the earned level suggestion first if one is due, then
+     a session already in progress, then the history-based
+     recommendation — or the one-time last-session question when the
+     Logs are still empty for this plan. */
+  function sessionStartStep(){
+    if (levelSuggestionDue()) return "levelup";
+    if (customResumable() || planInProgress()) return "path";
+    return historyForGender().length ? "rec" : "lastq";
   }
 
   /* ---------- Follow-the-flow setup screens ---------- */
@@ -2654,58 +3235,114 @@
     var groups = planGroups();
     if (flowStep === "plan"){
       q("Who's training on this phone?");
-      sub("Remembered on this phone — each person keeps their own plan, sessions and logs.");
+      sub("Your plan, your Logs.");
       var w1 = choices();
       choice(w1, "Male", "Four days a week · Mon · Wed · Fri · Sat", profile.gender === "male" ? "This phone's plan" : "", function(){ chooseGender("male"); }, profile.gender === "male");
       choice(w1, "Female", "Four days a week · Gym or Home, four levels", profile.gender === "female" ? "This phone's plan" : "", function(){ chooseGender("female"); }, profile.gender === "female");
     } else if (flowStep === "goal"){
       q("What's your goal?");
-      sub("Asked once for this plan — every exercise's sets and reps follow it. You can change it any time in Settings.");
+      sub("Sets & reps follow your goal.");
       var wg = choices();
       ["lean", "build", "shred", "fit"].forEach(function(id){
         choice(wg, GOAL_INFO[id].label, GOAL_INFO[id].flowSub, goalFor(profile.gender) === id ? "Your goal" : "", function(){
           storeGoal(profile.gender, id);
-          flowStep = "path";
+          flowStep = sessionStartStep();
           paintFlow();
         }, goalFor(profile.gender) === id);
       });
     } else if (flowStep === "path"){
+      /* Shown only when a session is already in progress today:
+         resuming is offered first, and starting over hands off to
+         the history-based recommendation — the scheduled day is no
+         longer the opening question. */
       q("What are you training today?");
       var w2 = choices();
       var tp = PLANS[week][todayIdx];
-      var resuming = false;
       if (customResumable()){
-        resuming = true;
         var dn = 0;
         customDay.exercises.forEach(function(ex, ei){ if (isExDone("custom", 0, customDay, ei)) dn++; });
-        choice(w2, customDay.muscle, dn + " of " + customDay.exercises.length + " exercises done — pick up where you left off", "Custom session in progress", function(){ resumeCustom(); }, true);
+        choice(w2, customDay.muscle, dn + " of " + customDay.exercises.length + " exercises done", "Custom session in progress", function(){ resumeCustom(); }, true);
       } else if (planInProgress()){
-        resuming = true;
-        choice(w2, tp.day + " · " + tp.muscle, doneSets(week, todayIdx) + " of " + totalSets(tp) + " sets done — pick up where you left off", "In progress", function(){ startPlanDay(todayIdx); }, true);
+        choice(w2, tp.day + " · " + tp.muscle, doneSets(week, todayIdx) + " of " + totalSets(tp) + " sets done", "In progress", function(){ startPlanDay(todayIdx); }, true);
       }
-      choice(w2, isToday ? "Today's scheduled session" : "Next scheduled session", tp.day + " · " + tp.muscle, "Suggested", function(){ askTreadPlaceOrStart(todayIdx); }, !resuming);
-      choice(w2, "Build My Own", "Your muscles, your day — assembled on the spot from this plan's exercises", "", function(){ buildMode = ""; buildMajor = null; buildPartner = null; flowStep = "mode"; paintFlow(); }, false);
+      choice(w2, "Start a new session instead", "From your Logs", "", function(){ enterRecommend(); }, false);
       var quiet = document.createElement("button");
       quiet.type = "button";
       quiet.className = "link-btn flow-quiet";
       quiet.textContent = "Train a different day instead";
-      quiet.addEventListener("click", function(){ flowStep = "day"; paintFlow(); });
+      quiet.addEventListener("click", function(){ dayFrom = "path"; flowStep = "day"; paintFlow(); });
       flowBodyEl.appendChild(quiet);
+    } else if (flowStep === "levelup"){
+      /* The one suggestion the app may make about a standing
+         choice, earned by the logs and shown at most once a
+         fortnight. Being shown is what starts the fortnight — the
+         stamp lands whichever way she or he answers, and closing
+         the app unanswered does not bring it back tomorrow. */
+      if (appMode === "setup") stampLevelSuggestion();
+      levelupShown = true;
+      var gNow = profile.gender;
+      var curLvl = levelFor(gNow);
+      q("Time to level up?");
+      sub("Two strong weeks in your Logs.");
+      var wl = choices();
+      choice(wl, gNow === "female" ? "Yes — Level " + (curLvl + 1) : "Yes — Intermediate", "", "", function(){
+        applyLevelUp();
+        flowStep = sessionStartStep();
+        paintFlow();
+      }, true);
+      choice(wl, "Not yet", "", "", function(){
+        flowStep = sessionStartStep();
+        paintFlow();
+      }, false);
+    } else if (flowStep === "lastq"){
+      q("What did you train in your last session?");
+      sub("Asked once only.");
+      chips(groups, function(id){
+        pendingRec = buildRecommendation([id], id);
+        recManual = true;
+        flowStep = "rec";
+        paintFlow();
+      });
+      var wq = choices();
+      choice(wq, "Nothing — fresh start", "", "", function(){
+        pendingRec = scheduledRec();
+        recManual = true;
+        flowStep = "rec";
+        paintFlow();
+      }, false);
+    } else if (flowStep === "rec"){
+      if (!recManual || !pendingRec) pendingRec = computeAutoRec();
+      var rec = pendingRec;
+      q(rec.reason);
+      sub("Train this?");
+      var wr = choices();
+      choice(wr, "Train " + rec.label, "", "Recommended", function(){ acceptRecommendation(); }, true);
+      choice(wr, "Something different", "", "", function(){
+        buildMode = ""; buildMajor = null; buildPartner = null;
+        modeFrom = "rec";
+        flowStep = "mode";
+        paintFlow();
+      }, false);
+      var quiet2 = document.createElement("button");
+      quiet2.type = "button";
+      quiet2.className = "link-btn flow-quiet";
+      quiet2.textContent = "Train a different day instead";
+      quiet2.addEventListener("click", function(){ dayFrom = "rec"; flowStep = "day"; paintFlow(); });
+      flowBodyEl.appendChild(quiet2);
     } else if (flowStep === "day"){
       q("Which day?");
       var w3 = choices();
       PLANS[week].forEach(function(day, i){
-        choice(w3, day.day + " · " + day.muscle, day.exercises.length + " exercises · " + totalSets(day) + " sets", i === todayIdx ? "Suggested" : "", function(){ askTreadPlaceOrStart(i); }, i === todayIdx);
+        choice(w3, day.day + " · " + day.muscle, day.exercises.length + " exercises · " + totalSets(day) + " sets", i === todayIdx ? "Suggested" : "", function(){ planStartFrom = "day"; askTreadPlaceOrStart(i); }, i === todayIdx);
       });
     } else if (flowStep === "mode"){
       q("Single muscle or multiple?");
       var w4 = choices();
-      choice(w4, "One muscle", "A focused session on a single group", "", function(){ buildMode = "one"; flowStep = "major"; paintFlow(); }, false);
-      choice(w4, "Two muscles", "A major muscle plus its best partner", "", function(){ buildMode = "two"; flowStep = "major"; paintFlow(); }, false);
-      choice(w4, "Full body", "Every major group, big muscles first", "", function(){ buildMode = "full"; afterMuscles(); }, false);
+      choice(w4, "One muscle", "", "", function(){ buildMode = "one"; flowStep = "major"; paintFlow(); }, false);
+      choice(w4, "Two muscles", "", "", function(){ buildMode = "two"; flowStep = "major"; paintFlow(); }, false);
+      choice(w4, "Full body", "", "", function(){ buildMode = "full"; afterMuscles(); }, false);
     } else if (flowStep === "major"){
       q(buildMode === "one" ? "Which muscle group?" : "First, the major muscle");
-      if (buildMode === "two") sub("The big one — its best partner comes next.");
       chips(groups, function(id){
         buildMajor = id;
         if (buildMode === "one") afterMuscles();
@@ -2714,7 +3351,6 @@
     } else if (flowStep === "partner"){
       var pair = (PAIRINGS[profile.gender] || {})[buildMajor] || {};
       q(buildMajor + " — pick its partner");
-      sub("The suggested pairing is highlighted. Any other group works too.");
       var ordered = [];
       groups.forEach(function(g){ if (g.id === pair.s) ordered.push(g); });
       groups.forEach(function(g){ if (g.id === pair.a) ordered.push(g); });
@@ -2722,31 +3358,44 @@
       chips(ordered, function(id){ buildPartner = id; afterMuscles(); }, pair.s, pair.a);
     } else if (flowStep === "treadPlace"){
       q("Treadmill first, or at the end?");
-      sub("Her treadmill can open the session as the warm-up, or close it as the finisher.");
       var w8 = choices();
-      choice(w8, "Treadmill first", "Warm-up walk, then stretching, then the exercises", "", function(){ femaleTreadPlace = "first"; saveProgress(); treadPlaceGo(); }, femaleTreadPlace === "first");
-      choice(w8, "Stretching first", "Stretching and exercises first — the treadmill finishes the session", "", function(){ femaleTreadPlace = "end"; saveProgress(); treadPlaceGo(); }, femaleTreadPlace !== "first");
+      choice(w8, "Treadmill first", "", "", function(){ femaleTreadPlace = "first"; saveProgress(); treadPlaceGo(); }, femaleTreadPlace === "first");
+      choice(w8, "Stretching first", "", "", function(){ femaleTreadPlace = "end"; saveProgress(); treadPlaceGo(); }, femaleTreadPlace !== "first");
     } else if (flowStep === "tread"){
       q("Do you have a treadmill?");
-      sub("Asked once — your answer is remembered as her standing choice, and you can change it any time in Settings.");
       var w6 = choices();
-      choice(w6, "Yes", "The treadmill finisher closes the session", "", function(){ buildTreadmill = true; answerTreadmill("yes"); treadPlaceNext = "custom"; flowStep = "treadPlace"; paintFlow(); }, false);
-      choice(w6, "No", "No finisher — the session ends with the last exercise", "", function(){ buildTreadmill = false; answerTreadmill("no"); finishBuild(); }, false);
+      choice(w6, "Yes", "", "", function(){ buildTreadmill = true; answerTreadmill("yes"); treadPlaceNext = "custom"; flowStep = "treadPlace"; paintFlow(); }, false);
+      choice(w6, "No", "", "", function(){ buildTreadmill = false; answerTreadmill("no"); finishBuild(); }, false);
+    }
+    paintFlowBar();
+    /* Strict steps: every question screen lands at its own top,
+       instantly — the previous question never peeks into this one. */
+    if (appMode === "setup" && flowViewEl){
+      var fy = flowViewEl.getBoundingClientRect().top + window.pageYOffset - 64;
+      window.scrollTo({ top: Math.max(0, fy), behavior: "auto" });
     }
   }
   function chooseGender(g){
-    flowStep = goalFor(g) ? "path" : "goal";
     if (profile.gender !== g) setGender(g);
-    else { applyChrome(); paintFlow(); }
+    /* The start step depends on the incoming plan's own logs and
+       level, so it is worked out only after the gender is set. */
+    resetRecState();
+    flowStep = goalFor(g) ? sessionStartStep() : "goal";
+    applyChrome();
+    paintFlow();
   }
   function flowBack(){
+    var entryBack = levelupShown ? "levelup" : (goalFor(profile.gender) ? "plan" : "goal");
     if (flowStep === "goal") flowStep = "plan";
-    else if (flowStep === "path") flowStep = goalFor(profile.gender) ? "plan" : "goal";
-    else if (flowStep === "day" || flowStep === "mode") flowStep = "path";
+    else if (flowStep === "levelup") flowStep = goalFor(profile.gender) ? "plan" : "goal";
+    else if (flowStep === "path" || flowStep === "lastq") flowStep = entryBack;
+    else if (flowStep === "rec") flowStep = recManual ? "lastq" : entryBack;
+    else if (flowStep === "day") flowStep = dayFrom;
+    else if (flowStep === "mode") flowStep = modeFrom;
     else if (flowStep === "major") flowStep = "mode";
     else if (flowStep === "partner") flowStep = "major";
     else if (flowStep === "tread") flowStep = buildMode === "full" ? "mode" : (buildMode === "one" ? "major" : "partner");
-    else if (flowStep === "treadPlace") flowStep = treadPlaceNext === "custom" ? (buildMode === "full" ? "mode" : (buildMode === "one" ? "major" : "partner")) : "path";
+    else if (flowStep === "treadPlace") flowStep = treadPlaceNext === "custom" ? (buildMode === "full" ? "mode" : (buildMode === "one" ? "major" : "partner")) : planStartFrom;
     paintFlow();
   }
   /* One screen at a time: setup shows only the flow card; the main
@@ -2767,14 +3416,18 @@
     var prof = document.getElementById("settingsPanel");
     if (prof) prof.style.display = showSettings ? "" : "none";
     if (femalePanel) femalePanel.hidden = profile.gender !== "female";
+    if (malePanel) malePanel.hidden = profile.gender === "female";
     if (weekSwitchSection) weekSwitchSection.style.display = (showSettings && profile.gender !== "female") ? "" : "none";
     var eb = document.getElementById("settingsEntryBtn");
     if (eb) eb.setAttribute("aria-expanded", showSettings ? "true" : "false");
     var sb = document.getElementById("settingsBtn");
     if (sb) sb.setAttribute("aria-expanded", showSettings ? "true" : "false");
+    paintStepBar();
   }
   function toggleSettings(){
     settingsOpen = !settingsOpen;
+    /* Settings always opens on the lean list, never mid-editor. */
+    closeSettingEditor();
     /* Repaint on open so the panel always shows the current goal,
        plan and standing choices — including anything picked in the
        setup flow since the panel was last open. */
@@ -2783,6 +3436,33 @@
       var sp = document.getElementById("settingsPanel");
       if (sp) sp.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+  }
+
+  /* ---------- Settings: one choice at a time ----------
+     The list shows every standing choice as a label/value row.
+     Tapping a row swaps the list for ONLY that choice's editor;
+     picking a value applies it and closes straight back to the
+     list, as does the Back link. Nothing else is ever expanded. */
+  var SET_EDIT_TITLES = { plan: "Plan", name: "Name", goal: "Goal", tier: "Level", week: "Week", place: "Training at", treadmill: "Treadmill", level: "Level" };
+  function openSettingEditor(name){
+    var list = document.getElementById("settingsList");
+    var ed = document.getElementById("settingsEditor");
+    if (!list || !ed) return;
+    list.hidden = true;
+    ed.hidden = false;
+    var title = document.getElementById("settingsEditTitle");
+    if (title) title.textContent = SET_EDIT_TITLES[name] || "Settings";
+    Array.prototype.forEach.call(ed.querySelectorAll(".set-block"), function(b){
+      b.hidden = b.getAttribute("data-block") !== name;
+    });
+    var sp = document.getElementById("settingsPanel");
+    if (sp) sp.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function closeSettingEditor(){
+    var list = document.getElementById("settingsList");
+    var ed = document.getElementById("settingsEditor");
+    if (list) list.hidden = false;
+    if (ed) ed.hidden = true;
   }
 
   function render(){
@@ -2817,6 +3497,7 @@
     var doneSteps = 0;
     steps.forEach(function(st){ if (isStepDone(key, di, day, st)) doneSteps++; });
     var allDone = firstUndoneStep(key, di, day, steps, 0) === -1;
+    paintStepBar(total, doneSteps, allDone ? -1 : cur);
     if (allDone){
       var comp = document.createElement("article");
       comp.className = "card train-now";
@@ -2826,7 +3507,7 @@
       ch.textContent = "Session complete";
       compBody.appendChild(ch);
       var cp = document.createElement("p");
-      cp.textContent = "Every exercise of " + day.muscle + " is done — " + totalSets(day) + " sets in the bank for today. Review it before you finish, or just leave it: it banks into Logs at midnight either way.";
+      cp.textContent = "All " + totalSets(day) + " sets done — already in your Logs.";
       compBody.appendChild(cp);
       var cbtn = document.createElement("button");
       cbtn.type = "button";
@@ -2836,23 +3517,12 @@
       compBody.appendChild(cbtn);
       /* One optional superset finisher, offered once, here at the
          end of the session: an antagonist pair from the library.
-         Starting it adds its two exercises to the session; leaving
+         Starting it adds the pair as one combined step; leaving
          it records nothing. */
       if (!supState[key + "|" + di]){
         var pair0 = supersetPair(key, di, day, !!isFemale);
         if (pair0){
-          var offer = document.createElement("div");
-          offer.className = "superset-offer";
-          offer.innerHTML = '<span class="so-tag">Optional · Not part of the plan</span><span class="so-title"></span><p class="so-text"></p>';
-          offer.querySelector(".so-title").textContent = "Superset finisher: " + pair0[0].name + " + " + pair0[1].name;
-          offer.querySelector(".so-text").textContent = "Still have energy? One optional round of lifting: these two work opposite muscles, so you can run them back to back, one set of each. Start it only if you want it — skip it and the session finishes as normal, with nothing extra recorded.";
-          var soBtn = document.createElement("button");
-          soBtn.type = "button";
-          soBtn.className = "primary-btn so-btn";
-          soBtn.textContent = "Start the superset";
-          soBtn.addEventListener("click", function(){ startSuperset(key, di, day, !!isFemale); });
-          offer.appendChild(soBtn);
-          compBody.appendChild(offer);
+          compBody.appendChild(supersetOfferEl(pair0, function(){ startSuperset(key, di, day, !!isFemale); }));
         }
       }
       comp.appendChild(compBody);
@@ -2867,7 +3537,25 @@
         card.appendChild(pickerCardEl(key, di, day, step, cur, total, doneSteps, steps, !!isFemale));
         cardsEl.appendChild(card);
       } else {
-      if (ex.img){
+      if (ex.supersetPair){
+        var pairMedia = document.createElement("div");
+        pairMedia.className = "so-pics pair-media";
+        ex.supersetPair.forEach(function(px){
+          var fig = document.createElement("figure");
+          fig.className = "so-pic";
+          if (px.img){
+            var pim = document.createElement("img");
+            pim.src = imgSrc(px.img);
+            pim.alt = "Photo of " + px.name + " being performed";
+            fig.appendChild(pim);
+          }
+          var cap = document.createElement("figcaption");
+          cap.textContent = px.name;
+          fig.appendChild(cap);
+          pairMedia.appendChild(fig);
+        });
+        card.appendChild(pairMedia);
+      } else if (ex.img){
         var media = document.createElement("div");
         media.className = "ex-media";
         var im = document.createElement("img");
@@ -2885,6 +3573,7 @@
       }
       var body = document.createElement("div");
       body.className = "train-body";
+      body.appendChild(stepBackBtnEl(cur));
       var kicker = document.createElement("div");
       kicker.className = "train-kicker";
       var kspan = document.createElement("span");
@@ -2911,34 +3600,18 @@
       spec.className = "train-spec";
       spec.textContent = ex.spec ? ex.spec : setsSummary(ex);
       body.appendChild(spec);
-      /* Plain-text coaching hints, no timers: how close to push,
-         and how long to rest before the next set — the rest stated
-         as an instruction, big lifts versus isolation. */
-      if (step.kind === "exercise" && !ex.unit){
+      /* Plain-text coaching hints, cut to the bone: effort and
+         rest, in a few words each. No timers. */
+      if (step.kind === "exercise" && !ex.unit && !ex.superset){
         var hint1 = document.createElement("p");
         hint1.className = "train-hint";
-        hint1.textContent = "Effort: stop 1 to 3 reps before failure on most sets; save true failure for the last set of a small isolation exercise.";
+        hint1.textContent = "Effort: 1–3 reps in reserve.";
         body.appendChild(hint1);
         var hint2 = document.createElement("p");
         hint2.className = "train-hint";
-        hint2.textContent = COMPOUNDS[ex.name]
-          ? "Rest: take about 2 to 3 minutes of break before the next set."
-          : "Rest: take about 60 to 90 seconds of break before the next set.";
+        hint2.textContent = COMPOUNDS[ex.name] ? "Rest: 2–3 minutes." : "Rest: 60–90 seconds.";
         body.appendChild(hint2);
       }
-      var dots = document.createElement("div");
-      dots.className = "train-dots";
-      dots.setAttribute("aria-label", doneSteps + " of " + total + " exercises done");
-      steps.forEach(function(st, i){
-        var d = document.createElement("span");
-        d.className = "train-dot" + (isStepDone(key, di, day, st) ? " done" : (i === cur ? " now" : ""));
-        dots.appendChild(d);
-      });
-      var dl = document.createElement("span");
-      dl.className = "train-dots-label";
-      dl.textContent = doneSteps + " of " + total + " exercises done";
-      dots.appendChild(dl);
-      body.appendChild(dots);
       var nxIdx = firstUndoneStep(key, di, day, steps, cur + 1);
       var nextBtn = document.createElement("button");
       nextBtn.type = "button";
@@ -2952,7 +3625,17 @@
         nextBtn.querySelector(".tn-sub").textContent = "Next: " + (nxPicker0 ? "Choose your " + slotGroupId(nxStep0.ex, !!isFemale) + " exercise" : nxStep0.ex.name);
       }
       nextBtn.addEventListener("click", onNext);
+      /* Near the end, one short motivational line — large and
+         bold, readable at a glance across the gym. */
+      var remainSteps = total - doneSteps;
+      if (doneSteps > 0 && remainSteps <= 2){
+        var cheer = document.createElement("p");
+        cheer.className = "train-cheer";
+        cheer.textContent = remainSteps === 1 ? "One more to go" : "Almost there";
+        body.appendChild(cheer);
+      }
       body.appendChild(nextBtn);
+      if (doneSteps > 0) body.appendChild(endSessionBtnEl());
       card.appendChild(body);
       cardsEl.appendChild(card);
       if (nxIdx >= 0){
@@ -2973,7 +3656,7 @@
         umain.className = "tu-main";
         umain.innerHTML = '<span class="tu-kicker">Up next</span><span class="tu-name"></span><span class="tu-meta"></span>';
         umain.querySelector(".tu-name").textContent = nxPicker ? "Your pick: " + slotGroupId(nx, !!isFemale) : nx.name;
-        umain.querySelector(".tu-meta").textContent = nxPicker ? "Choose from " + slotChoices(key, di, day, steps[nxIdx], !!isFemale).length + " exercises when you get there" : (nx.spec ? nx.spec : setsSummary(nx));
+        umain.querySelector(".tu-meta").textContent = nxPicker ? slotChoices(key, di, day, steps[nxIdx], !!isFemale).length + " exercises to pick from" : (nx.spec ? nx.spec : setsSummary(nx));
         up.appendChild(umain);
         var chev = document.createElement("span");
         chev.className = "tu-chev";
@@ -2998,7 +3681,7 @@
     listBody.hidden = true;
     var note = document.createElement("p");
     note.className = "train-list-note";
-    note.textContent = "Every exercise is your pick from 4 to 6 options when you reach it, so a busy machine never stalls you. Tap any exercise to jump to it and do it out of order — nothing counts until you tap Next on the exercise you finished.";
+    note.textContent = "Tap any exercise to jump to it.";
     listBody.appendChild(note);
     steps.forEach(function(st, i){
       var ex2 = st.ex;
@@ -3015,7 +3698,7 @@
         : (ex2.spec || ex2.group || "");
       row.querySelector(".tr-state").textContent = done2 ? "Done" : (i === cur && !allDone ? (rowPicker ? "Pick" : "Now") : "");
       row.addEventListener("click", function(){
-        if (i === cur){ scrollToDayStart(); return; }
+        if (i === cur){ scrollToStep(); return; }
         var stepsNow = sessionSteps(key, di, day);
         var curNow = curIndex(key, di, { exercises: stepsNow });
         var curPicker = isPickerStep(stepsNow[curNow]) && !slotResolved(key, di, day, stepsNow[curNow]);
@@ -3235,7 +3918,7 @@
         reviewPanel.hidden = true;
         compareBtn.setAttribute("aria-expanded", "false");
         compareBtn.textContent = "Compare the two weeks";
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        closeSettingEditor();
       });
       actions.appendChild(b);
     });
@@ -3256,6 +3939,8 @@
   var viewWorkoutBtn = document.getElementById("viewWorkoutBtn");
   var viewLogsBtn = document.getElementById("viewLogsBtn");
   var femalePanel = document.getElementById("femaleSettings");
+  var malePanel = document.getElementById("maleSettings");
+  var maleTierBtns = [document.getElementById("maleTier1Btn"), document.getElementById("maleTier2Btn")];
   var weekSwitchSection = document.getElementById("weekSwitchSection");
   var heroDaysChip = document.getElementById("heroDaysChip");
   var nickNameEl = document.getElementById("nickName");
@@ -3268,19 +3953,11 @@
   var goalBuildBtn = document.getElementById("goalBuildBtn");
   var goalShredBtn = document.getElementById("goalShredBtn");
   var goalFitBtn = document.getElementById("goalFitBtn");
-  var goalDescEl = document.getElementById("goalDesc");
   var placeGymBtn = document.getElementById("placeGymBtn");
   var placeHomeBtn = document.getElementById("placeHomeBtn");
   var levelBtns = [document.getElementById("level1Btn"), document.getElementById("level2Btn"), document.getElementById("level3Btn"), document.getElementById("level4Btn")];
   var treadYesBtn = document.getElementById("treadYesBtn");
   var treadNoBtn = document.getElementById("treadNoBtn");
-  var levelDescEl = document.getElementById("levelDesc");
-  var LEVEL_DESCS = {
-    1: "<strong>Level 1 · Foundation — the first week or two.</strong> Form first, light and kind: machines, walls and supported moves while each movement becomes familiar. Starting slow is the point.",
-    2: "<strong>Level 2 · Building — around weeks 2 to 3.</strong> Free weights and harder variations swap in — goblet squats instead of bodyweight, presses instead of the wall — as the form starts to feel like hers.",
-    3: "<strong>Level 3 · Progressing — around weeks 3 to 4.</strong> The toughest version of every move: barbell work, single-leg work and incline treadmill intervals, with firmer reps to match.",
-    4: "<strong>Level 4 · Confident — week 4 and beyond.</strong> The top step: the same strong moves as Progressing with extra reps on every set and a longer treadmill push — and a little more load wherever she can add it."
-  };
   var currentView = "workout";
 
   function paintProfileUI(){
@@ -3296,16 +3973,34 @@
     levelBtns.forEach(function(b, i){
       if (b) b.setAttribute("aria-pressed", profile.level === i + 1 ? "true" : "false");
     });
-    levelDescEl.innerHTML = LEVEL_DESCS[profile.level] || LEVEL_DESCS[1];
+    maleTierBtns.forEach(function(b, i){
+      if (b) b.setAttribute("aria-pressed", levelFor("male") === i + 1 ? "true" : "false");
+    });
     if (treadYesBtn) treadYesBtn.setAttribute("aria-pressed", profile.treadmill === "no" ? "false" : "true");
     if (treadNoBtn) treadNoBtn.setAttribute("aria-pressed", profile.treadmill === "no" ? "true" : "false");
     var curGoal = goalFor(profile.gender);
     if (goalLeanBtn) goalLeanBtn.setAttribute("aria-pressed", curGoal === "lean" ? "true" : "false");
     if (goalBuildBtn) goalBuildBtn.setAttribute("aria-pressed", curGoal === "build" ? "true" : "false");
+    if (goalShredBtn) goalShredBtn.setAttribute("aria-pressed", curGoal === "shred" ? "true" : "false");
     if (goalFitBtn) goalFitBtn.setAttribute("aria-pressed", curGoal === "fit" ? "true" : "false");
-    if (goalDescEl) goalDescEl.textContent = curGoal
-      ? GOAL_INFO[curGoal].desc + " Every exercise below follows it."
-      : "No goal picked yet — sessions run on Stay Fit (3 sets of 10–12 reps) until you pick one here in Settings or in the setup flow.";
+    /* The lean Settings list: each row shows just its current
+       value, and only the rows for this plan show at all. */
+    var isF = profile.gender === "female";
+    function setVal(id, txt){ var e = document.getElementById(id); if (e) e.textContent = txt; }
+    function setRow(id, show){ var e = document.getElementById(id); if (e) e.style.display = show ? "" : "none"; }
+    setVal("setValPlan", isF ? "Female" : "Male");
+    setVal("setValName", profile.nickname || "Not set");
+    setVal("setValGoal", curGoal ? GOAL_INFO[curGoal].label : "Not set");
+    setVal("setValTier", levelFor("male") === 1 ? "Beginner" : "Intermediate");
+    setVal("setValWeek", profile.maleWeek === "alt" ? "Alternative" : "Main");
+    setVal("setValPlace", profile.place === "home" ? "Home" : "Gym");
+    setVal("setValTread", profile.treadmill === "no" ? "No" : "Yes");
+    setVal("setValLevel", profile.level + " · " + ["Foundation", "Building", "Progressing", "Confident"][profile.level - 1]);
+    setRow("setRowTier", !isF);
+    setRow("setRowWeek", !isF);
+    setRow("setRowPlace", isF);
+    setRow("setRowTread", isF);
+    setRow("setRowLevel", isF);
     nickNameEl.textContent = profile.nickname || "not set yet";
     nickAvatarEl.textContent = profile.nickname ? profile.nickname.charAt(0) : "?";
     logsNickEl.textContent = profile.nickname || "This phone";
@@ -3349,6 +4044,14 @@
     paintProfileUI();
     render();
   }
+  function setMaleTier(t){
+    if (levelFor("male") === t){ paintProfileUI(); return; }
+    profile.levelMale = t;
+    saveProfile();
+    applyGoalToMalePlans();
+    paintProfileUI();
+    render();
+  }
   function setTreadmill(v){
     if (profile.treadmill === v){ paintProfileUI(); return; }
     profile.treadmill = v;
@@ -3375,15 +4078,21 @@
   levelBtns.forEach(function(b, i){
     if (b) b.addEventListener("click", function(){ setLevel(i + 1); });
   });
+  maleTierBtns.forEach(function(b, i){
+    if (b) b.addEventListener("click", function(){ setMaleTier(i + 1); });
+  });
   if (treadYesBtn) treadYesBtn.addEventListener("click", function(){ setTreadmill("yes"); });
   if (treadNoBtn) treadNoBtn.addEventListener("click", function(){ setTreadmill("no"); });
   document.getElementById("finishBtn").addEventListener("click", openFinish);
   document.getElementById("finishSaveBtn").addEventListener("click", saveFinish);
+  document.getElementById("celebrateBtn").addEventListener("click", hideCelebration);
+  if (celebrateOverlay) celebrateOverlay.addEventListener("click", function(ev){ if (ev.target === celebrateOverlay) hideCelebration(); });
   document.getElementById("finishCancelBtn").addEventListener("click", closeFinish);
   if (flowBackBtn) flowBackBtn.addEventListener("click", flowBack);
   document.getElementById("changeSessionBtn").addEventListener("click", function(){
     appMode = "setup";
-    flowStep = goalFor(profile.gender) ? "path" : "goal";
+    resetRecState();
+    flowStep = goalFor(profile.gender) ? sessionStartStep() : "goal";
     settingsOpen = false;
     applyChrome();
     paintFlow();
@@ -3394,8 +4103,22 @@
   document.getElementById("settingsEntryBtn").addEventListener("click", toggleSettings);
   document.getElementById("settingsDoneBtn").addEventListener("click", function(){
     settingsOpen = false;
+    closeSettingEditor();
     applyChrome();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  /* Lean Settings wiring: a row opens only its own editor; the
+     Back link returns to the list; picking any value in an editor
+     applies it (the button's own handler runs first) and closes
+     straight back to the list. */
+  Array.prototype.forEach.call(document.querySelectorAll(".set-row"), function(row){
+    row.addEventListener("click", function(){ openSettingEditor(row.getAttribute("data-editor")); });
+  });
+  document.getElementById("settingsBackBtn").addEventListener("click", closeSettingEditor);
+  document.getElementById("settingsEditor").addEventListener("click", function(ev){
+    var t = ev.target;
+    while (t && t !== this && !(t.classList && t.classList.contains("seg-btn"))) t = t.parentNode;
+    if (t && t !== this) closeSettingEditor();
   });
 
   /* ---------- Workout / Logs view switching ---------- */
@@ -3497,7 +4220,7 @@
     if (!records.length){
       var p = document.createElement("p");
       p.className = "logs-empty";
-      p.textContent = "Your chart appears here once sessions start banking at midnight.";
+      p.textContent = "Your chart appears here once you finish an exercise.";
       box.appendChild(p);
       return;
     }
@@ -3559,7 +4282,6 @@
     document.getElementById("statStreak").textContent = dayStreak(records);
     document.getElementById("statStages").textContent = stagesReached + " of 5";
     buildChart(records);
-    renderPhotos();
     document.getElementById("logsEmpty").style.display = records.length ? "none" : "";
     var list = document.getElementById("logList");
     list.innerHTML = "";
@@ -3610,144 +4332,6 @@
     });
   }
 
-  /* ---------- Progress photos (Logs page, this phone only) ----------
-     Photos live in IndexedDB on this device — never uploaded, never
-     in localStorage (photos need the room). Each photo is gently
-     resized before it is stored so camera shots do not eat the
-     phone's storage, keeps the date it was added, and shows in the
-     Logs as a dated timeline under the Journey. Any photo can be
-     deleted from the same place. */
-  var PHOTO_DB = "ghumanz-progress-photos-v1";
-  var photoUrls = [];
-  function idbOpen(){
-    return new Promise(function(resolve, reject){
-      if (!("indexedDB" in window)){ reject(new Error("IndexedDB unavailable")); return; }
-      var req = indexedDB.open(PHOTO_DB, 1);
-      req.onupgradeneeded = function(){
-        var db = req.result;
-        if (!db.objectStoreNames.contains("photos")) db.createObjectStore("photos", { keyPath: "id", autoIncrement: true });
-      };
-      req.onsuccess = function(){ resolve(req.result); };
-      req.onerror = function(){ reject(req.error); };
-    });
-  }
-  function idbGetAll(){
-    return idbOpen().then(function(db){
-      return new Promise(function(resolve, reject){
-        var req = db.transaction("photos", "readonly").objectStore("photos").getAll();
-        req.onsuccess = function(){ resolve(req.result || []); };
-        req.onerror = function(){ reject(req.error); };
-      });
-    });
-  }
-  function idbAddPhoto(entry){
-    return idbOpen().then(function(db){
-      return new Promise(function(resolve, reject){
-        var tx = db.transaction("photos", "readwrite");
-        tx.objectStore("photos").add(entry);
-        tx.oncomplete = function(){ resolve(); };
-        tx.onerror = function(){ reject(tx.error); };
-      });
-    });
-  }
-  function idbDeletePhoto(id){
-    return idbOpen().then(function(db){
-      return new Promise(function(resolve, reject){
-        var tx = db.transaction("photos", "readwrite");
-        tx.objectStore("photos").delete(id);
-        tx.oncomplete = function(){ resolve(); };
-        tx.onerror = function(){ reject(tx.error); };
-      });
-    });
-  }
-  function setPhotoStatus(msg){
-    var el = document.getElementById("photoStatus");
-    if (el) el.textContent = msg;
-  }
-  function renderPhotos(){
-    var grid = document.getElementById("photoGrid");
-    var empty = document.getElementById("photosEmpty");
-    if (!grid || !empty) return;
-    photoUrls.forEach(function(u){ URL.revokeObjectURL(u); });
-    photoUrls = [];
-    idbGetAll().then(function(items){
-      items.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
-      grid.innerHTML = "";
-      empty.style.display = items.length ? "none" : "";
-      empty.textContent = "No progress photos yet — your first one starts the timeline.";
-      items.forEach(function(it){
-        if (!it.blob) return;
-        var url = URL.createObjectURL(it.blob);
-        photoUrls.push(url);
-        var sd = splitDate(it.date);
-        var item = document.createElement("div");
-        item.className = "photo-item";
-        var img = document.createElement("img");
-        img.src = url;
-        img.alt = "Progress photo, " + (sd ? sd.label : (it.date || ""));
-        img.loading = "lazy";
-        item.appendChild(img);
-        var meta = document.createElement("div");
-        meta.className = "photo-meta";
-        var dspan = document.createElement("span");
-        dspan.className = "photo-date";
-        dspan.textContent = sd ? sd.label : (it.date || "");
-        meta.appendChild(dspan);
-        var del = document.createElement("button");
-        del.type = "button";
-        del.className = "photo-del";
-        del.textContent = "Delete";
-        del.setAttribute("aria-label", "Delete progress photo from " + dspan.textContent);
-        del.addEventListener("click", function(){
-          idbDeletePhoto(it.id).then(function(){
-            setPhotoStatus("Photo deleted.");
-            renderPhotos();
-          }).catch(function(){ setPhotoStatus("That photo could not be deleted."); });
-        });
-        meta.appendChild(del);
-        item.appendChild(meta);
-        grid.appendChild(item);
-      });
-    }).catch(function(){
-      empty.style.display = "";
-      empty.textContent = "Progress photos are not available in this browser, so this phone cannot keep them.";
-    });
-  }
-  document.getElementById("photoInput").addEventListener("change", function(ev){
-    var file = ev.target.files && ev.target.files[0];
-    ev.target.value = "";
-    if (!file) return;
-    if (!/^image\//.test(file.type || "")){ setPhotoStatus("That file is not a photo."); return; }
-    setPhotoStatus("Adding your photo…");
-    var url = URL.createObjectURL(file);
-    var img = new Image();
-    img.onload = function(){
-      URL.revokeObjectURL(url);
-      var nw = img.naturalWidth || 1, nh = img.naturalHeight || 1;
-      var scale = Math.min(1, 1200 / Math.max(nw, nh));
-      var canvas = document.createElement("canvas");
-      canvas.width = Math.max(1, Math.round(nw * scale));
-      canvas.height = Math.max(1, Math.round(nh * scale));
-      var ctx = canvas.getContext("2d");
-      if (!ctx){ setPhotoStatus("That photo could not be added."); return; }
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      function store(blob){
-        if (!blob){ setPhotoStatus("That photo could not be added."); return; }
-        idbAddPhoto({ blob: blob, date: dateKeyOf(new Date()), ts: Date.now() }).then(function(){
-          setPhotoStatus("Photo added to your timeline.");
-          renderPhotos();
-        }).catch(function(){ setPhotoStatus("That photo could not be saved on this phone."); });
-      }
-      if (canvas.toBlob) canvas.toBlob(function(b){ store(b); }, "image/jpeg", 0.82);
-      else store(file);
-    };
-    img.onerror = function(){
-      URL.revokeObjectURL(url);
-      setPhotoStatus("That photo could not be read — if it is an iPhone HEIC shot, pick a JPEG or screenshot instead.");
-    };
-    img.src = url;
-  });
-
   /* ---------- Backup & restore (Logs page) ---------- */
   var backupStatusEl = document.getElementById("backupStatus");
   function setBackupStatus(msg){ if (backupStatusEl) backupStatusEl.textContent = msg; }
@@ -3786,12 +4370,15 @@
         var data = JSON.parse(String(reader.result || ""));
         if (!data || data.app !== "ghumanz-workout-backup") throw new Error("not a Ghumanz backup");
         if (data.profile && typeof data.profile === "object"){
-          var np = { nickname: "", gender: "male", maleWeek: "main", place: "gym", level: 1, goalMale: "", goalFemale: "", treadmill: "" };
+          var np = { nickname: "", gender: "male", maleWeek: "main", place: "gym", level: 1, levelMale: 2, goalMale: "", goalFemale: "", treadmill: "", nudgeMale: "", nudgeFemale: "" };
           if (typeof data.profile.nickname === "string") np.nickname = data.profile.nickname;
           if (data.profile.gender === "female" || data.profile.gender === "male") np.gender = data.profile.gender;
           if (data.profile.maleWeek === "alt" || data.profile.maleWeek === "main") np.maleWeek = data.profile.maleWeek;
           if (data.profile.place === "home" || data.profile.place === "gym") np.place = data.profile.place;
           if (data.profile.level === 2 || data.profile.level === 3 || data.profile.level === 4) np.level = data.profile.level;
+          if (data.profile.levelMale === 1 || data.profile.levelMale === 2) np.levelMale = data.profile.levelMale;
+          if (typeof data.profile.nudgeMale === "string") np.nudgeMale = data.profile.nudgeMale;
+          if (typeof data.profile.nudgeFemale === "string") np.nudgeFemale = data.profile.nudgeFemale;
           if (data.profile.goalMale === "lean" || data.profile.goalMale === "build" || data.profile.goalMale === "shred" || data.profile.goalMale === "fit") np.goalMale = data.profile.goalMale;
           if (data.profile.goalFemale === "lean" || data.profile.goalFemale === "build" || data.profile.goalFemale === "shred" || data.profile.goalFemale === "fit") np.goalFemale = data.profile.goalFemale;
           if (data.profile.treadmill === "yes" || data.profile.treadmill === "no") np.treadmill = data.profile.treadmill;
@@ -3827,6 +4414,7 @@
     profile.nickname = v;
     saveProfile();
     nickOverlay.hidden = true;
+    closeSettingEditor();
     paintProfileUI();
     if (currentView === "logs") renderLogs();
   }

@@ -1,35 +1,48 @@
 # Ghumanz Workout
 
-A family workout app that runs entirely in the browser. No accounts, no database, no server storing your data. Everything personal stays on the phone it was earned on.
+A family workout app that runs entirely in the browser. No accounts, no database, no server storing your data. Everything personal stays on the phone it was earned on. The app does the work; the person trains.
 
 **Live site:** https://harryghumanz.github.io/Workout/
 
 ## What it is
 
-- Two plans behind one switch: **Male** (brass gold) and **Female** (soft pink). Each phone remembers its choice and opens on the same plan next time.
-- First open asks for a **nickname** once. Every tick and every log on that phone is kept under that name, so each family member's record stays separate.
-- A **Goal** question is asked once per person and remembered on that phone: Lean, Build Muscle, Shred, or Stay Fit. Sets and reps for every exercise come from the goal, using schemes built from recent exercise-science research (3 sets standard, big lifts capped at 4, no 5-set exercises; Shred keeps the same weights and reps as Build Muscle). The Now card shows sets and reps once, in the summary line at the top, plus plain-text effort and rest hints (no timers).
-- Answered setup questions (plan, goal, nickname, and on the Female side Gym/Home, treadmill, and level) live in **Settings**, behind the gear button. **View Logs** stays outside Settings, one tap away.
-- In Train mode each exercise slot offers 4 to 6 exercises for that muscle to pick from, so a busy gym never blocks the session; a session holds at most 4 exercises per muscle, with the forearm extras riding along on arm days. One optional superset finisher (an opposite-muscle pair) is offered at the end of every session; it is not part of the plan, starts only when tapped, and counts in Logs only if done.
+- Two plans: **Male** (brass gold) and **Female** (soft pink). Wording is consistent everywhere: Male and Female, his with Male, her with Female. Each phone remembers its plan and opens on it next time.
+- First open asks for a **nickname** once. Every log on that phone is kept under that name, so each family member's record stays separate.
+- A **Goal** question is asked once per person and remembered: Lean, Build Muscle, Shred, or Stay Fit. Sets and reps for every exercise come from the goal, using schemes built from recent exercise-science research (3 sets standard, big lifts capped at 4, no 5-set exercises; Shred keeps the same weights and reps as Build Muscle). The Now card shows sets and reps once, in the summary line at the top, plus short effort and rest hints in words (no timers).
+
+## How a session runs
+
+- **Guided steps, one screen at a time.** Each question and each exercise is its own full screen; nothing else shows until a choice is made. A segmented progress bar sits fixed at the top and fills block by block as the session advances. A Back control allows stepping back or changing the session.
+- **The app recommends from your history.** Starting a session never leads with the calendar. If Logs hold past sessions, the app detects the last trained muscles and recommends the next ones (never repeating the last session on the Male side, preferring muscles not yet trained this week; on the Female side it follows her pattern, where a repeat can be by design). With no logs yet, it asks once what you trained last time, with a fresh-start choice; the scheduled day is only the fresh-start fallback.
+- **Warm-up first:** a 5 to 10 minute treadmill walk opens every session. On the Female side she chooses treadmill first or stretching first with the treadmill to finish.
+- **Exercise picker:** each slot offers 4 to 6 exercises for that muscle from the library, so a busy gym never blocks the session. A session holds at most 4 exercises per muscle; the forearm extras ride along automatically on arm days (overhand grip with Triceps, underhand barbell with Biceps).
+- **No ticking, no Save button.** One tap moves to the next exercise. Every finished exercise writes into that day's log immediately, so a crash or a closed app loses nothing. An **End session** button ends early at any point and keeps the partial progress.
+- **One optional superset finisher** is offered at the end of every session: one opposite-muscle pair shown as photos on one card, done to failure, labelled Optional and not part of the plan. It starts only when tapped and counts in Logs only if done.
+- Finishing the workout ends on a graffiti-style congratulations screen.
+- In-app wording is kept to a few selected motivational words at a time, set large. Nobody reads paragraphs in a gym.
+
+## Settings
+
+- Answered questions are never asked again. Standing choices live in **Settings** as a lean list of rows showing the current value (Plan, Name, Goal, and per side Level and Week, or Training at, Treadmill, and Level). Tapping a row opens only that one choice to change it. **View Logs** stays outside Settings, one tap away.
+- **Level suggestions are the one exception:** after about two weeks of consistent logged training, the app may ask once whether to move up a level. Declining silences it for at least another two weeks. Nothing advances on its own.
 
 ## Male plan
 
 - 4 days: Monday Chest & Triceps, Wednesday Back & Biceps, Friday Shoulders & Abs, Saturday Legs.
 - Two week plans that alternate: Weeks 1 & 3 run the Main plan, Weeks 2 & 4 run the Alternative plan.
-- Every exercise carries a photo, the main muscle it works (and what assists), and a set-by-set Completed tick.
+- Every exercise carries a photo, the main muscle it works, and what assists.
 
 ## Female plan
 
-- 4 days built for working women, on the same days as the male plan: Monday Upper Body, Wednesday Lower Body & Glutes, Friday Full Body, Saturday Glutes, Core & Cardio.
-- **Gym or Home:** pick where you train and the exercises follow that choice.
-- **Intensity ladder, on demand:** Level 1 Foundation, Level 2 Building, Level 3 Progressing, Level 4 Confident. Each level swaps in the next-step version of the exercises. Nothing advances on its own; step up when you are ready, roughly a level every week or two.
-- Her own exercise photos (a woman performing each exercise), and a treadmill finisher closing every day.
+- 4 days, on the same days as the Male plan: Monday Upper Body, Wednesday Lower Body & Glutes, Friday Full Body, Saturday Glutes, Core & Cardio.
+- **Gym or Home:** pick where she trains and the exercises follow that choice.
+- **Intensity ladder:** Level 1 Foundation, Level 2 Building, Level 3 Progressing, Level 4 Confident. Each level swaps in the next-step version of the exercises.
+- Her own exercise photos (a woman performing each exercise), and a treadmill finisher closing every day unless treadmill is set to No in Settings.
 
 ## Logs
 
-- There is **no reset button**. At midnight the finished day banks itself into Logs, dated to the day you did it, and the ticks clear for a fresh start.
+- Sessions appear in Logs as they happen; there is no save step. At midnight the finished day banks itself, dated to the day it was done, and the next day starts fresh.
 - A completion chart, the full session history, and a five-stage **Fitness Journey** (Started Strong through Living Strong) with honest totals: workouts, sets completed, day streak, stages reached.
-- **Progress Photos:** a dated photo timeline, stored only on your phone.
 
 ## Backup and restore
 
@@ -39,7 +52,7 @@ A family workout app that runs entirely in the browser. No accounts, no database
 ## Privacy by design
 
 - No database, no account, nothing to sign up for. The published page contains no personal data at all.
-- Ticks, logs and progress photos live only in the phone's own storage, under your nickname.
+- Logs live only in the phone's own storage, under your nickname.
 - A normal phone-to-phone transfer carries your data to the new phone. A fresh setup without restoring wipes it, which is exactly what the backup file is for.
 
 ## Files in this repo
@@ -49,4 +62,4 @@ A family workout app that runs entirely in the browser. No accounts, no database
 
 ## Updating the app
 
-Replace `index.html` with a new build and commit. GitHub Pages republishes within a minute or two. The icons only change if the icon files themselves are replaced.
+Replace `index.html` with a new build and commit, and update this README in the same commit so it always describes the current app. GitHub Pages republishes within a minute or two. The icons only change if the icon files themselves are replaced.
