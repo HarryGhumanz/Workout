@@ -86,7 +86,13 @@
      cropped to the photo (its baked-in blank navy strip at the top is
      removed), so the hero starts straight into the image with no
      extra header band above it. A light navy wash keeps the title
-     and chips readable while letting the photo show through. */
+     and chips readable while letting the photo show through.
+     When banner-portrait.webp or banner-landscape.webp sits next to
+     this page, the script under the header swaps the matching one in
+     by orientation and flags the hero .has-banner, so the box takes
+     that image's exact aspect ratio and the whole picture shows with
+     nothing cropped. The embedded photo stays as the fallback, so
+     the header is never blank when a file is missing. */
   .hero{
     position:relative; overflow:hidden; color:#fff;
     background:var(--bg);
@@ -98,6 +104,12 @@
     position:absolute; inset:0; width:100%; height:100%;
     object-fit:cover; object-position:center;
   }
+  /* Exact-ratio boxes for the uploaded banners: 1122x1402 upright
+     (4:5), 2170x725 sideways. With the box at the image's own ratio,
+     object-fit:cover has nothing left to crop. */
+  .hero.has-banner{ min-height:0; }
+  .hero.has-banner.banner-portrait{ aspect-ratio:1122 / 1402; }
+  .hero.has-banner.banner-landscape{ aspect-ratio:2170 / 725; }
   .hero::after{
     content:""; position:absolute; inset:0; pointer-events:none;
     background:linear-gradient(90deg, rgba(5,11,22,.62) 0%, rgba(5,11,22,.38) 46%, rgba(5,11,22,.08) 78%),
@@ -934,6 +946,48 @@
     <h1 class="plan-name"><span class="brand">Ghumanz</span></h1>
   </div>
 </header>
+<script>
+/* Header banner by orientation: banner-portrait.webp (1122x1402)
+   when the screen is upright, banner-landscape.webp (2170x725) when
+   it is sideways. Each file is probed first and only swapped in once
+   it has actually loaded, with the hero flagged so its box takes the
+   image's exact aspect ratio (see .hero.has-banner in the styles).
+   If the file is missing or fails, the embedded banner art stays in
+   place, so the header is never blank. Both plans share this one
+   header, so both use the same banners. */
+(function(){
+  var hero = document.querySelector(".hero");
+  var img = document.querySelector(".hero-bg");
+  if (!hero || !img || !window.matchMedia) return;
+  var FALLBACK = img.getAttribute("src");
+  var current = "";
+  function apply(){
+    var landscape = window.matchMedia("(orientation: landscape)").matches;
+    var file = landscape ? "banner-landscape.webp" : "banner-portrait.webp";
+    if (file === current) return;
+    current = file;
+    var probe = new Image();
+    probe.onload = function(){
+      if (current !== file) return;
+      img.src = file;
+      hero.classList.add("has-banner");
+      hero.classList.toggle("banner-landscape", landscape);
+      hero.classList.toggle("banner-portrait", !landscape);
+    };
+    probe.onerror = function(){
+      if (current !== file) return;
+      img.src = FALLBACK;
+      hero.classList.remove("has-banner", "banner-landscape", "banner-portrait");
+      current = "";
+    };
+    probe.src = file;
+  }
+  apply();
+  var mq = window.matchMedia("(orientation: landscape)");
+  if (mq.addEventListener) mq.addEventListener("change", apply);
+  else if (mq.addListener) mq.addListener(apply);
+})();
+</script>
 <section class="wrap nav-bar" id="navBar" aria-label="Workout and logs">
   <div class="panel nav-card">
     <div class="profile-row nav-row">
