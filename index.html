@@ -100,7 +100,7 @@
     background:var(--bg);
     display:flex; align-items:stretch;
     width:100%; max-width:430px; margin:0 auto;
-    min-height:clamp(170px, 28vw, 240px);
+    min-height:clamp(120px, 20vw, 150px);
   }
   .hero-bg{
     position:absolute; inset:0; width:100%; height:100%;
@@ -108,15 +108,14 @@
   }
   /* Boxes for the uploaded banners. Sideways keeps the image's own
      2170x725 (3:1) ratio, so nothing is cropped. Upright, the box is
-     kept short (1122x680) so Home fits a single screen with no
-     scrolling; centred on the photo (object-position 50% 50%), the
-     visible band runs from just above the woman's head to the
-     dumbbells, so the crop comes off the dark empty space at the
-     top and the empty floor at the bottom and both people stay
-     in frame. */
+     half the height it was (1122x340) so Home fits a single screen
+     with no scrolling; the visible band is centred on the two
+     faces (object-position 50% 47%), so the crop comes off the
+     woman's ponytail and the dark space above her and off the
+     empty floor at the bottom, and both people stay in frame. */
   .hero.has-banner{ min-height:0; }
-  .hero.has-banner.banner-portrait{ aspect-ratio:1122 / 680; }
-  .hero.has-banner.banner-portrait .hero-bg{ object-position:50% 50%; }
+  .hero.has-banner.banner-portrait{ aspect-ratio:1122 / 340; }
+  .hero.has-banner.banner-portrait .hero-bg{ object-position:50% 47%; }
   .hero.has-banner.banner-landscape{ aspect-ratio:2170 / 725; }
   .hero::after{
     content:""; position:absolute; inset:0; pointer-events:none;
@@ -634,25 +633,34 @@
      the Logs page computes, in the plan's accent (the shared
      .stat-tile styles carry the accent and label treatment). */
   .home-stats{ display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:14px; }
-  /* This week rings: one ring per muscle group, in a grid —
-     each ring fills with this week's logged sets whose exercise's
-     main muscle is that group (muscle use, not sessions: any
-     session counts, her Yoga and Cardio extras included) against
+  /* This week rings: the original design — one concentric set of
+     nested rings, one ring per muscle group, with a compact legend
+     beside it. Each ring fills with this week's logged sets whose
+     exercise's main muscle is that group (muscle use, not sessions:
+     any session counts, her Yoga and Cardio extras included) against
      the most sets that muscle gets in any single session of the
-     plan. The group name and its "X of Y sets" sit under its own
-     ring, so nothing wraps into anything else. Shades of the plan
-     accent cycle across the rings. */
+     plan. The legend row for each muscle — colour dot, name and its
+     "X of Y sets" — sits beside the rings in the same order,
+     outermost ring first, so the whole block takes one short band
+     of Home instead of a tall grid. Shades of the plan accent cycle
+     across the rings. */
   .home-rings{ margin-top:14px; }
-  .muscle-rings{ display:grid; grid-template-columns:repeat(4, 1fr); gap:12px 6px; margin-top:10px; }
-  .mring{ display:flex; flex-direction:column; align-items:center; text-align:center; min-width:0; }
-  .mring svg{ display:block; width:58px; height:58px; }
-  .mring .ring-track{ fill:none; stroke:var(--line); }
-  .mring .ring-arc{ fill:none; stroke:var(--accent); stroke-linecap:round; }
-  .mring .ring-shade-1{ stroke:color-mix(in srgb, var(--accent) 76%, #ffffff); }
-  .mring .ring-shade-2{ stroke:color-mix(in srgb, var(--accent) 55%, #ffffff); }
-  .mring .ring-shade-3{ stroke:color-mix(in srgb, var(--accent) 36%, #ffffff); }
-  .mring-name{ margin-top:5px; font-size:.8rem; font-weight:700; color:var(--ink); line-height:1.2; }
-  .mring-count{ font-size:.74rem; font-weight:600; color:var(--ink-soft); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .muscle-rings{ margin-top:10px; }
+  .rings-wrap{ display:flex; align-items:center; gap:16px; }
+  .rings-svg{ display:block; width:142px; height:142px; flex:none; }
+  .rings-svg .ring-track{ fill:none; stroke:var(--line); }
+  .rings-svg .ring-arc{ fill:none; stroke:var(--accent); stroke-linecap:round; }
+  .rings-svg .ring-shade-1{ stroke:color-mix(in srgb, var(--accent) 76%, #ffffff); }
+  .rings-svg .ring-shade-2{ stroke:color-mix(in srgb, var(--accent) 55%, #ffffff); }
+  .rings-svg .ring-shade-3{ stroke:color-mix(in srgb, var(--accent) 36%, #ffffff); }
+  .mlegend{ flex:1; min-width:0; display:flex; flex-direction:column; gap:7px; }
+  .mlegend-row{ display:flex; align-items:center; gap:8px; }
+  .mlegend-dot{ width:10px; height:10px; border-radius:50%; flex:none; background:var(--accent); }
+  .mlegend-dot.ring-shade-1{ background:color-mix(in srgb, var(--accent) 76%, #ffffff); }
+  .mlegend-dot.ring-shade-2{ background:color-mix(in srgb, var(--accent) 55%, #ffffff); }
+  .mlegend-dot.ring-shade-3{ background:color-mix(in srgb, var(--accent) 36%, #ffffff); }
+  .mlegend-name{ flex:1; min-width:0; font-size:.88rem; font-weight:700; color:var(--ink); line-height:1.2; }
+  .mlegend-count{ font-size:.8rem; font-weight:600; color:var(--ink-soft); font-variant-numeric:tabular-nums; white-space:nowrap; }
   .mring-none{ margin:0; color:var(--ink-soft); font-size:.92rem; }
   /* Section title on Home (This week rings). The old Muscle
      coverage bars are gone: the rings are the only coverage
@@ -4593,27 +4601,64 @@
         for (var grp in r.muscles) weekMuscles[grp] = (weekMuscles[grp] || 0) + (r.muscles[grp] || 0);
       });
       ringsEl.innerHTML = "";
-      var shown = 0;
+      var entries = [];
       MUSCLE_GROUPS.forEach(function(grp){
         var wk = weekMuscles[grp] || 0;
         var tg = targets[grp] || 0;
         if (!tg && !wk) return;
         var full = tg || wk;
-        var frac = full ? Math.min(1, wk / full) : 0;
-        var circ = 2 * Math.PI * 30;
-        var cell = document.createElement("div");
-        cell.className = "mring";
-        cell.innerHTML = '<svg viewBox="0 0 72 72" aria-hidden="true"><circle class="ring-track" cx="36" cy="36" r="30" stroke-width="7"/><circle class="ring-arc ring-shade-' + (shown % 4) + '" cx="36" cy="36" r="30" stroke-width="7" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - frac)).toFixed(1) + '" transform="rotate(-90 36 36)"/></svg><span class="mring-name"></span><span class="mring-count"></span>';
-        cell.querySelector(".mring-name").textContent = grp;
-        cell.querySelector(".mring-count").textContent = wk + " of " + full + " sets";
-        ringsEl.appendChild(cell);
-        shown++;
+        entries.push({ grp: grp, wk: wk, full: full, frac: full ? Math.min(1, wk / full) : 0 });
       });
-      if (!shown){
+      if (!entries.length){
         var noneEl = document.createElement("p");
         noneEl.className = "mring-none";
         noneEl.textContent = "No sets logged yet this week.";
         ringsEl.appendChild(noneEl);
+      } else {
+        /* One concentric set: the first group is the outermost
+           ring, each next group nests inside it, and the legend
+           beside the rings lists the groups in that same order.
+           Ring spacing and stroke shrink as the group count grows
+           so every ring stays inside the one compact square. */
+        var n = entries.length;
+        var step = Math.min(11, 74 / n);
+        var sw = Math.max(4.5, Math.min(7, step - 3));
+        var r0 = 79 - sw / 2;
+        var svgParts = [];
+        entries.forEach(function(e, i){
+          var r = r0 - i * step;
+          var circ = 2 * Math.PI * r;
+          svgParts.push('<circle class="ring-track" cx="80" cy="80" r="' + r.toFixed(1) + '" stroke-width="' + sw.toFixed(1) + '"/>');
+          svgParts.push('<circle class="ring-arc ring-shade-' + (i % 4) + '" cx="80" cy="80" r="' + r.toFixed(1) + '" stroke-width="' + sw.toFixed(1) + '" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - e.frac)).toFixed(1) + '" transform="rotate(-90 80 80)"/>');
+        });
+        var wrap = document.createElement("div");
+        wrap.className = "rings-wrap";
+        var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 160 160");
+        svg.setAttribute("class", "rings-svg");
+        svg.setAttribute("aria-hidden", "true");
+        svg.innerHTML = svgParts.join("");
+        wrap.appendChild(svg);
+        var legend = document.createElement("div");
+        legend.className = "mlegend";
+        entries.forEach(function(e, i){
+          var row = document.createElement("div");
+          row.className = "mlegend-row";
+          var dot = document.createElement("span");
+          dot.className = "mlegend-dot ring-shade-" + (i % 4);
+          var nm = document.createElement("span");
+          nm.className = "mlegend-name";
+          nm.textContent = e.grp;
+          var ct = document.createElement("span");
+          ct.className = "mlegend-count";
+          ct.textContent = e.wk + " of " + e.full + " sets";
+          row.appendChild(dot);
+          row.appendChild(nm);
+          row.appendChild(ct);
+          legend.appendChild(row);
+        });
+        wrap.appendChild(legend);
+        ringsEl.appendChild(wrap);
       }
     }
   }
