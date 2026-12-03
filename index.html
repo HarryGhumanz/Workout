@@ -5548,17 +5548,26 @@
   buildLevel = profile.level;
   buildTreadmill = profile.treadmill !== "no";
   paintProfileUI();
-  /* The app opens on Home once this phone is set up; a phone still
-     owing its first answers opens in the setup flow instead. A
-     backup restore always opens on Home (see RESTORE_HOME_KEY):
-     the restored profile may predate a standing question, and a
-     restore must never land in a flow/step layer. */
+  /* The app opens on Home once this phone is set up — and "set
+     up" means it has its nickname, nothing more. A standing answer
+     still owed (the goal, above all) must never hijack a refresh:
+     an earlier boot rule also demanded a picked goal, so a phone
+     whose goal was not on file landed on the "What's your goal?"
+     step on every single reload, however long it had been in use.
+     Home runs fine without a goal (sessions follow Stay Fit until
+     one is picked), and the goal is asked by the flow itself when
+     Start is tapped — homeStart and Train another session both
+     route there when it is owed. Only a phone with no nickname
+     yet opens in the setup flow. A backup restore always opens on
+     Home (see RESTORE_HOME_KEY): the restored profile may predate
+     a standing question, and a restore must never land in a
+     flow/step layer. */
   var justRestored = false;
   try {
     justRestored = !!localStorage.getItem(RESTORE_HOME_KEY);
     if (justRestored) localStorage.removeItem(RESTORE_HOME_KEY);
   } catch (e) { justRestored = false; }
-  if (justRestored || (profile.nickname && goalFor(profile.gender))){
+  if (justRestored || profile.nickname){
     appMode = "home";
     applyChrome();
     paintHome();
