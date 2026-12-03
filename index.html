@@ -388,8 +388,15 @@
      panels, which show only while Settings is open. */
   .nav-bar{ padding-top:16px; }
   .nav-card{ padding:10px 12px; }
-  .settings-entry-btn{ display:inline-flex; align-items:center; gap:8px; font-weight:700; }
-  .settings-entry-btn svg{ width:19px; height:19px; flex:none; }
+  /* One row only: the Workout / Logs toggle flexes to fill the row
+     and the Settings gear sits at its right, the same height as the
+     toggle (toggle = 44px button + 2×4px seg padding = 52px) —
+     never a wide pill on a second row of its own. */
+  .nav-row{ flex-wrap:nowrap; }
+  .nav-row .view-seg{ flex:1 1 auto; min-width:0; width:auto; display:flex; }
+  .nav-row .view-seg .seg-btn{ flex:1 1 0; }
+  .settings-entry-btn{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:52px; height:52px; min-height:52px; padding:0; border-radius:999px; }
+  .settings-entry-btn svg{ width:22px; height:22px; flex:none; }
   .settings-title{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.9rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
   .settings-sub{ margin:6px 0 4px; color:var(--ink-soft); font-size:.95rem; }
   .settings-done-btn{ margin-top:14px; width:100%; }
@@ -902,7 +909,7 @@
         <button type="button" class="seg-btn" id="viewWorkoutBtn" aria-pressed="true">Workout</button>
         <button type="button" class="seg-btn" id="viewLogsBtn" aria-pressed="false">Logs</button>
       </div>
-      <button type="button" class="ghost-btn settings-entry-btn" id="settingsEntryBtn" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>Settings</button>
+      <button type="button" class="ghost-btn settings-entry-btn" id="settingsEntryBtn" aria-expanded="false" aria-controls="settingsPanel" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
     </div>
   </div>
 </section>
@@ -987,8 +994,8 @@
 <!-- Home: the app's base page. The app opens here, the Home button
      lands here, and a finished session returns here. One primary
      action — today's recommendation from the Logs rotation (Start,
-     Resume, or the done state) — plus Logs, Settings and the Last
-     session summary, nothing else. -->
+     Resume, or the done state) — plus the Last session summary,
+     nothing else. Logs is reached only from the top-bar toggle. -->
 <section class="wrap home-wrap" id="homeView" aria-label="Home" hidden>
   <div class="panel home-card">
     <h2 class="home-name" id="homeName">Welcome</h2>
@@ -998,7 +1005,6 @@
     <button type="button" class="link-btn home-more" id="homeMoreBtn" hidden>Train another session</button>
     <p class="home-status" id="homeStatus"></p>
     <div class="home-links">
-      <button type="button" class="ghost-btn" id="homeLogsBtn">View Logs</button>
       <button type="button" class="ghost-btn" id="homeLastBtn">Last session</button>
     </div>
   </div>
@@ -3896,17 +3902,31 @@
       var wr = choices();
       choice(wr, "Train " + rec.label, "", "Recommended", function(){ acceptRecommendation(); }, true);
       choice(wr, "Something different", "", "", function(){
+        flowStep = "alt";
+        paintFlow();
+      }, false);
+    } else if (flowStep === "alt"){
+      /* The one door off the recommendation: every other session
+         in the plan's rotation (pick one to train it) and, at the
+         end, Build my own into the custom builder. This replaces
+         the old pair of exits — "Something different" straight to
+         the builder plus a separate "Train a different day
+         instead" link — which read as the same thing. */
+      if (!recManual || !pendingRec) pendingRec = computeAutoRec();
+      var altIdx = pendingRec && typeof pendingRec.dayIdx === "number" ? pendingRec.dayIdx : -1;
+      q("Something different");
+      sub("Pick a session from your plan, or build your own.");
+      var wa = choices();
+      sessionDays().forEach(function(day, i){
+        if (i === altIdx) return;
+        choice(wa, day.muscle, day.exercises.length + " exercises · " + totalSets(day) + " sets", "", function(){ planStartFrom = "alt"; askTreadPlaceOrStart(i); }, false);
+      });
+      choice(wa, "Build my own", "One muscle · Two muscles · Full body", "", function(){
         buildMode = ""; buildMajor = null; buildPartner = null;
-        modeFrom = "rec";
+        modeFrom = "alt";
         flowStep = "mode";
         paintFlow();
       }, false);
-      var quiet2 = document.createElement("button");
-      quiet2.type = "button";
-      quiet2.className = "link-btn flow-quiet";
-      quiet2.textContent = "Train a different day instead";
-      quiet2.addEventListener("click", function(){ dayFrom = "rec"; flowStep = "day"; paintFlow(); });
-      flowBodyEl.appendChild(quiet2);
     } else if (flowStep === "day"){
       q("Which day?");
       var w3 = choices();
@@ -3981,6 +4001,7 @@
     else if (flowStep === "levelup") flowStep = goalFor(profile.gender) ? "plan" : "goal";
     else if (flowStep === "path" || flowStep === "lastq") flowStep = entryBack;
     else if (flowStep === "rec") flowStep = recManual ? "lastq" : entryBack;
+    else if (flowStep === "alt") flowStep = "rec";
     else if (flowStep === "day") flowStep = dayFrom;
     else if (flowStep === "mode") flowStep = modeFrom;
     else if (flowStep === "major") flowStep = "mode";
@@ -4014,7 +4035,7 @@
   /* ---------- Home page ----------
      The app's base: name and plan, today's recommendation from the
      Logs rotation as the one primary action, a short today status,
-     and entries to Logs, Settings and the Last session summary. Start goes
+     and an entry to the Last session summary. Start goes
      straight to the recommendation when nothing is owed; anything
      the flow still has to ask (plan, goal, equipment, the level
      suggestion, the last-session question) is asked by the flow
@@ -4080,8 +4101,8 @@
      nobody has to memorise what they trained last time. A summary
      only: the exercise-by-exercise list stays in the Review sheet
      and the Logs, where it belongs. Starting a different session
-     is untouched: it lives in the flow's "Train a different day
-     instead" path. */
+     is untouched: it lives behind the flow's "Something different"
+     choice. */
   var lastSessionOpen = false;
   function lastSessionRecord(){
     var best = null, bestDate = null;
@@ -4953,7 +4974,6 @@
   if (celebrateOverlay) celebrateOverlay.addEventListener("click", function(ev){ if (ev.target === celebrateOverlay){ hideCelebration(); goHome(); } });
   document.getElementById("homeStartBtn").addEventListener("click", homeStart);
   document.getElementById("homeMoreBtn").addEventListener("click", homeAnother);
-  document.getElementById("homeLogsBtn").addEventListener("click", function(){ setView("logs"); });
   document.getElementById("homeLastBtn").addEventListener("click", openLastSession);
   document.getElementById("lastSessionDoneBtn").addEventListener("click", closeLastSession);
   document.getElementById("finishCancelBtn").addEventListener("click", closeFinish);
