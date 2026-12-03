@@ -10,7 +10,7 @@ The Ghumanz family workout app (it installs under the name "Workout"). It runs e
 
 - Two plans: **Male** (brass gold) and **Female** (soft pink). Wording is consistent everywhere: Male and Female, his with Male, her with Female. Each phone remembers its plan and opens on it next time.
 - First open asks for a **nickname** once. Every log on that phone is kept under that name, so each family member's record stays separate.
-- A **Goal** question is asked once per person and remembered: Lean, Build Muscle, Shred, or Stay Fit. Sets and reps for every exercise come from the goal, using schemes built from recent exercise-science research (3 sets standard, big lifts capped at 4, no 5-set exercises; Shred keeps the same weights and reps as Build Muscle). The Now card shows sets and reps once, in the summary line at the top, plus short effort and rest hints in words (no timers).
+- A **Goal** question is asked once per person and remembered: Lean, Build Muscle, Shred, Lose Weight, or Stay Fit. Sets and reps for every exercise come from the goal, using schemes built from recent exercise-science research (3 sets standard, big lifts capped at 4, no 5-set exercises; Shred keeps the same weights and reps as Build Muscle; Lose Weight keeps loads up at 2-3 sets, compounds 8-10 reps and isolation 10-12 reps, paced to keep moving). The Now card shows sets and reps once, in the summary line at the top, plus short effort and rest hints in words (no timers).
 
 ## How a session runs
 

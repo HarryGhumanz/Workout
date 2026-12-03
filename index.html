@@ -452,6 +452,10 @@
   .level-seg{ flex-wrap:wrap; }
   .level-seg .seg-btn{ flex:1 1 auto; }
   @media (max-width:520px){ .level-seg .seg-btn{ flex:1 1 40%; } }
+  /* Five goals no longer fit one row on a phone: wrap like the level seg. */
+  .goal-seg{ flex-wrap:wrap; }
+  .goal-seg .seg-btn{ flex:1 1 auto; }
+  @media (max-width:520px){ .goal-seg .seg-btn{ flex:1 1 30%; } }
 
   /* ---------- Logs view ---------- */
   .logs-wrap{ padding-top:10px; }
@@ -1255,11 +1259,12 @@
         <span class="nick-line"><span class="nick-avatar" id="nickAvatar" aria-hidden="true">?</span><span>Training as <b id="nickName">…</b> on this phone</span><button type="button" class="link-btn" id="nickChangeBtn">Change name</button></span>
       </div>
       <div class="set-block" data-block="goal" hidden>
-        <div class="seg" role="group" aria-label="Goal">
+        <div class="seg goal-seg" role="group" aria-label="Goal">
           <button type="button" class="seg-btn" id="goalLeanBtn" aria-pressed="false">Lean</button>
           <button type="button" class="seg-btn" id="goalBuildBtn" aria-pressed="false">Build Muscle</button>
           <button type="button" class="seg-btn" id="goalShredBtn" aria-pressed="false">Shred</button>
           <button type="button" class="seg-btn" id="goalFitBtn" aria-pressed="false">Stay Fit</button>
+          <button type="button" class="seg-btn" id="goalLoseBtn" aria-pressed="false">Lose Weight</button>
         </div>
       </div>
       <div class="set-block" data-block="tier" hidden>
@@ -1990,8 +1995,8 @@
       if (p.levelMale === 1 || p.levelMale === 2) profile.levelMale = p.levelMale;
       if (typeof p.nudgeMale === "string") profile.nudgeMale = p.nudgeMale;
       if (typeof p.nudgeFemale === "string") profile.nudgeFemale = p.nudgeFemale;
-      if (p.goalMale === "lean" || p.goalMale === "build" || p.goalMale === "shred" || p.goalMale === "fit") profile.goalMale = p.goalMale;
-      if (p.goalFemale === "lean" || p.goalFemale === "build" || p.goalFemale === "shred" || p.goalFemale === "fit") profile.goalFemale = p.goalFemale;
+      if (p.goalMale === "lean" || p.goalMale === "build" || p.goalMale === "shred" || p.goalMale === "fit" || p.goalMale === "lose") profile.goalMale = p.goalMale;
+      if (p.goalFemale === "lean" || p.goalFemale === "build" || p.goalFemale === "shred" || p.goalFemale === "fit" || p.goalFemale === "lose") profile.goalFemale = p.goalFemale;
       if (p.yogaGoal === "flex" || p.yogaGoal === "health") profile.yogaGoal = p.yogaGoal;
       if (p.cardioGoal === "endurance" || p.cardioGoal === "fatloss" || p.cardioGoal === "heart") profile.cardioGoal = p.cardioGoal;
       if (p.treadmill === "yes" || p.treadmill === "no") profile.treadmill = p.treadmill;
@@ -2006,7 +2011,7 @@
      phone (profile.goalMale / profile.goalFemale); it can be changed
      any time in Settings. Until a goal is picked,
      sessions run on Stay Fit, the steady middle scheme.
-     The four schemes are encoded from the 2026 evidence review
+     The five schemes are encoded from the 2026 evidence review
      (ACSM 2026 position stand and the recent meta-analyses behind
      it): growth tracks weekly hard sets per muscle and effort, not
      a magic rep range, so the goals differ mainly in load, rep band
@@ -2025,6 +2030,12 @@
                      stay at 3, never cut pre-emptively.
        Stay Fit:     main lifts heavier (5–8 reps beginners, 6–8
                      intermediates), everything else 8–15, 2–3 sets.
+       Lose Weight:  the steady fat-loss scheme for a moderate
+                     deficit — the deficit and daily movement do the
+                     losing, training defends the muscle: compounds
+                     8–10 reps, isolation 10–12, 2–3 sets, loads kept
+                     up, never light "burn" work (same warning as
+                     Shred, at a pace a general adult can sustain).
      Caps hold under every goal: nothing ever shows 5 sets, compounds
      cap at 4 sets and everything else at 3. Beginners run the
      shorter patterns (2–3 sets); on her plan, levels 1–2 count as
@@ -2036,7 +2047,8 @@
     lean: { label: "Lean", flowSub: "Compounds 8–12 reps · isolation 12–20 · moderate weight, 2–3 sets", desc: "Lean — compounds 8–12 reps, isolation 12–20 reps, moderate weight, 2–3 sets per exercise. Definition comes from the muscle you build plus fat loss, not from light high-rep work." },
     build: { label: "Build Muscle", flowSub: "Compounds 6–10 reps, heavier weight · isolation 8–15 · up to 4 sets on big lifts", desc: "Build Muscle — compounds 6–10 reps with heavier weight (up to 4 sets on the big lifts), isolation 8–15 reps at 3 sets. Beginners run 3 sets on compounds and 2 on isolation." },
     shred: { label: "Shred", flowSub: "Same weights and reps as Build Muscle — keep the load, lose the fat", desc: "Shred — the same loads and rep ranges as Build Muscle, 3 sets per exercise. Keeping the weight on the bar while you eat in a deficit is what protects muscle; switching to light high-rep work is what loses it." },
-    fit: { label: "Stay Fit", flowSub: "Main lifts 5–8 reps · everything else 8–15 · 2–3 sets, steady and sustainable", desc: "Stay Fit — main lifts in the 5–8 rep range, everything else 8–15 reps, 2–3 sets per exercise. The minimum effective dose, done consistently." }
+    fit: { label: "Stay Fit", flowSub: "Main lifts 5–8 reps · everything else 8–15 · 2–3 sets, steady and sustainable", desc: "Stay Fit — main lifts in the 5–8 rep range, everything else 8–15 reps, 2–3 sets per exercise. The minimum effective dose, done consistently." },
+    lose: { label: "Lose Weight", flowSub: "Compounds 8–10 reps · isolation 10–12 · 2–3 sets, steady pace", desc: "Lose Weight — compounds 8–10 reps, isolation 10–12 reps, 2–3 sets per exercise at a steady, sustainable pace. The weight comes off from a moderate calorie deficit and moving more day to day; keeping your training weights up is what holds your muscle while it does." }
   };
   var COMPOUNDS = {};
   ["Squats", "Leg Press", "Hack Squat Machine", "Romanian Deadlifts", "Dumbbell Romanian Deadlifts",
@@ -2050,7 +2062,7 @@
    "Single-Leg Hip Thrusts"].forEach(function(n){ COMPOUNDS[n] = true; });
   function goalFor(g){
     var v = g === "female" ? profile.goalFemale : profile.goalMale;
-    return (v === "lean" || v === "build" || v === "shred" || v === "fit") ? v : "";
+    return (v === "lean" || v === "build" || v === "shred" || v === "fit" || v === "lose") ? v : "";
   }
   /* Beginner or intermediate for scheme purposes. Her plan carries
      the signal in its level (1–2 beginner, 3–4 intermediate); his
@@ -2081,12 +2093,14 @@
     if (goal === "build") return beg ? "Hard sets · two spare" : "Hard sets · near failure";
     if (goal === "shred") return beg ? "Keep load · steady pace" : "Heavy load · no coasting";
     if (goal === "lean") return beg ? "Slow reps · easy stretch" : "Slow reps · full stretch";
+    if (goal === "lose") return beg ? "Steady pace · keep moving" : "Keep load · keep moving";
     return beg ? "Easy effort · smooth reps" : "Steady effort · good form";
   }
   function goalPattern(goal, compound, beginner){
     if (goal === "lean") return compound ? [12, 10, 8] : (beginner ? [15, 12] : [15, 13, 12]);
     if (goal === "build") return compound ? (beginner ? [10, 8, 6] : [10, 8, 8, 6]) : (beginner ? [12, 10] : [12, 10, 8]);
     if (goal === "shred") return compound ? [10, 8, 6] : (beginner ? [12, 10] : [12, 10, 8]);
+    if (goal === "lose") return compound ? (beginner ? [10, 8] : [10, 8, 8]) : (beginner ? [12, 10] : [12, 10, 10]);
     return compound ? (beginner ? [8, 6] : [8, 7, 6]) : (beginner ? [12, 10] : [12, 10, 8]);
   }
   function applyGoalReps(ex, gender){
@@ -4573,7 +4587,7 @@
       q("What's your goal?");
       sub("Sets & reps follow your goal.");
       var wg = choices();
-      ["lean", "build", "shred", "fit"].forEach(function(id){
+      ["lean", "build", "shred", "fit", "lose"].forEach(function(id){
         choice(wg, GOAL_INFO[id].label, GOAL_INFO[id].flowSub, goalFor(profile.gender) === id ? "Your goal" : "", function(){
           storeGoal(profile.gender, id);
           flowStep = sessionStartStep();
@@ -5792,6 +5806,7 @@
   var goalBuildBtn = document.getElementById("goalBuildBtn");
   var goalShredBtn = document.getElementById("goalShredBtn");
   var goalFitBtn = document.getElementById("goalFitBtn");
+  var goalLoseBtn = document.getElementById("goalLoseBtn");
   var placeGymBtn = document.getElementById("placeGymBtn");
   var placeHomeBtn = document.getElementById("placeHomeBtn");
   var levelBtns = [document.getElementById("level1Btn"), document.getElementById("level2Btn"), document.getElementById("level3Btn"), document.getElementById("level4Btn")];
@@ -5822,6 +5837,7 @@
     if (goalBuildBtn) goalBuildBtn.setAttribute("aria-pressed", curGoal === "build" ? "true" : "false");
     if (goalShredBtn) goalShredBtn.setAttribute("aria-pressed", curGoal === "shred" ? "true" : "false");
     if (goalFitBtn) goalFitBtn.setAttribute("aria-pressed", curGoal === "fit" ? "true" : "false");
+    if (goalLoseBtn) goalLoseBtn.setAttribute("aria-pressed", curGoal === "lose" ? "true" : "false");
     /* The lean Settings list: each row shows just its current
        value, and only the rows for this plan show at all. */
     var isF = profile.gender === "female";
@@ -5906,6 +5922,7 @@
   if (goalBuildBtn) goalBuildBtn.addEventListener("click", function(){ setGoal("build"); });
   if (goalShredBtn) goalShredBtn.addEventListener("click", function(){ setGoal("shred"); });
   if (goalFitBtn) goalFitBtn.addEventListener("click", function(){ setGoal("fit"); });
+  if (goalLoseBtn) goalLoseBtn.addEventListener("click", function(){ setGoal("lose"); });
   planMaleBtn.addEventListener("click", function(){ setGender("male"); });
   planFemaleBtn.addEventListener("click", function(){ setGender("female"); });
   placeGymBtn.addEventListener("click", function(){ setPlace("gym"); });
@@ -6388,8 +6405,8 @@
           if (data.profile.levelMale === 1 || data.profile.levelMale === 2) np.levelMale = data.profile.levelMale;
           if (typeof data.profile.nudgeMale === "string") np.nudgeMale = data.profile.nudgeMale;
           if (typeof data.profile.nudgeFemale === "string") np.nudgeFemale = data.profile.nudgeFemale;
-          if (data.profile.goalMale === "lean" || data.profile.goalMale === "build" || data.profile.goalMale === "shred" || data.profile.goalMale === "fit") np.goalMale = data.profile.goalMale;
-          if (data.profile.goalFemale === "lean" || data.profile.goalFemale === "build" || data.profile.goalFemale === "shred" || data.profile.goalFemale === "fit") np.goalFemale = data.profile.goalFemale;
+          if (data.profile.goalMale === "lean" || data.profile.goalMale === "build" || data.profile.goalMale === "shred" || data.profile.goalMale === "fit" || data.profile.goalMale === "lose") np.goalMale = data.profile.goalMale;
+          if (data.profile.goalFemale === "lean" || data.profile.goalFemale === "build" || data.profile.goalFemale === "shred" || data.profile.goalFemale === "fit" || data.profile.goalFemale === "lose") np.goalFemale = data.profile.goalFemale;
           if (data.profile.yogaGoal === "flex" || data.profile.yogaGoal === "health") np.yogaGoal = data.profile.yogaGoal;
           if (data.profile.cardioGoal === "endurance" || data.profile.cardioGoal === "fatloss" || data.profile.cardioGoal === "heart") np.cardioGoal = data.profile.cardioGoal;
           if (data.profile.treadmill === "yes" || data.profile.treadmill === "no") np.treadmill = data.profile.treadmill;
