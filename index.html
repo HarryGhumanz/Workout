@@ -738,6 +738,10 @@
     font-size:clamp(2.7rem, 12vw, 5rem); line-height:.98; letter-spacing:.01em; color:var(--accent);
     text-shadow:3px 3px 0 rgba(3,7,14,.85), -2px -2px 0 rgba(230,166,184,.35), 0 0 34px var(--accent-soft); }
   .celebrate-title .cz-l{ display:inline-block; }
+  /* Partial close (session ended early): the same big type, but a
+     calm single colour — the graffiti treatment is earned only by
+     finishing the whole session. */
+  .celebrate-title.is-partial{ color:var(--ink); text-shadow:none; letter-spacing:.02em; }
   .celebrate-sub{ margin:16px auto 0; font-size:1.18rem; font-weight:700; color:var(--ink); max-width:40ch; }
   .celebrate-stats{ margin:8px auto 0; color:var(--ink-soft); font-size:1rem; font-weight:600; }
   .celebrate-btn{ margin-top:24px; min-height:56px; padding:12px 42px; font-size:1.1rem; border-radius:14px; }
@@ -2507,6 +2511,7 @@
   function showCelebration(subText, statsText, sticky){
     if (!celebrateOverlay) return;
     var title = document.getElementById("celebrateTitle");
+    title.classList.remove("is-partial");
     var palette = ["#f0b73f", "#e6a6b8", "#ffffff"];
     title.innerHTML = "";
     "Congratulations!".split("").forEach(function(ch, i){
@@ -2557,6 +2562,22 @@
     if (celebrateTimer){ clearTimeout(celebrateTimer); celebrateTimer = null; }
     if (celebrateOverlay) celebrateOverlay.hidden = true;
     if (celebrateFx) celebrateFx.innerHTML = "";
+  }
+  /* Ending early is not finishing: no graffiti, no confetti, no
+     splashes — a calm, encouraging close with the honest count of
+     what was banked, and the same two ways out (Done, View Logs).
+     It stays until the person chooses one, like the celebration. */
+  function showPartialClose(subText, statsText){
+    if (!celebrateOverlay) return;
+    var title = document.getElementById("celebrateTitle");
+    title.classList.add("is-partial");
+    title.textContent = "Every set counts.";
+    document.getElementById("celebrateSub").textContent = subText;
+    document.getElementById("celebrateStats").textContent = statsText;
+    celebrateFx.innerHTML = "";
+    celebrateOverlay.hidden = false;
+    if (celebrateTimer) clearTimeout(celebrateTimer);
+    celebrateTimer = null;
   }
 
   function updateTodayLine(){
@@ -2860,11 +2881,22 @@
     applyChrome();
     paintFlow();
     window.scrollTo({ top: 0, behavior: "auto" });
-    showCelebration(
-      day.muscle + " — done.",
-      setsDone + " of " + setsTotal + " sets done · In your Logs",
-      true
-    );
+    /* The graffiti CONGRATULATIONS is reserved for a session done
+       in full. Anything less — ended early, or exercises unticked
+       in the review — closes on the calm partial screen instead:
+       encouraging, honest about the count, never "done". */
+    if (setsTotal > 0 && setsDone >= setsTotal){
+      showCelebration(
+        day.muscle + " — done.",
+        setsDone + " of " + setsTotal + " sets done · In your Logs",
+        true
+      );
+    } else {
+      showPartialClose(
+        day.muscle + " — ended early.",
+        setsDone + " of " + setsTotal + " sets done · In your Logs"
+      );
+    }
   }
 
   /* ---------- Build My Own: groups, pairings, assembly ---------- */

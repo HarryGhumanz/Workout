@@ -22,7 +22,7 @@ The Ghumanz family workout app (it installs under the name "Workout"). It runs e
 - **Exercise picker:** each slot offers 4 to 6 exercises for that muscle from the library, so a busy gym never blocks the session. A session holds at most 4 exercises per muscle; the forearm extras ride along automatically on arm days (overhand grip with Triceps, underhand barbell with Biceps).
 - **No ticking, no Save button.** One tap moves to the next exercise. Every finished exercise writes into that day's log immediately, so a crash or a closed app loses nothing. An **End session** button ends early at any point and keeps the partial progress.
 - **One optional superset finisher** is offered at the end of every session: one pair built from the muscles of the session just trained (for example shoulders + abs after a Shoulders & Abs day), shown as photos on one card, done to failure, labelled Optional and not part of the plan. It starts only when tapped and counts in Logs only if done.
-- Finishing the workout ends on a graffiti-style congratulations screen.
+- Finishing the whole workout ends on a graffiti-style congratulations screen. Ending early closes on a calm, encouraging screen instead ("Every set counts."), with the honest partial count; the session is named as ended early, never as done.
 - In-app wording is kept to a few selected motivational words at a time, set large. Nobody reads paragraphs in a gym.
 
 ## Settings
