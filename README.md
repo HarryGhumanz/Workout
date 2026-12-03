@@ -67,3 +67,14 @@ The Ghumanz family workout app (it installs under the name "Workout"). It runs e
 ## Updating the app
 
 Replace `index.html` with a new build and commit, and update this README in the same commit so it always describes the current app. GitHub Pages republishes within a minute or two. The icons only change if the icon files themselves are replaced.
+
+## Update 2026-12-03 (voice review batch)
+
+- Effort cue on the training Now card for every step, driven by goal and level (Build Muscle: "Hard sets · near failure"; Stay Fit: "Steady effort · good form"; beginners one notch softer), large and bold, 3-4 words.
+- Backup files are named <Nickname>_workout_backup_<date>.json.
+- Yoga rebuilt as genuine yoga with its own in-program goal: Flexibility (8 poses, longer holds) or Overall health (balanced 8 poses); breath-linked, closes with 3-minute Savasana, beginner-safe.
+- Cardio rebuilt around heart-rate effort with its own in-program goal: Endurance 40 min steady, Fat loss 37 min intervals (6x 1 min hard / 2 min easy), Heart health 30 min moderate; warm-up and cool-down in every variant, RPE/talk-test cues.
+- Strength, Yoga and Cardio are structurally distinct programs; goals shape each program from inside it.
+- Home rings: exactly six (Chest, Back, Arms, Shoulders, Legs, Core); Arms combines biceps, triceps and forearms; glutes and hip flexors count to Legs; honest counts past target, and a ring over target changes colour to signal overtraining; rounded dot cap at each arc's leading end.
+- "Train another session" is now a filled pill button in the Start style and plan colour.
+- Logs rebuilt: one-screen non-scrolling landing telling the overall story (progress sparkline, totals pills, Fitness Journey door with stage dots, four compact recent sessions); no repeat of Home's rings or stats; All sessions, the full Journey and per-session summaries one tap deeper.
