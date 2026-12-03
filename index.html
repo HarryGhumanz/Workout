@@ -591,6 +591,12 @@
   .home-status{ margin:16px 0 0; color:var(--ink-soft); font-size:.98rem; }
   .home-links{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
   .home-links .ghost-btn{ flex:1 1 30%; min-height:52px; }
+  /* Last session summary: a few compact lines — the session name,
+     when it happened, the areas it covered and its totals. */
+  .last-session-name{ margin:22px 0 0; font-size:1.35rem; font-weight:800; line-height:1.3; }
+  .last-session-line{ margin:8px 0 0; color:var(--ink-soft); font-size:1.02rem; }
+  .last-session-head{ margin:12px 0 0; font-weight:700; font-size:1.08rem; color:var(--accent); font-variant-numeric:tabular-nums; line-height:1.4; }
+  .last-session-empty{ margin:22px 0 0; color:var(--ink-soft); font-size:1.05rem; }
   /* Home fills the screen like the step screens do: while Home is
      showing, the page is a flex column at least one viewport tall —
      hero and nav keep their natural height, the Home view stretches
@@ -623,13 +629,28 @@
   body.mode-home.settings-open #settingsPanel{ flex:1 1 auto; display:flex; flex-direction:column; }
   body.mode-home.settings-open #settingsPanel .profile-card{ flex:1 1 auto; display:flex; flex-direction:column; }
   body.mode-home.settings-open .settings-done-btn{ margin-top:auto; }
+  /* The Last session summary is a Home page of its own the same
+     way: while it is open, it fills the screen height and its Done
+     row rests at the bottom (the .home-card and .home-links rules
+     above already stretch the card and pin the row). */
+  body.mode-home.last-session-open #lastSessionPanel{ flex:1 1 auto; display:flex; flex-direction:column; }
 
   /* ---------- Finish review ---------- */
-  .finish-overlay{ position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; background:var(--bg); }
+  /* The sheet is a flex column inside a full-viewport flex overlay:
+     the overlay's definite height caps the sheet (flex shrink with
+     max-height:100%), the .finish-scroll region below the heading is
+     the ONE scroller for the whole content — the exercise list and
+     the finisher offer under it — and the actions stay pinned under
+     that region, fully visible above the safe-area inset. A lone
+     max-height on the sheet left the scroll region unsized in some
+     phone webviews, so content past the fold (the finisher card)
+     was sliced by the Done button and could not be scrolled to. */
+  .finish-overlay{ position:fixed; inset:0; z-index:60; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; background:var(--bg); }
   .finish-overlay[hidden]{ display:none; }
-  .finish-sheet{ width:100%; max-width:640px; max-height:92vh; max-height:92dvh; display:flex; flex-direction:column; overflow:hidden; padding:24px 20px calc(20px + env(safe-area-inset-bottom)); border-radius:20px 20px 0 0; }
-  .finish-scroll{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
-  @media (min-width:700px){ .finish-overlay{ align-items:center; padding:20px; } .finish-sheet{ border-radius:20px; } }
+  .finish-sheet{ flex:0 1 auto; min-height:0; width:100%; max-width:640px; max-height:100%; display:flex; flex-direction:column; overflow:hidden; padding:24px 20px 0; border-radius:20px 20px 0 0; }
+  .finish-scroll{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; touch-action:pan-y; padding-bottom:8px; }
+  .finish-scroll img{ -webkit-user-drag:none; }
+  @media (min-width:700px){ .finish-overlay{ justify-content:center; padding:20px; } .finish-sheet{ border-radius:20px; } }
   .finish-sheet h2{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.9rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
   .finish-sheet .fin-sub{ margin:7px 0 0; color:var(--ink-soft); font-size:.96rem; }
   .finish-list{ margin-top:14px; }
@@ -643,7 +664,7 @@
   .finish-row .fin-state{ flex:none; font-size:.76rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-faint); }
   .finish-row[aria-pressed="true"] .fin-state{ color:var(--accent); }
   .finish-summary{ margin:16px 0 0; font-weight:700; font-size:1.02rem; color:var(--accent); font-variant-numeric:tabular-nums; }
-  .finish-actions{ flex:none; display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+  .finish-actions{ flex:none; position:relative; z-index:1; display:flex; flex-direction:column; gap:10px; padding:14px 0 calc(20px + env(safe-area-inset-bottom)); background:var(--surface); }
   .finish-actions .primary-btn{ min-height:58px; font-size:1.1rem; border-radius:14px; width:100%; }
   .finish-actions .ghost-btn{ min-height:52px; width:100%; }
 
@@ -824,6 +845,9 @@
   .superset-offer .so-title{ display:block; font-size:1.18rem; font-weight:800; line-height:1.25; margin-top:4px; }
   .superset-offer .so-text{ margin:6px 0 0; color:var(--ink-soft); font-size:.95rem; }
   .superset-offer .so-btn{ width:100%; margin-top:12px; min-height:54px; font-size:1.05rem; border-radius:12px; }
+  /* The finisher choices inside the offer: the picker's own rows,
+     a touch tighter under the heading. */
+  .superset-offer .pick-list{ margin-top:12px; }
   /* The pair shown as photos, the way the picker presents them:
      side by side, names underneath, wording kept to the label. */
   .so-pics{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
@@ -962,8 +986,8 @@
 <!-- Home: the app's base page. The app opens here, the Home button
      lands here, and a finished session returns here. One primary
      action — today's recommendation from the Logs rotation (Start,
-     Resume, or the done state) — plus Logs, Settings and the week
-     browser, nothing else. -->
+     Resume, or the done state) — plus Logs, Settings and the Last
+     session summary, nothing else. -->
 <section class="wrap home-wrap" id="homeView" aria-label="Home" hidden>
   <div class="panel home-card">
     <h2 class="home-name" id="homeName">Welcome</h2>
@@ -974,7 +998,23 @@
     <p class="home-status" id="homeStatus"></p>
     <div class="home-links">
       <button type="button" class="ghost-btn" id="homeLogsBtn">View Logs</button>
-      <button type="button" class="ghost-btn" id="homeBrowseBtn">Browse the week</button>
+      <button type="button" class="ghost-btn" id="homeLastBtn">Last session</button>
+    </div>
+  </div>
+</section>
+
+<!-- Last session: a short summary of the most recent session in
+     this plan's Logs — its name, when it was done, the muscle areas
+     it covered, and its exercise and set totals — so nobody has to
+     remember what they trained last time. A summary only, never
+     the exercise-by-exercise list (that lives in the Review sheet
+     and the Logs). Opens over Home like Settings does. -->
+<section class="wrap home-wrap" id="lastSessionPanel" aria-label="Last session" hidden>
+  <div class="panel home-card last-session-card">
+    <h2 class="home-name">Last session</h2>
+    <div id="lastSessionBody"></div>
+    <div class="home-links">
+      <button type="button" class="ghost-btn" id="lastSessionDoneBtn">Done</button>
     </div>
   </div>
 </section>
@@ -1079,7 +1119,7 @@
   <div class="panel finish-sheet" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
     <h2 id="finishTitle">Review your workout</h2>
     <p class="fin-sub" id="finishSub">Untick anything you skipped.</p>
-    <div class="finish-scroll">
+    <div class="finish-scroll" id="finishScroll">
       <div class="finish-list" id="finishList"></div>
       <p class="finish-summary" id="finishSummary" aria-live="polite"></p>
       <div id="finishSuperset"></div>
@@ -1865,7 +1905,7 @@
      only by the tap that completes a session, and cleared the
      moment the session is closed — Done on the card, Review &
      Finish saved, leaving for Home — and by any navigation into
-     the workout view (Browse the week, the Workout tab). It is
+     the workout view (the Workout tab). It is
      never saved to storage, so reopening the app cannot restore
      it either: a finished day's ticks alone never bring the card
      back. Browsing a finished day shows the plan's session view
@@ -2826,21 +2866,27 @@
       });
       paintFinishList();
       finishOverlay.hidden = false;
+      resetFinishScroll();
       return;
     }
     reviewState = sessionSteps(k2, d2, day).map(function(st){
       if (st.kind !== "exercise") return true;
       /* A slot that was never picked was never done: it starts
          unticked, so it saves as nothing rather than as a phantom
-         exercise. A started superset only counts if it was done. */
+         exercise. A started finisher only counts if it was done. */
       if (isPickerStep(st) && !slotResolved(k2, d2, day, st)) return false;
       if (st.ex.superset && !isStepDone(k2, d2, day, st)) return false;
       return true;
     });
     paintFinishList();
     finishOverlay.hidden = false;
+    resetFinishScroll();
   }
   function closeFinish(){ if (finishOverlay) finishOverlay.hidden = true; }
+  /* Every opening starts the one scroll region at the top, so the
+     heading and the first exercise are what greet the person — the
+     finisher offer is reached by scrolling, never pre-scrolled to. */
+  function resetFinishScroll(){ var el = document.getElementById("finishScroll"); if (el) el.scrollTop = 0; }
   function paintFinishList(){
     var key = activeKey(), di = activeDayIdx(), day = activeDay();
     if (!day) return;
@@ -2858,7 +2904,7 @@
       b.innerHTML = '<span class="fin-box" aria-hidden="true">✓</span><span class="fin-main"><span class="fin-name"></span><span class="fin-meta"></span></span><span class="fin-state"></span>';
       b.querySelector(".fin-name").textContent = finPicker ? slotGroupId(ex, finFemale) + " exercise — not chosen" : ex.name;
       b.querySelector(".fin-meta").textContent = step.kind === "exercise"
-        ? (finPicker ? "No exercise was picked for this slot" : (ex.superset ? "Superset finisher · " : "") + (ex.group ? ex.group + " · " : "") + setsSummary(ex))
+        ? (finPicker ? "No exercise was picked for this slot" : (ex.superset ? "Finisher · " : "") + (ex.group ? ex.group + " · " : "") + setsSummary(ex))
         : (ex.spec || ex.group || "");
       b.querySelector(".fin-state").textContent = reviewState[si] ? "Done" : "Skipped";
       b.addEventListener("click", function(){ reviewState[si] = !reviewState[si]; paintFinishList(); });
@@ -2875,16 +2921,16 @@
     finishSummaryEl.textContent = stDone + " of " + steps.length + " exercises · " + setsDone + " of " + setsTotal + " sets done";
     paintFinishSuperset();
   }
-  /* The same one optional superset finisher offered on the
-     session-complete card belongs on this Finish screen too: it is
-     the screen every completion path lands on — the scheduled day
-     plans included, whose Finish Workout / Review & Finish buttons
-     open this sheet directly, sometimes before the complete card
-     is ever seen. Offered once (supState guards it), labelled
-     Optional and not part of the plan, starting only on tap via
-     the same startSuperset the card uses, so a started finisher
-     joins the session and counts in Logs, and a skipped one
-     records nothing. */
+  /* The same optional finisher offered on the session-complete
+     card belongs on this Finish screen too: it is the screen every
+     completion path lands on — the scheduled day plans included,
+     whose Finish Workout / Review & Finish buttons open this sheet
+     directly, sometimes before the complete card is ever seen.
+     Offered once (supState guards it), labelled Optional and not
+     part of the plan; picking one of the choices starts that single
+     exercise via the same startFinisher the card uses, so a started
+     finisher joins the session and counts in Logs, and a skipped
+     one records nothing. */
   function paintFinishSuperset(){
     if (!finishSupersetEl) return;
     finishSupersetEl.innerHTML = "";
@@ -2894,9 +2940,9 @@
     if (!day) return;
     if (supState[key + "|" + di]) return;
     var female = key === "female" || (key === "custom" && customDay && customDay.gender === "female");
-    var pair = supersetPair(key, di, day, female);
-    if (!pair) return;
-    finishSupersetEl.appendChild(supersetOfferEl(pair, function(){ closeFinish(); startSuperset(key, di, day, female); }));
+    var choices = finisherChoices(key, di, day, female);
+    if (!choices.length) return;
+    finishSupersetEl.appendChild(finisherOfferEl(choices, function(choice){ closeFinish(); startFinisher(key, di, day, female, choice); }));
   }
   function saveFinish(){
     var key = activeKey(), di = activeDayIdx(), day = activeDay();
@@ -3245,20 +3291,19 @@
     return body;
   }
 
-  /* ---------- Optional superset finisher ----------
-     Offered once, on the session-complete screen, after the last
-     planned exercise: one antagonist or complementary pair drawn
-     from the muscle groups THIS session trained — a Chest & Triceps
-     day offers a chest + triceps pair, Shoulders & Abs a shoulders
-     + abs pair, Legs a quads + hamstrings pair — never a canned
-     pair from an unrelated day. Both exercises come from the
-     library for the person's own equipment choice and neither was
-     already done in the session; if no such pair exists, there is
-     no offer. It is clearly optional and not part of the plan. It
-     starts only on a tap; started, the pair joins the session as
-     ONE combined step and banks into the Logs like any other work.
+  /* ---------- Optional finisher: pick ONE exercise ----------
+     Offered once, on the session-complete screen and on the Finish
+     review, after the last planned exercise: a short list of single
+     exercises to choose from — drawn from the muscle groups THIS
+     session trained, from the library for the person's own
+     equipment choice, none of them already done in the session.
+     The person picks ONE and focuses on it: the finisher joins the
+     session as a single ordinary step — one photo, its name, Until
+     failure, one Done — never a combined pair to alternate between.
+     It is clearly optional and not part of the plan. It starts only
+     on a tap; started, it banks into the Logs like any other work.
      Skipped, nothing is recorded. */
-  function supersetPair(key, di, day, female){
+  function finisherChoices(key, di, day, female){
     var used = {};
     day.exercises.forEach(function(e2){ used[e2.name] = true; });
     var lib;
@@ -3269,15 +3314,6 @@
     } else {
       lib = malePickerLibFor(sessionMode === "custom" && customDay && customDay.equip ? customDay.equip : equipFor("male"));
     }
-    function firstUnused(gid, test){
-      var list = lib[gid] || [];
-      for (var i = 0; i < list.length; i++){
-        if (used[list[i].name]) continue;
-        if (test && !test(list[i].name)) continue;
-        return list[i];
-      }
-      return null;
-    }
     /* The day's own groups, in session order, limited to groups the
        library can actually offer (this drops the warm-up, the
        treadmill finisher and the forearm extras). */
@@ -3286,6 +3322,23 @@
       var gid = slotGroupId(e2, female);
       if (gid && lib[gid] && dayGroups.indexOf(gid) < 0) dayGroups.push(gid);
     });
+    var out = [], seen = {};
+    function addFrom(gid, test){
+      if (out.length >= 4) return;
+      var list = lib[gid] || [];
+      for (var i = 0; i < list.length; i++){
+        var nm = list[i].name;
+        if (used[nm] || seen[nm]) continue;
+        if (test && !test(nm)) continue;
+        seen[nm] = true;
+        out.push(list[i]);
+        return;
+      }
+    }
+    /* First pass, the established antagonist pairings: the first
+       unused exercise of each paired group, so the choices lead
+       with the pairings the old combined superset would have used —
+       now as separate single exercises to pick between. */
     var PAIRS = [
       ["Chest", "Triceps"], ["Back", "Biceps"], ["Shoulders", "Abs"], ["Shoulders", "Core"],
       ["Chest", "Back"], ["Biceps", "Triceps"], ["Legs", "Glutes"], ["Glutes", "Core"],
@@ -3293,93 +3346,102 @@
       ["Shoulders", "Arms"], ["Arms", "Back"], ["Arms", "Chest"], ["Calves", "Legs"]
     ];
     for (var pi = 0; pi < PAIRS.length; pi++){
-      var g1 = PAIRS[pi][0], g2 = PAIRS[pi][1];
-      if (dayGroups.indexOf(g1) < 0 || dayGroups.indexOf(g2) < 0) continue;
-      var a1 = firstUnused(g1), b1 = firstUnused(g2);
-      if (a1 && b1 && a1.name !== b1.name) return [a1, b1];
+      if (dayGroups.indexOf(PAIRS[pi][0]) < 0 || dayGroups.indexOf(PAIRS[pi][1]) < 0) continue;
+      addFrom(PAIRS[pi][0]);
+      addFrom(PAIRS[pi][1]);
     }
-    /* No named pairing fits: the first two of today's groups that
-       each still have an exercise the session did not use. */
-    var found = [];
-    for (var gi = 0; gi < dayGroups.length && found.length < 2; gi++){
-      var e1 = firstUnused(dayGroups[gi]);
-      if (e1) found.push(e1);
+    /* Then the first unused exercise of every group trained today. */
+    for (var gi = 0; gi < dayGroups.length; gi++) addFrom(dayGroups[gi]);
+    /* A one-group Legs day still gets contrasting choices: a quads
+       movement and a hamstrings movement join the list. */
+    if (dayGroups.length === 1 && dayGroups[0] === "Legs"){
+      addFrom("Legs", function(n){ return /squat|leg press|leg extension/i.test(n); });
+      addFrom("Legs", function(n){ return /leg curl|romanian|deadlift/i.test(n); });
     }
-    if (found.length === 2) return found;
-    /* A one-group day: Legs pairs quads against hamstrings; any
-       other single group pairs its first two unused exercises. */
-    if (dayGroups.length === 1){
-      var g = dayGroups[0];
-      if (g === "Legs"){
-        var q = firstUnused(g, function(n){ return /squat|leg press|leg extension/i.test(n); });
-        var h = firstUnused(g, function(n){ return /leg curl|romanian|deadlift/i.test(n); });
-        if (q && h) return [q, h];
+    /* Fill up to four choices from today's groups, round-robin, so
+       no group hogs the list while another still has exercises. */
+    var progressed = true;
+    while (out.length < 4 && progressed){
+      progressed = false;
+      for (var fi = 0; fi < dayGroups.length && out.length < 4; fi++){
+        var n0 = out.length;
+        addFrom(dayGroups[fi]);
+        if (out.length > n0) progressed = true;
       }
-      var rest = (lib[g] || []).filter(function(e2){ return !used[e2.name]; });
-      if (rest.length >= 2) return [rest[0], rest[1]];
     }
-    return null;
+    return out;
   }
-  /* The superset offer, shared by the session-complete card and
-     the Finish sheet: in a gym, pictures speak louder than words,
-     so the pair is presented the way the picker and Now cards
-     present exercises — both photos side by side, names underneath,
-     and the wording kept to the Optional label and the Start
-     button. */
-  function supersetOfferEl(pair, onStart){
+  /* The finisher offer, shared by the session-complete card and
+     the Finish sheet: the Optional label, the "still have energy?"
+     heading, and one tappable row per choice — photo, name, Until
+     failure — presented the way the picker presents exercises.
+     Tapping a row starts that exercise, alone, as the finisher. */
+  function finisherOfferEl(choices, onPick){
     var offer = document.createElement("div");
     offer.className = "superset-offer";
     var tag = document.createElement("span");
     tag.className = "so-tag";
     tag.textContent = "Optional";
     offer.appendChild(tag);
-    var pics = document.createElement("div");
-    pics.className = "so-pics";
-    pair.forEach(function(ex){
-      var fig = document.createElement("figure");
-      fig.className = "so-pic";
-      if (ex.img){
+    var title = document.createElement("span");
+    title.className = "so-title";
+    title.textContent = "Still have energy?";
+    offer.appendChild(title);
+    var text = document.createElement("p");
+    text.className = "so-text";
+    text.textContent = "Pick one finisher — one exercise, on its own, until failure.";
+    offer.appendChild(text);
+    var list = document.createElement("div");
+    list.className = "pick-list";
+    choices.forEach(function(choice){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pick-choice";
+      b.setAttribute("aria-label", "Start the finisher: " + choice.name);
+      if (choice.img){
         var im = document.createElement("img");
-        im.src = imgSrc(ex.img);
-        im.alt = "Photo of " + ex.name + " being performed";
+        im.src = imgSrc(choice.img);
+        im.alt = "";
         im.loading = "lazy";
-        fig.appendChild(im);
+        b.appendChild(im);
       }
-      var cap = document.createElement("figcaption");
-      cap.textContent = ex.name;
-      fig.appendChild(cap);
-      pics.appendChild(fig);
+      var main = document.createElement("span");
+      main.className = "pk-main";
+      var nm = document.createElement("span");
+      nm.className = "pk-name";
+      nm.textContent = choice.name;
+      main.appendChild(nm);
+      var meta = document.createElement("span");
+      meta.className = "pk-meta";
+      meta.textContent = (choice.group ? choice.group + " · " : "") + "Until failure";
+      main.appendChild(meta);
+      b.appendChild(main);
+      var chev = document.createElement("span");
+      chev.className = "pk-chev";
+      chev.setAttribute("aria-hidden", "true");
+      chev.textContent = "›";
+      b.appendChild(chev);
+      b.addEventListener("click", function(){ onPick(choice); });
+      list.appendChild(b);
     });
-    offer.appendChild(pics);
-    var soBtn = document.createElement("button");
-    soBtn.type = "button";
-    soBtn.className = "primary-btn so-btn";
-    soBtn.textContent = "Start the superset";
-    soBtn.addEventListener("click", onStart);
-    offer.appendChild(soBtn);
+    offer.appendChild(list);
     return offer;
   }
-  function startSuperset(key, di, day, female){
-    var pair = supersetPair(key, di, day, female);
-    if (!pair) return;
+  function startFinisher(key, di, day, female, choice){
+    if (!choice) return;
     var gender = female ? "female" : "male";
-    var exA = dressedChoice(pair[0], gender);
-    var exB = dressedChoice(pair[1], gender);
-    /* ONE superset, not two exercises: the pair joins the session
-       as a single combined step — both photos on one card, one
-       Done that completes the pair together, run until failure. */
-    var combo = {
-      group: "Superset",
-      name: exA.name + " + " + exB.name,
-      reps: exA.reps.slice(),
-      img: exA.img || null,
-      superset: true,
-      supersetPair: [exA, exB],
-      spec: "No rest between. Until failure."
-    };
+    var exF = dressedChoice(choice, gender);
+    /* ONE exercise, on its own: the chosen finisher joins the
+       session as a single step — one photo, its name, Until
+       failure, one Done. The superset flag stays on the record: it
+       is what keeps the step out of the picker and makes the
+       review count it only when it was actually done. There is no
+       pair and no supersetPair any more. */
+    exF.superset = true;
+    exF.spec = "Until failure.";
     var firstEi = day.exercises.length;
-    day.exercises.push(combo);
-    if (key !== "custom") extras[key + "|" + di] = [combo];
+    day.exercises.push(exF);
+    if (key !== "custom") extras[key + "|" + di] = [exF];
     supState[key + "|" + di] = "started";
     var steps = sessionSteps(key, di, day);
     for (var i = 0; i < steps.length; i++){
@@ -3881,6 +3943,7 @@
      resumed from the start flow as before. */
   function goHome(){
     settingsOpen = false;
+    lastSessionOpen = false;
     /* Leaving for Home closes any finished session for good: its
        completion card is dismissed here and never comes back. */
     completeLive = {};
@@ -3893,7 +3956,7 @@
   /* ---------- Home page ----------
      The app's base: name and plan, today's recommendation from the
      Logs rotation as the one primary action, a short today status,
-     and entries to Logs, Settings and the week browser. Start goes
+     and entries to Logs, Settings and the Last session summary. Start goes
      straight to the recommendation when nothing is owed; anything
      the flow still has to ask (plan, goal, equipment, the level
      suggestion, the last-session question) is asked by the flow
@@ -3951,6 +4014,106 @@
       statusEl.textContent = "Today is " + todayName + " · nothing trained yet today.";
     }
   }
+  /* ---------- Last session: the summary Home remembers ----------
+     The Home button that used to browse the week's plan now opens
+     this instead: the most recent session in this plan's Logs,
+     summarised in a few lines — its name, when it was done, the
+     muscle areas it covered, and its exercise and set totals — so
+     nobody has to memorise what they trained last time. A summary
+     only: the exercise-by-exercise list stays in the Review sheet
+     and the Logs, where it belongs. Starting a different session
+     is untouched: it lives in the flow's "Train a different day
+     instead" path. */
+  var lastSessionOpen = false;
+  function lastSessionRecord(){
+    var best = null, bestDate = null;
+    historyForGender().forEach(function(r){
+      var d = parseKey(r.date);
+      if (d && (!bestDate || d.getTime() >= bestDate.getTime())){ best = r; bestDate = d; }
+    });
+    return best;
+  }
+  function lastSessionWhen(r){
+    var d = parseKey(r.date), sd = splitDate(r.date);
+    if (!d || !sd) return r.date || "";
+    var label = sd.label + (d.getFullYear() !== new Date().getFullYear() ? ", " + d.getFullYear() : "");
+    if (r.date === todayKey()) return "Today · " + label;
+    var y = new Date();
+    y.setDate(y.getDate() - 1);
+    var yk = y.getFullYear() + "-" + (y.getMonth() + 1) + "-" + y.getDate();
+    if (r.date === yk) return "Yesterday · " + label;
+    return WEEKDAY_NAMES[d.getDay()] + " · " + label;
+  }
+  function exerciseCountOfRecord(r){
+    var days = PLANS[r.plan] || [];
+    var day = null;
+    days.forEach(function(d){ if (d.short && d.short.toLowerCase() === r.day) day = d; });
+    return day ? day.exercises.length : 0;
+  }
+  function paintLastSession(){
+    var body = document.getElementById("lastSessionBody");
+    if (!body) return;
+    body.innerHTML = "";
+    var r = lastSessionRecord();
+    if (!r){
+      var empty = document.createElement("p");
+      empty.className = "last-session-empty";
+      empty.textContent = "No sessions yet.";
+      body.appendChild(empty);
+      return;
+    }
+    var groups = groupsOfRecord(r);
+    var name = document.createElement("p");
+    name.className = "last-session-name";
+    name.textContent = labelOfRecord(r, groups);
+    body.appendChild(name);
+    /* The header summary, in the form the person asked for —
+       status, the total sets done, their level or tier, and the
+       equipment they trained with: "Completed · 26 sets total ·
+       Intermediate · Gym". A session banked short of its full set
+       count reads "Ended early" instead of "Completed". Her level
+       and place ride on the record itself; his tier and equipment
+       are his standing answers, the only place they live. */
+    var head = document.createElement("p");
+    head.className = "last-session-head";
+    var complete = (r.total || 0) > 0 && (r.done || 0) >= (r.total || 0);
+    var bits = [complete ? "Completed" : "Ended early", (r.done || 0) + " sets total"];
+    if (r.gender === "female"){
+      var lvl = r.level || profile.level;
+      if (lvl) bits.push("Level " + lvl);
+      bits.push((r.place || profile.place) === "home" ? "No equipment" : "Gym");
+    } else {
+      bits.push(levelFor("male") === 1 ? "Beginner" : "Intermediate");
+      bits.push(equipFor("male") === "home" ? "No equipment" : "Gym");
+    }
+    head.textContent = bits.join(" · ");
+    body.appendChild(head);
+    var when = document.createElement("p");
+    when.className = "last-session-line";
+    when.textContent = lastSessionWhen(r);
+    body.appendChild(when);
+    var areaBits = groups.slice();
+    var exCount = exerciseCountOfRecord(r);
+    if (exCount) areaBits.push(exCount + (exCount === 1 ? " exercise" : " exercises"));
+    if (areaBits.length){
+      var areas = document.createElement("p");
+      areas.className = "last-session-line";
+      areas.textContent = areaBits.join(" · ");
+      body.appendChild(areas);
+    }
+  }
+  function openLastSession(){
+    settingsOpen = false;
+    lastSessionOpen = true;
+    paintLastSession();
+    applyChrome();
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+  function closeLastSession(){
+    lastSessionOpen = false;
+    applyChrome();
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
   function homeStart(){
     var st = homeState();
     if (st === "resume"){
@@ -3993,6 +4156,7 @@
     document.body.classList.toggle("mode-training", training);
     document.body.classList.toggle("mode-home", home);
     document.body.classList.toggle("settings-open", settingsOpen);
+    document.body.classList.toggle("last-session-open", lastSessionOpen);
     if (flowViewEl) flowViewEl.style.display = setup ? "" : "none";
     if (workoutMain) workoutMain.style.display = training ? "" : "none";
     if (weekbarEl) weekbarEl.style.display = "none";
@@ -4001,7 +4165,9 @@
     /* While Settings is open it is the only page on screen: Home
        (and Logs) are hidden outright, not left peeking out from
        behind or below the panel. */
-    if (homeEl) homeEl.hidden = !home || settingsOpen;
+    if (homeEl) homeEl.hidden = !home || settingsOpen || lastSessionOpen;
+    var lsPanel = document.getElementById("lastSessionPanel");
+    if (lsPanel) lsPanel.style.display = (home && lastSessionOpen) ? "" : "none";
     if (cardsEl) cardsEl.style.display = home ? "none" : "";
     if (home) paintHome();
     var mainScreen = training || logs || home;
@@ -4021,6 +4187,7 @@
   }
   function toggleSettings(){
     settingsOpen = !settingsOpen;
+    if (settingsOpen) lastSessionOpen = false;
     /* Settings always opens on the lean list, never mid-editor. */
     closeSettingEditor();
     /* Repaint on open so the panel always shows the current goal,
@@ -4102,8 +4269,8 @@
     paintStepBar(total, doneSteps, allDone ? -1 : cur);
     /* A fully-ticked day renders the completion card ONLY while
        its finishing moment is still live (see completeLive). A
-       finished day reached any other way — Browse the week, the
-       Workout tab, a reopen, switching days — renders the normal
+       finished day reached any other way — the Workout tab, a
+       reopen, switching days — renders the normal
        session view below, every step ticked, so browsing is never
        hijacked by a session that is already over. */
     if (allDone && completeLive[key + "|" + di]){
@@ -4131,7 +4298,7 @@
         row.innerHTML = '<span class="complete-check" aria-hidden="true">✓</span><span class="complete-main"><span class="complete-name"></span><span class="complete-meta"></span></span>';
         row.querySelector(".complete-name").textContent = exs.name;
         row.querySelector(".complete-meta").textContent = st.kind === "exercise"
-          ? (exs.superset ? "Superset finisher · " : "") + (exs.group ? exs.group + " · " : "") + setsSummary(exs)
+          ? (exs.superset ? "Finisher · " : "") + (exs.group ? exs.group + " · " : "") + setsSummary(exs)
           : (exs.spec || exs.group || "");
         sum.appendChild(row);
       });
@@ -4160,14 +4327,14 @@
         goHome();
       });
       compBody.appendChild(doneBtn);
-      /* One optional superset finisher, offered once, here at the
-         end of the session: an antagonist pair from the library.
-         Starting it adds the pair as one combined step; leaving
-         it records nothing. */
+      /* The optional finisher, offered once, here at the end of
+         the session: single exercises from today's groups to pick
+         ONE from. Starting one adds it as a single step of its
+         own; leaving them all records nothing. */
       if (!supState[key + "|" + di]){
-        var pair0 = supersetPair(key, di, day, !!isFemale);
-        if (pair0){
-          compBody.appendChild(supersetOfferEl(pair0, function(){ startSuperset(key, di, day, !!isFemale); }));
+        var choices0 = finisherChoices(key, di, day, !!isFemale);
+        if (choices0.length){
+          compBody.appendChild(finisherOfferEl(choices0, function(choice){ startFinisher(key, di, day, !!isFemale, choice); }));
         }
       }
       comp.appendChild(compBody);
@@ -4338,7 +4505,7 @@
       var rowPicker = isPickerStep(st) && !slotResolved(key, di, day, st);
       row.querySelector(".tr-name").textContent = rowPicker ? "Choose your " + slotGroupId(ex2, !!isFemale) + " exercise" : ex2.name;
       row.querySelector(".tr-meta").textContent = st.kind === "exercise"
-        ? (ex2.superset ? "Superset finisher · " : "") + (rowPicker ? slotGroupId(ex2, !!isFemale) + " · you pick when you reach it" : (ex2.group ? ex2.group + " · " : "") + setsSummary(ex2))
+        ? (ex2.superset ? "Finisher · " : "") + (rowPicker ? slotGroupId(ex2, !!isFemale) + " · you pick when you reach it" : (ex2.group ? ex2.group + " · " : "") + setsSummary(ex2))
         : (ex2.spec || ex2.group || "");
       row.querySelector(".tr-state").textContent = done2 ? "Done" : (i === cur && !allDone ? (rowPicker ? "Pick" : "Now") : "");
       row.addEventListener("click", function(){
@@ -4729,7 +4896,8 @@
   document.getElementById("homeStartBtn").addEventListener("click", homeStart);
   document.getElementById("homeMoreBtn").addEventListener("click", homeAnother);
   document.getElementById("homeLogsBtn").addEventListener("click", function(){ setView("logs"); });
-  document.getElementById("homeBrowseBtn").addEventListener("click", function(){ flowDismissed = true; setView("workout"); });
+  document.getElementById("homeLastBtn").addEventListener("click", openLastSession);
+  document.getElementById("lastSessionDoneBtn").addEventListener("click", closeLastSession);
   document.getElementById("finishCancelBtn").addEventListener("click", closeFinish);
   if (flowBackBtn) flowBackBtn.addEventListener("click", flowBack);
   document.getElementById("changeSessionBtn").addEventListener("click", function(){
@@ -4771,6 +4939,7 @@
   var weekbarEl = document.querySelector(".weekbar");
   function setView(v){
     settingsOpen = false;
+    lastSessionOpen = false;
     if (v === "logs"){
       appMode = "logs";
       currentView = "logs";
@@ -4778,8 +4947,8 @@
       currentView = "workout";
       /* Entering the workout view is browsing, never a return to
          a finished session's completion card: dismiss any live
-         completion moment and repaint below, so Browse the week
-         and the Workout tab always land on the plan's session
+         completion moment and repaint below, so the Workout tab
+         always lands on the plan's session
          view, whatever state today's session is in. */
       completeLive = {};
       appMode = (sessionStarted || flowDismissed) ? "training" : "setup";
