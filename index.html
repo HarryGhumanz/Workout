@@ -664,10 +664,19 @@
   /* Each training step is its own full screen: the step card fills
      the viewport when a step change lands on it, so the previous
      step never peeks above or below and there is nothing to scroll
-     between steps. A clear Back control sits at the top of the
-     card — back one step, or out to change the session. */
+     between steps. The secondary controls — Back and End session —
+     sit together as a pair at the bottom of the card, below the
+     primary action: Back goes back one step, or out to change the
+     session on the first step. */
   .cards.train-mode .train-now{ min-height:calc(100dvh - 108px); }
   .step-back-btn{ min-height:40px; padding:6px 14px; font-size:.9rem; margin-bottom:14px; }
+  /* Back + End session: one paired row pinned to the bottom of
+     every step screen, below the primary Done button. */
+  .train-step-footer{ display:flex; gap:10px; align-items:stretch; margin-top:14px; width:100%; }
+  .train-step-footer.is-bottom{ margin-top:auto; padding-top:16px; }
+  .train-step-footer .step-back-btn,
+  .train-step-footer .end-session-btn{ flex:1 1 0; margin:0; min-height:44px; padding:6px 14px;
+    font-size:.92rem; display:inline-flex; align-items:center; justify-content:center; text-align:center; }
 
   /* ---------- Step screens are a true full-viewport layer ----------
      While a setup question or a training step is on screen, that
@@ -2422,6 +2431,18 @@
     b.addEventListener("click", function(){ openFinish(true); });
     return b;
   }
+  /* The paired secondary controls for a step screen: Back and
+     (once anything is done) End session, side by side in one row
+     at the bottom of the card, below the primary action. When the
+     card has no primary button above it (the pickers), the row
+     itself is pushed to the bottom of the full-height card. */
+  function stepFooterEl(cur, doneSteps, pushToBottom){
+    var row = document.createElement("div");
+    row.className = "train-step-footer" + (pushToBottom ? " is-bottom" : "");
+    row.appendChild(stepBackBtnEl(cur));
+    if (doneSteps > 0) row.appendChild(endSessionBtnEl());
+    return row;
+  }
 
   /* ---------- Segmented step progress ---------- */
   var stepBarEl = document.getElementById("stepBar");
@@ -3091,7 +3112,6 @@
     var gid = slotGroupId(step.ex, female);
     var body = document.createElement("div");
     body.className = "train-body";
-    body.appendChild(stepBackBtnEl(cur));
     var kicker = document.createElement("div");
     kicker.className = "train-kicker";
     var kspan = document.createElement("span");
@@ -3140,7 +3160,7 @@
       list.appendChild(b);
     });
     body.appendChild(list);
-    if (doneSteps > 0) body.appendChild(endSessionBtnEl());
+    body.appendChild(stepFooterEl(cur, doneSteps, true));
     return body;
   }
 
@@ -4066,7 +4086,6 @@
       }
       var body = document.createElement("div");
       body.className = "train-body";
-      body.appendChild(stepBackBtnEl(cur));
       var kicker = document.createElement("div");
       kicker.className = "train-kicker";
       var kspan = document.createElement("span");
@@ -4128,7 +4147,7 @@
         body.appendChild(cheer);
       }
       body.appendChild(nextBtn);
-      if (doneSteps > 0) body.appendChild(endSessionBtnEl());
+      body.appendChild(stepFooterEl(cur, doneSteps, false));
       card.appendChild(body);
       cardsEl.appendChild(card);
       if (nxIdx >= 0){
