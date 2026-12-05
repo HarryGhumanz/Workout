@@ -429,6 +429,15 @@
   .journey-sub{ margin:auto 0 0; padding-top:10px; color:var(--ink-faint); font-size:.82rem; }
   /* Inner Logs pages: a round back button beside the title. */
   .inner-head{ display:flex; align-items:center; gap:10px; }
+  /* Logs sub-tabs: full width, three equal parts. With the tabs,
+     Sessions and Journey need no back button of their own. */
+  .logs-tabs{ display:flex; width:100%; margin-bottom:12px; padding:3px; }
+  .logs-tabs[hidden]{ display:none; }
+  .logs-tabs .seg-btn{ flex:1 1 0; min-height:36px; padding:4px 6px; font-size:.92rem; }
+  .logs-tabs .seg-btn[aria-pressed="true"]{ background:var(--accent); color:var(--accent-ink); }
+  #logsAllView .inner-head, #logsJourneyView .inner-head, #logsLanding > h2{ display:none; }
+  #logsAllView .all-stats, #logsJourneyView .journey-now{ margin-top:0; }
+  #logsLanding > .logs-sec-head:first-of-type{ margin-top:0; }
   .inner-head .logs-inner-title{ margin:0; }
   .inner-back{ flex:none; width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--tile); color:var(--ink); font-size:1.5rem; line-height:1; padding:0 0 3px; cursor:pointer; }
   /* All sessions: totals strip, then rows grouped by month. */
@@ -456,9 +465,6 @@
   .backup-row h3{ margin:0 0 4px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.3rem; text-transform:uppercase; letter-spacing:.04em; }
   .backup-row p{ margin:0 0 12px; color:var(--ink-soft); font-size:.92rem; }
   .backup-actions{ display:flex; flex-wrap:wrap; gap:8px; }
-  #settingsPanel .backup-row{ margin:14px 0 10px; padding-top:12px; }
-  #settingsPanel .backup-actions{ flex-wrap:nowrap; }
-  #settingsPanel .backup-actions > *{ flex:1 1 0; min-width:0; justify-content:center; text-align:center; white-space:nowrap; font-size:.92rem; padding-left:6px; padding-right:6px; }
   .backup-status{ margin:10px 0 0; color:var(--accent); font-size:.9rem; font-weight:600; }
   .backup-status:empty{ display:none; }
 
@@ -900,7 +906,7 @@
      grouped directly under it — only the Home button rests at the
      bottom of the step. The element just above Home keeps a clear
      gap from it even on steps tall enough to scroll. */
-  body.mode-setup #flowBody .flow-home-btn{ margin-top:auto; }
+  body.mode-setup #flowBody .flow-foot{ margin-top:auto; }
   body.mode-setup #flowBody > :nth-last-child(2){ margin-bottom:12px; }
   body.mode-training #cards{ position:fixed; inset:0; left:0; right:0; z-index:54; overflow-y:auto; overflow-x:clip; overscroll-behavior:contain; touch-action:pan-y;
     width:100%; max-width:none; margin:0;
@@ -922,6 +928,10 @@
      Now card and on the completion card. */
   body.mode-training #cards .train-body .train-next-btn,
   body.mode-training #cards .train-complete .train-next-btn{ margin-top:auto; }
+  /* margin-top:auto pins Done to the bottom but gives no gap when the
+     card is full: the line above Done keeps a clear 16px of its own. */
+  body.mode-training #cards .train-body > :has(+ .train-next-btn),
+  body.mode-training #cards .train-complete > :has(+ .train-next-btn){ margin-bottom:16px; }
   body.mode-training #cards .train-upnext,
   body.mode-training #cards .train-list-toggle,
   body.mode-training #cards > div{ max-width:430px; margin-left:auto; margin-right:auto; width:100%; }
@@ -1015,7 +1025,18 @@
   .so-pic figcaption{ margin-top:6px; text-align:center; font-weight:700; font-size:.98rem; line-height:1.2; color:var(--ink); }
   /* ---------- Settings: lean row list + one-choice editor ---------- */
   .set-row{ display:flex; align-items:center; gap:14px; width:100%; padding:12px 6px; background:none; border:none; border-bottom:1px solid var(--line); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
-  #settingsList .set-row:last-child{ border-bottom:none; }
+  /* Settings: rows in rounded groups under small headings (You,
+     Training, Your data). The group's 1px gap shows its line
+     colour between rows, so hidden rows never leave a stray line.
+     These rules reset the unrelated .set-row checklist styles. */
+  .set-group-title{ margin:12px 4px 5px; font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint); }
+  #settingsList > .set-group-title:first-child{ margin-top:6px; }
+  .set-group{ display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  #settingsList .set-row{ margin:0; min-height:44px; padding:10px 14px; border:0; border-radius:0; background:var(--tile); gap:10px; box-sizing:border-box; }
+  #settingsList .set-row:active{ background:var(--surface-2); }
+  .set-chev{ color:var(--ink-faint); font-size:1.2rem; line-height:1; }
+  #settingsList .backup-status{ margin:8px 4px 0; }
+  #settingsList{ margin-bottom:14px; }
   .set-label{ font-weight:700; font-size:1.02rem; }
   .set-value{ margin-left:auto; color:var(--ink-soft); font-weight:600; text-align:right; }
   .set-chev{ color:var(--ink-soft); font-size:1.3rem; line-height:1; flex:none; }
@@ -1044,6 +1065,8 @@
     button:active{ transform:none; }
   }
   .flow-home-btn{ margin-top:12px; }
+  .flow-foot{ display:flex; gap:10px; margin-top:12px; }
+  .flow-foot > button{ flex:1 1 0; margin:0; min-height:48px; }
 
   /* ---------- Portrait only ----------
      The app is locked upright: on a phone held sideways (a
@@ -1216,14 +1239,27 @@
          small focused editor; picking closes back to the list.
          No explanatory paragraphs anywhere in Settings. -->
     <div id="settingsList">
-      <button type="button" class="set-row" data-editor="plan"><span class="set-label">Plan</span><span class="set-value" id="setValPlan">Male</span><span class="set-chev" aria-hidden="true">›</span></button>
-      <button type="button" class="set-row" data-editor="name"><span class="set-label">Name</span><span class="set-value" id="setValName">—</span><span class="set-chev" aria-hidden="true">›</span></button>
-      <button type="button" class="set-row" data-editor="goal"><span class="set-label">Goal</span><span class="set-value" id="setValGoal">—</span><span class="set-chev" aria-hidden="true">›</span></button>
-      <button type="button" class="set-row" id="setRowTier" data-editor="tier"><span class="set-label">Level</span><span class="set-value" id="setValTier">—</span><span class="set-chev" aria-hidden="true">›</span></button>
-      <button type="button" class="set-row" id="setRowWeek" data-editor="week"><span class="set-label">Week</span><span class="set-value" id="setValWeek">—</span><span class="set-chev" aria-hidden="true">›</span></button>
-      <button type="button" class="set-row" id="setRowPlace" data-editor="place"><span class="set-label">Training at</span><span class="set-value" id="setValPlace">—</span><span class="set-chev" aria-hidden="true">›</span></button>
-      <button type="button" class="set-row" id="setRowTread" data-editor="treadmill"><span class="set-label">Treadmill</span><span class="set-value" id="setValTread">—</span><span class="set-chev" aria-hidden="true">›</span></button>
-      <button type="button" class="set-row" id="setRowLevel" data-editor="level"><span class="set-label">Level</span><span class="set-value" id="setValLevel">—</span><span class="set-chev" aria-hidden="true">›</span></button>
+      <p class="set-group-title">You</p>
+      <div class="set-group">
+        <button type="button" class="set-row" data-editor="name"><span class="set-label">Name</span><span class="set-value" id="setValName">—</span><span class="set-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="set-row" data-editor="plan"><span class="set-label">Plan</span><span class="set-value" id="setValPlan">Male</span><span class="set-chev" aria-hidden="true">›</span></button>
+      </div>
+      <p class="set-group-title">Training</p>
+      <div class="set-group">
+        <button type="button" class="set-row" data-editor="goal"><span class="set-label">Goal</span><span class="set-value" id="setValGoal">—</span><span class="set-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="set-row" id="setRowTier" data-editor="tier"><span class="set-label">Level</span><span class="set-value" id="setValTier">—</span><span class="set-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="set-row" id="setRowWeek" data-editor="week"><span class="set-label">Week</span><span class="set-value" id="setValWeek">—</span><span class="set-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="set-row" id="setRowPlace" data-editor="place"><span class="set-label">Training at</span><span class="set-value" id="setValPlace">—</span><span class="set-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="set-row" id="setRowTread" data-editor="treadmill"><span class="set-label">Treadmill</span><span class="set-value" id="setValTread">—</span><span class="set-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="set-row" id="setRowLevel" data-editor="level"><span class="set-label">Level</span><span class="set-value" id="setValLevel">—</span><span class="set-chev" aria-hidden="true">›</span></button>
+      </div>
+      <p class="set-group-title">Your data</p>
+      <div class="set-group">
+        <button type="button" class="set-row" id="backupBtn"><span class="set-label">Back up my logs</span><span class="set-value">Save a file</span><span class="set-chev" aria-hidden="true">›</span></button>
+        <label class="set-row" for="restoreInput"><span class="set-label">Restore from backup</span><span class="set-value">Open a file</span><span class="set-chev" aria-hidden="true">›</span></label>
+      </div>
+      <input type="file" id="restoreInput" accept=".json,application/json" hidden />
+      <p class="backup-status" id="backupStatus" aria-live="polite"></p>
     </div>
     <div id="settingsEditor" hidden>
       <button type="button" class="link-btn set-back" id="settingsBackBtn">← Settings</button>
@@ -1281,17 +1317,6 @@
           <button type="button" class="seg-btn" id="level4Btn" aria-pressed="false">4 · Confident</button>
         </div>
       </div>
-    </div>
-    <!-- Backup lives in Settings: rarely used, and it kept Logs
-         from fitting one screen. -->
-    <div class="backup-row">
-      <h3>Keep a copy</h3>
-      <div class="backup-actions">
-        <button type="button" class="primary-btn" id="backupBtn">Back up my logs</button>
-        <label class="ghost-btn" for="restoreInput" style="display:inline-flex; align-items:center;">Restore from backup</label>
-        <input type="file" id="restoreInput" accept=".json,application/json" hidden />
-      </div>
-      <p class="backup-status" id="backupStatus" aria-live="polite"></p>
     </div>
     <button type="button" class="ghost-btn settings-done-btn" id="settingsDoneBtn">Done</button>
   </div>
@@ -1380,6 +1405,11 @@
          doors; only those inner lists scroll. Nothing here repeats
          Home: no rings, no stats strip — the same training told as
          a story over time instead of a glance at this week. -->
+    <div class="seg logs-tabs" id="logsTabs" role="group" aria-label="Logs sections">
+      <button type="button" class="seg-btn" data-panel="landing" aria-pressed="true">Overview</button>
+      <button type="button" class="seg-btn" data-panel="all" aria-pressed="false">Sessions</button>
+      <button type="button" class="seg-btn" data-panel="journey" aria-pressed="false">Journey</button>
+    </div>
     <div id="logsLanding">
       <h2>Logs · <span class="logs-nick" id="logsNick">…</span></h2>
       <div class="logs-sec-head">
@@ -1838,7 +1868,9 @@
   /* The info bar that sits under each exercise photo: the published
      anatomy image for that exercise, a gold divider, the main-muscle
      name with its helpers, and the sets-done pill on the right. */
-  function infoBarEl(m, name, doneCount, total){
+  /* time: set for warm-ups ("5–10 min"), which have no sets: the
+     pill shows the time, then Done, and the tag reads Works. */
+  function infoBarEl(m, name, doneCount, total, time){
     var d = document.createElement("div");
     d.className = "info-bar";
     var html = "";
@@ -1855,7 +1887,8 @@
       d.querySelector(".mm-text").appendChild(sec);
     }
     var count = d.querySelector(".ex-count");
-    count.textContent = doneCount + "/" + total + " sets";
+    count.textContent = time ? (doneCount >= total ? "Done" : time) : doneCount + "/" + total + " sets";
+    if (time) d.querySelector(".mm-tag").textContent = "Works";
     if (doneCount === total) count.classList.add("full");
     return d;
   }
@@ -3410,20 +3443,20 @@
     if (profile.gender === "male" && maleHome()){
       return {
         group: "Warm-Up", name: "March in Place", reps: [5], unit: "min",
-        spec: "Warm up: march in place and circle your arms, 5 minutes, as you prefer.",
+        spec: "March in place and circle your arms for about 5 minutes.", cue: "Easy pace · loosen up", time: "5 min",
         img: "exercises/photo-home-march-in-place.jpg"
       };
     }
     return {
       group: "Warm-Up", name: "Treadmill Walk", reps: [5], unit: "min",
-      spec: "Warm up: treadmill walk, 5 to 10 minutes, as you prefer.",
+      spec: "Walk at an easy pace for 5 to 10 minutes. Get warm, not tired.", cue: "Easy pace · breathe easy", time: "5–10 min",
       img: profile.gender === "female" ? "exercises/her-treadmill.jpg" : "exercises/photo-treadmill-warmup.jpg"
     };
   }
   function stretchExercise(){
     return {
       group: "Warm-Up", name: "Stretching", reps: [5], unit: "min",
-      spec: "Loosen up: gentle stretching for a few minutes — neck, shoulders, back, hips and legs, as you prefer.",
+      spec: "A few easy minutes for your neck, shoulders, back, hips and legs.", cue: "Gentle · no bouncing", time: "5 min",
       img: "exercises/her-stretching.jpg"
     };
   }
@@ -4552,7 +4585,11 @@
     if (!flowBodyEl) return;
     if (flowViewEl) flowViewEl.scrollTop = 0;
     flowBodyEl.innerHTML = "";
-    if (flowBackBtn) flowBackBtn.style.display = flowStep === "plan" ? "none" : "";
+    /* No Back on a flow's first screen: the plan picker, and the
+       recommendation when Start opened it directly (Home is the
+       way out there). It shows when an earlier question led here. */
+    var fbb = flowBackBtn || document.getElementById("flowBackBtn");
+    if (fbb) fbb.style.display = (flowStep === "plan" || (flowStep === "rec" && !recManual)) ? "none" : "";
     function q(txt){
       var h = document.createElement("h2");
       h.className = "flow-q";
@@ -4881,7 +4918,15 @@
     homeBtn.className = "ghost-btn flow-home-btn";
     homeBtn.textContent = "Home";
     homeBtn.addEventListener("click", goHome);
-    flowBodyEl.appendChild(homeBtn);
+    /* Back and Home share one row at the bottom, like Back and End
+       session on the workout screens; Home fills it when there is
+       no Back. */
+    var foot = document.createElement("div");
+    foot.className = "flow-foot";
+    var backEl = flowBackBtn || document.getElementById("flowBackBtn");
+    if (backEl) foot.appendChild(backEl);
+    foot.appendChild(homeBtn);
+    flowBodyEl.appendChild(foot);
     paintFlowBar();
     /* Strict steps: every question screen lands at its own top,
        instantly — the previous question never peeks into this one. */
@@ -5506,14 +5551,14 @@
       if (m){
         var dc = step.kind === "exercise" ? exDoneCount(key, di, step.ei, ex) : (isStepDone(key, di, day, step) ? 1 : 0);
         var tt = step.kind === "exercise" ? ex.reps.length : 1;
-        card.appendChild(infoBarEl(m, ex.name, dc, tt));
+        card.appendChild(infoBarEl(m, ex.name, dc, tt, step.kind === "exercise" && ex.group !== "Warm-Up" ? "" : ex.time));
       }
       var body = document.createElement("div");
       body.className = "train-body";
       var kicker = document.createElement("div");
       kicker.className = "train-kicker";
       var kspan = document.createElement("span");
-      kspan.textContent = (step.kind === "exercise" && ex.group !== "Warm-Up" ? "Now" : "Warm-up") + " - " + (cur + 1) + " of " + total;
+      kspan.textContent = (step.kind === "exercise" && ex.group !== "Warm-Up" ? "Now" : "Warm-up") + " · " + (cur + 1) + " of " + total;
       kicker.appendChild(kspan);
       if (ex.group && ex.group !== "Warm-Up"){
         var gspan = document.createElement("span");
@@ -5570,7 +5615,7 @@
          the goal-and-level cue. Under it, one small rest line
          for strength work only. No sentences, no timers. */
       if (!ex.superset){
-        var cueText = ex.cue || effortCue(isFemale ? "female" : "male");
+        var cueText = ex.cue || (ex.group === "Warm-Up" || step.kind !== "exercise" ? "Easy pace · breathe easy" : effortCue(isFemale ? "female" : "male"));
         if (cueText){
           var cueEl = document.createElement("p");
           cueEl.className = "train-effort";
@@ -5600,7 +5645,7 @@
         var nxStep0 = steps[nxIdx];
         var nxPicker0 = isPickerStep(nxStep0) && !slotResolved(key, di, day, nxStep0);
         nextBtn.innerHTML = "<span>" + (nxStep0.kind === "exercise" ? "Done — Next Exercise" : "Done — Next") + '<span class="tn-sub"></span></span>';
-        nextBtn.querySelector(".tn-sub").textContent = "Next: " + (nxPicker0 ? "Choose your " + slotGroupId(nxStep0.ex, !!isFemale) + " exercise" : nxStep0.ex.name);
+        nextBtn.querySelector(".tn-sub").textContent = "Next: " + (nxPicker0 ? "Pick a " + slotGroupId(nxStep0.ex, !!isFemale) + " exercise" : nxStep0.ex.name);
       }
       nextBtn.addEventListener("click", onNext);
       /* Near the end, one short motivational line — large and
@@ -5670,7 +5715,7 @@
       row.innerHTML = '<span class="tr-num" aria-hidden="true"></span><span class="tr-main"><span class="tr-name"></span><span class="tr-meta"></span></span><span class="tr-state"></span>';
       row.querySelector(".tr-num").textContent = done2 ? "✓" : (i + 1);
       var rowPicker = isPickerStep(st) && !slotResolved(key, di, day, st);
-      row.querySelector(".tr-name").textContent = rowPicker ? "Choose your " + slotGroupId(ex2, !!isFemale) + " exercise" : ex2.name;
+      row.querySelector(".tr-name").textContent = rowPicker ? "Pick a " + slotGroupId(ex2, !!isFemale) + " exercise" : ex2.name;
       row.querySelector(".tr-meta").textContent = st.kind === "exercise"
         ? (ex2.superset ? "Finisher · " : "") + (rowPicker ? slotGroupId(ex2, !!isFemale) + " · you pick when you reach it" : (ex2.group ? ex2.group + " · " : "") + setsSummary(ex2))
         : (ex2.spec || ex2.group || "");
@@ -6046,7 +6091,7 @@
      Back link returns to the list; picking any value in an editor
      applies it (the button's own handler runs first) and closes
      straight back to the list. */
-  Array.prototype.forEach.call(document.querySelectorAll(".set-row"), function(row){
+  Array.prototype.forEach.call(document.querySelectorAll(".set-row[data-editor]"), function(row){
     row.addEventListener("click", function(){ openSettingEditor(row.getAttribute("data-editor")); });
   });
   document.getElementById("settingsBackBtn").addEventListener("click", closeSettingEditor);
@@ -6129,8 +6174,15 @@
            sessions or the Journey to the Logs landing, and only
            the landing itself back to Workout. */
         if (logsPanelName === "session") showLogsPanel(logsReturnTo || "landing");
-        else if (logsPanelName && logsPanelName !== "landing") showLogsPanel("landing");
+        else if (logsPanelName === "journey") showLogsPanel("all");
+        else if (logsPanelName === "all") showLogsPanel("landing");
         else setView("workout");
+      }
+      /* Left inside Logs walks the sub-tabs forward:
+         Overview → Sessions → Journey. */
+      else if (dx < 0 && appMode === "logs"){
+        if (logsPanelName === "landing" || !logsPanelName) showLogsPanel("all");
+        else if (logsPanelName === "all") showLogsPanel("journey");
       }
     }, { passive: true });
     document.addEventListener("touchcancel", function(){ live = false; }, { passive: true });
@@ -6280,6 +6332,16 @@
       var el = document.getElementById(map[k]);
       if (el) el.hidden = k !== name;
     });
+    /* The sub-tab bar: Overview, Sessions, Journey. A session's
+       summary is a page under them, with its own Back, so the bar
+       steps aside there. */
+    var tabs = document.getElementById("logsTabs");
+    if (tabs){
+      tabs.hidden = name === "session";
+      [].forEach.call(tabs.querySelectorAll(".seg-btn"), function(b){
+        b.setAttribute("aria-pressed", b.getAttribute("data-panel") === name ? "true" : "false");
+      });
+    }
     window.scrollTo({ top: 0, behavior: "auto" });
   }
   /* The weekday a record names, for row titles — her Yoga and
@@ -6524,6 +6586,9 @@
     });
   }
   document.getElementById("logsAllDoor").addEventListener("click", function(){ showLogsPanel("all"); });
+  [].forEach.call(document.querySelectorAll("#logsTabs .seg-btn"), function(b){
+    b.addEventListener("click", function(){ showLogsPanel(b.getAttribute("data-panel")); });
+  });
   document.getElementById("logsJourneyDoor").addEventListener("click", function(){ showLogsPanel("journey"); });
   document.getElementById("logsAllBackBtn").addEventListener("click", function(){ showLogsPanel("landing"); });
   document.getElementById("logsJourneyBackBtn").addEventListener("click", function(){ showLogsPanel("landing"); });
