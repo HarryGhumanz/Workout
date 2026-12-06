@@ -1424,6 +1424,14 @@
   .lastq-go:not(:disabled)::before{ content:""; position:absolute; right:8px; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:#0b0f17; box-shadow:0 2px 6px rgba(0,0,0,.35); }
   .lastq-go:not(:disabled)::after{ content:""; position:absolute; right:19px; top:50%; transform:translateY(-50%); width:18px; height:18px;
     background:color-mix(in srgb, var(--accent) 80%, #fff); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+  /* Even spacing: label → name tight, name → effort box roomier. */
+  .tn-title{ padding-top:2px; padding-bottom:2px; }
+  .tn-eq{ line-height:1.2; min-height:0; }
+  .tn-eq .tn-swap{ min-height:0; line-height:1.2; }
+  .tn-title .train-name{ margin:4px 0 0; line-height:1.15; }
+  body.mode-training #cards .tn-effort{ margin-top:16px; padding:12px 16px; gap:14px; }
+  .tn-effort .train-effort{ line-height:1.2; }
+  .tn-effort .train-effort + *{ margin-top:3px; }
 </style>
 <script>
 /* The full-screen pages size themselves to the viewport, but on an
