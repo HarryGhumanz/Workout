@@ -858,6 +858,15 @@
   .finish-actions [hidden]{ display:none; }
 
   /* ---------- Build My Own flow ---------- */
+  .group-chip.on{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  .lastq-circles{ grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px 8px; }
+  .lastq-circles .cc-photo{ width:66px; height:66px; }
+  .cc-wrap{ position:relative; display:block; }
+  .circle-choice.picked .cc-photo{ border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+  .circle-choice.picked .cc-label{ color:var(--accent); }
+  .cc-tick{ position:absolute; right:-2px; bottom:-2px; width:24px; height:24px; border-radius:50%; background:var(--accent); color:var(--accent-ink); font-size:.8rem; font-weight:800; display:grid; place-items:center; border:2px solid var(--surface); }
+  .lastq-go{ width:100%; min-height:50px; margin-top:16px; border-radius:14px; }
+  .lastq-go:disabled{ opacity:.45; }
   .group-chip.suggested{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
 
   /* ---------- Follow-the-flow setup screens ---------- */
@@ -4533,6 +4542,29 @@
     return recForDayIdx(nx, "You trained " + label + " last time. Next in line: " + names[nx] + ".");
   }
   function recFirstSession(reason){ return recForDayIdx(0, reason); }
+  /* The muscles ticked on "What did you train last?". */
+  var lastqSel = [];
+  /* After any mix of muscles: the next rotation session that repeats
+     the fewest of them, looking from the session that overlapped
+     them most, so the pattern still turns in order. */
+  function recAfterGroups(sel){
+    var names = sessionNames(), n = names.length, i;
+    var ov = [], from = -1, best = -1;
+    for (i = 0; i < n; i++){
+      var sg = profile.gender === "female" ? femaleDayGroups(i) : MALE_SESSION_GROUPS[i];
+      var c = 0;
+      (sg || []).forEach(function(g){ if (sel.indexOf(g) >= 0) c++; });
+      ov.push(c);
+      if (from < 0 || c > ov[from]) from = i;
+    }
+    var minOv = Math.min.apply(null, ov);
+    for (i = 1; i <= n; i++){
+      var k = (from + i) % n;
+      if (ov[k] === minOv){ best = k; break; }
+    }
+    if (best < 0) best = 0;
+    return recForDayIdx(best, "You trained " + sel.join(" + ") + " last time. Next up: " + names[best] + (minOv ? "." : " — fresh muscles."));
+  }
   /* Which session of the rotation a banked record was. A plan record
      carries its session name in the record itself (and its day matches
      a plan day), so this is a lookup, not a guess; only a custom
@@ -4610,6 +4642,7 @@
   }
   function enterRecommend(){
     pendingRec = null;
+    lastqSel = [];
     recManual = false;
     flowStep = historyForGender().length ? "rec" : "lastq";
     paintFlow();
@@ -4906,39 +4939,72 @@
       flowBodyEl.appendChild(quiet);
     } else if (flowStep === "lastq"){
       q("What did you train in your last session?");
-      sub("Asked once only.");
-      var wq;
-      if (profile.gender === "female"){
-        /* Her six sessions as circular photo chips, all on one
-           screen; the two text exits stay as plain choices under
-           the grid. */
-        var wqc = circles();
-        sessionNames().forEach(function(name, idx){
-          var sDay = sessionDays()[idx];
-          var pickSession = function(){
-            pendingRec = recAfterSession(idx, name);
-            recManual = true;
-            flowStep = "rec";
-            paintFlow();
-          };
-          if (sDay) circleChoice(wqc, sDay, name, sDay.exercises.length + " exercises · " + totalSets(sDay) + " sets", pickSession, false);
-          else choice(wqc, name, "", "", pickSession, false);
+      /* One chip per muscle, any number of them: whatever mix was
+         trained last time (Shoulders + Legs, just Arms...) can be
+         told as it was. Continue works out what comes next. */
+      sub("Tap every muscle you trained.");
+      /* Round photo tiles, one per muscle; tap to tick, tap again
+         to untick. The photo is that muscle's first exercise. */
+      var lib0 = libraryByGroup();
+      var selRow = document.createElement("div");
+      selRow.className = "flow-circles lastq-circles";
+      groups.forEach(function(g){
+        var b = document.createElement("button");
+        b.type = "button";
+        var on = lastqSel.indexOf(g.id) >= 0;
+        b.className = "circle-choice" + (on ? " picked" : "");
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.setAttribute("aria-label", g.id);
+        var first = (lib0[g.id] || []).filter(function(e){ return e.img; })[0];
+        var ph;
+        if (first){
+          ph = document.createElement("img");
+          ph.src = imgSrc(first.img);
+          ph.alt = "";
+          ph.loading = "lazy";
+        } else {
+          ph = document.createElement("span");
+          ph.className = "cc-initial";
+          ph.textContent = g.id.charAt(0);
+        }
+        ph.classList.add("cc-photo");
+        var wrapP = document.createElement("span");
+        wrapP.className = "cc-wrap";
+        wrapP.appendChild(ph);
+        if (on){
+          var tick = document.createElement("span");
+          tick.className = "cc-tick";
+          tick.setAttribute("aria-hidden", "true");
+          tick.textContent = "✓";
+          wrapP.appendChild(tick);
+        }
+        b.appendChild(wrapP);
+        var lb = document.createElement("span");
+        lb.className = "cc-label";
+        lb.textContent = g.id;
+        b.appendChild(lb);
+        b.addEventListener("click", function(){
+          var at = lastqSel.indexOf(g.id);
+          if (at >= 0) lastqSel.splice(at, 1); else lastqSel.push(g.id);
+          paintFlow();
         });
-        wq = choices();
-      } else {
-        wq = choices();
-        sessionNames().forEach(function(name, idx){
-          var sDay = sessionDays()[idx];
-          var pickSession = function(){
-            pendingRec = recAfterSession(idx, name);
-            recManual = true;
-            flowStep = "rec";
-            paintFlow();
-          };
-          if (sDay) photoChoice(wq, sDay, sDay.exercises.length + " exercises · " + totalSets(sDay) + " sets", "", pickSession, false, name);
-          else choice(wq, name, "", "", pickSession, false);
-        });
-      }
+        selRow.appendChild(b);
+      });
+      flowBodyEl.appendChild(selRow);
+      var goBtn = document.createElement("button");
+      goBtn.type = "button";
+      goBtn.className = "primary-btn lastq-go";
+      goBtn.disabled = !lastqSel.length;
+      goBtn.textContent = lastqSel.length ? "Continue · " + lastqSel.join(" + ") : "Pick at least one muscle";
+      goBtn.addEventListener("click", function(){
+        if (!lastqSel.length) return;
+        pendingRec = recAfterGroups(lastqSel.slice());
+        recManual = true;
+        flowStep = "rec";
+        paintFlow();
+      });
+      flowBodyEl.appendChild(goBtn);
+      var wq = choices();
       choice(wq, "I haven't trained yet", "", "", function(){
         pendingRec = recFirstSession("Fresh start. First in your pattern: " + sessionNames()[0] + ".");
         recManual = true;
