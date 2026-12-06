@@ -1726,6 +1726,17 @@
      pl is each exercise's main muscle and sl its supporting muscles,
      the names shown on the info bar under each photo. */
   var MUSCLES = {
+    "Close-Grip Bench Press": { pl:"Triceps", sl:"Chest · Front shoulders" },
+    "Single-Arm Cable Pushdowns": { pl:"Triceps", sl:"" },
+    "Chest-Supported Dumbbell Rows": { pl:"Upper back", sl:"Lats · Rear shoulders · Biceps" },
+    "Underhand Barbell Rows": { pl:"Lats", sl:"Upper back · Biceps" },
+    "Cable Woodchoppers": { pl:"Obliques", sl:"Abs · Shoulders" },
+    "Cable EZ-Bar Curls": { pl:"Biceps", sl:"Forearms" },
+    "Incline Chest Press Machine": { pl:"Chest (upper)", sl:"Front shoulders · Triceps" },
+    "Smith Machine Bench Press": { pl:"Chest", sl:"Front shoulders · Triceps" },
+    "Weighted Dips": { pl:"Chest (lower)", sl:"Triceps · Front shoulders" },
+    "Goblet Squats": { pl:"Quadriceps (front thighs)", sl:"Glutes · Core" },
+    "Dumbbell Calf Raises": { pl:"Calves", sl:"" },
     "Reverse-Grip Barbell Forearm Curl": { pl:"Forearms", sl:"Biceps · Wrist extensors" },
     "Underhand Barbell Forearm Curl": { pl:"Forearms", sl:"Wrist flexors · Grip" },
     "Treadmill Walk": { pl:"Legs & Heart", sl:"Whole body warm-up" },
@@ -2975,6 +2986,26 @@
     addLib({ group: "Biceps", name: "Preacher Curl Machine", reps: [12, 10, 8], img: "exercises/photo-machine-biceps-curl.jpg" });
     addLib({ group: "Biceps", name: "Cable Hammer Curls (Rope)", reps: [15, 12, 10], img: "exercises/photo-hammer-curls.jpg" });
     addLib({ group: "Triceps", name: "Triceps Extension Machine", reps: [15, 12, 10], img: "exercises/photo-overhead-cable-extension.jpg" });
+    /* Extra choices so every muscle offers at least 5 under both
+       Machines and Free weights — 4 still show after one is done. */
+    addLib({ group: "Triceps", name: "Close-Grip Bench Press", reps: [12, 10, 8], img: "exercises/photo-flat-bench-press.jpg" });
+    addLib({ group: "Triceps", name: "Bench Dips", reps: [15, 12, 10], img: "exercises/her-bench-dips.jpg" });
+    addLib({ group: "Triceps", name: "Single-Arm Cable Pushdowns", reps: [15, 12, 10], img: "exercises/photo-triceps-pushdown.jpg" });
+    addLib({ group: "Back", name: "Chest-Supported Dumbbell Rows", reps: [12, 10, 10], img: "exercises/photo-one-arm-dumbbell-row.jpg" });
+    addLib({ group: "Back", name: "Underhand Barbell Rows", reps: [12, 10, 8], img: "exercises/photo-bent-over-barbell-row.jpg" });
+    addLib({ group: "Back", name: "Good Mornings", reps: [12, 10, 10], img: "exercises/her-good-mornings.jpg" });
+    addLib({ group: "Abs", name: "Crunches", reps: [20, 15, 15], img: "exercises/photo-home-crunches.jpg" });
+    addLib({ group: "Abs", name: "Bicycle Crunches", reps: [20, 18, 16], img: "exercises/her-bicycle-crunch.jpg" });
+    addLib({ group: "Abs", name: "Lying Leg Raises", reps: [15, 12, 12], img: "exercises/photo-home-lying-leg-raises.jpg" });
+    addLib({ group: "Abs", name: "Russian Twists", reps: [20, 16, 16], img: "exercises/her-russian-twist-bodyweight.jpg" });
+    addLib({ group: "Abs", name: "Cable Woodchoppers", reps: [12, 12, 10], img: "exercises/photo-torso-rotation.jpg" });
+    addLib({ group: "Biceps", name: "Cable EZ-Bar Curls", reps: [15, 12, 10], img: "exercises/photo-ez-bar-curl.jpg" });
+    addLib({ group: "Chest", name: "Incline Chest Press Machine", reps: [12, 10, 8], img: "exercises/photo-chest-press-machine.jpg" });
+    addLib({ group: "Chest", name: "Smith Machine Bench Press", reps: [12, 10, 8], img: "exercises/photo-smith-machine.jpg" });
+    addLib({ group: "Chest", name: "Weighted Dips", reps: [10, 8, 8], img: "exercises/photo-tricep-dips.jpg" });
+    addLib({ group: "Legs", name: "Goblet Squats", reps: [12, 12, 10], img: "exercises/photo-squat.jpg" });
+    addLib({ group: "Legs", name: "Bulgarian Split Squats", reps: [10, 10, 8], img: "exercises/her-bulgarian-split-squat.jpg" });
+    addLib({ group: "Legs", name: "Dumbbell Calf Raises", reps: [15, 15, 12], img: "exercises/photo-home-standing-calf-raises.jpg" });
   })();
   function capPlanExercises(days){
     days.forEach(function(d){
