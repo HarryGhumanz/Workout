@@ -1413,6 +1413,17 @@
   body.mode-training #cards .train-now.tn-refined .train-body{ flex:0 0 auto; }
   .tn-dots{ max-width:none; flex-wrap:nowrap; gap:2px; }
   .tn-dots i{ width:6px; height:6px; }
+  /* Satin finish on every main button, matching Start / Done. */
+  .primary-btn:not(:disabled):not([aria-pressed="true"]){ color:#0b0f17; border-radius:999px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 55%),
+      linear-gradient(100deg, color-mix(in srgb, var(--accent) 72%, #fff) 0%, color-mix(in srgb, var(--accent) 88%, #fff) 35%, var(--accent) 65%, color-mix(in srgb, var(--accent) 82%, #000) 100%);
+    border:1px solid color-mix(in srgb, var(--accent) 55%, #fff);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 6px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.25), 0 10px 30px -10px color-mix(in srgb, var(--accent) 70%, transparent); }
+  .lastq-go{ position:relative; padding-left:60px !important; padding-right:60px !important; }
+  .lastq-go:not(:disabled)::before{ content:""; position:absolute; right:8px; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:#0b0f17; box-shadow:0 2px 6px rgba(0,0,0,.35); }
+  .lastq-go:not(:disabled)::after{ content:""; position:absolute; right:19px; top:50%; transform:translateY(-50%); width:18px; height:18px;
+    background:color-mix(in srgb, var(--accent) 80%, #fff); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
 </style>
 <script>
 /* The full-screen pages size themselves to the viewport, but on an
