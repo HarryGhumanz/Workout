@@ -684,6 +684,33 @@
   .last-session-name{ margin:14px 0 0; font-size:1.3rem; font-weight:800; line-height:1.3; }
   .last-session-line{ margin:6px 0 0; color:var(--ink-soft); font-size:1rem; }
   .last-session-head{ margin:10px 0 0; font-weight:700; font-size:1.05rem; color:var(--accent); font-variant-numeric:tabular-nums; line-height:1.4; }
+  /* Last session: photo banner with name and status, a completion
+     ring with when and how, three tiles, and muscle bars. */
+  .ls-hero{ position:relative; height:132px; margin-top:12px; border-radius:16px; overflow:hidden; background:linear-gradient(135deg, var(--surface-2), var(--tile)); border:1px solid var(--line); display:flex; flex-direction:column; justify-content:flex-end; padding:12px 14px; }
+  .ls-photo{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .ls-hero:not(.no-photo)::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,11,22,0) 25%, rgba(5,11,22,.92) 100%); }
+  .ls-name{ position:relative; z-index:1; margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.75rem; line-height:1.05; text-transform:uppercase; letter-spacing:.02em; color:#fff; }
+  .ls-badge{ position:absolute; z-index:1; top:10px; right:10px; padding:4px 10px; border-radius:999px; font-size:.72rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; background:rgba(5,11,22,.75); color:var(--ink-soft); border:1px solid var(--line); }
+  .ls-badge.done{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  .ls-row{ display:flex; align-items:center; gap:14px; margin-top:14px; }
+  .ls-ring{ position:relative; flex:none; width:68px; height:68px; }
+  .ls-ring svg{ width:100%; height:100%; transform:rotate(-90deg); }
+  .ls-ring .trk{ fill:none; stroke:var(--line); stroke-width:7; }
+  .ls-ring .arc{ fill:none; stroke:var(--accent); stroke-width:7; stroke-linecap:round; }
+  .ls-ring b{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:"Barlow Condensed", sans-serif; font-size:1.25rem; }
+  .ls-when{ min-width:0; display:flex; flex-direction:column; gap:3px; }
+  .ls-when-main{ font-weight:800; font-size:1.08rem; }
+  .ls-when-sub{ color:var(--ink-soft); font-size:.9rem; }
+  .ls-tiles{ display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:14px; }
+  .ls-sec{ margin-top:16px; }
+  .ls-bars{ display:flex; flex-direction:column; gap:7px; margin-top:8px; }
+  .ls-bar{ display:grid; grid-template-columns:84px 1fr auto; align-items:center; gap:10px; font-size:.9rem; }
+  .ls-bar-name{ font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ls-bar-track{ height:8px; border-radius:99px; background:var(--surface-2); overflow:hidden; }
+  .ls-bar-track i{ display:block; height:100%; border-radius:99px; background:var(--accent); }
+  .ls-bar-n{ color:var(--ink-soft); font-size:.82rem; font-variant-numeric:tabular-nums; }
+  /* Short screens: a shorter banner and the top 3 muscles only. */
+  @media (max-height: 700px){ .ls-hero{ height:104px; } .ls-bars > :nth-child(n+4){ display:none; } .ls-row, .ls-tiles{ margin-top:10px; } .ls-sec{ margin-top:12px; } }
   .last-session-empty{ margin:14px 0 0; color:var(--ink-soft); font-size:1.02rem; }
   /* Home fills the screen like the step screens do: while Home is
      showing, the page is a flex column at least one viewport tall —
@@ -1014,6 +1041,16 @@
   .pick-choice .pk-name{ display:block; font-size:1.08rem; font-weight:700; line-height:1.2; }
   .pick-choice .pk-meta{ display:block; color:var(--ink-soft); font-size:.9rem; margin-top:2px; }
   .pick-choice .pk-chev{ flex:none; color:var(--ink-faint); font-size:1.4rem; line-height:1; }
+  /* Six choices must never push Back / End session off the screen:
+     the rows are compact, and if the list is still taller than the
+     space, only the list scrolls while the footer stays put. */
+  body.mode-training #cards .pick-list{ gap:7px; margin-top:12px; flex:1 1 auto; min-height:0; overflow-y:auto; align-content:start; overscroll-behavior:contain; }
+  body.mode-training #cards .pick-choice{ min-height:60px; padding:7px 10px; gap:11px; }
+  body.mode-training #cards .pick-choice img{ width:56px; height:44px; }
+  body.mode-training #cards .pick-choice .pk-name{ font-size:1rem; }
+  body.mode-training #cards .pick-choice .pk-meta{ font-size:.84rem; margin-top:1px; }
+  body.mode-training #cards .train-body:has(> .pick-list){ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
+  body.mode-training #cards .train-now:has(.pick-list){ height:100%; max-height:100%; }
 
   /* ---------- Effort & rest hints (Now card, text only) ---------- */
   .train-hint{ margin:8px 0 0; color:var(--ink-soft); font-size:.93rem; line-height:1.35; }
@@ -4083,7 +4120,7 @@
     var kicker = document.createElement("div");
     kicker.className = "train-kicker";
     var kspan = document.createElement("span");
-    kspan.textContent = "Your pick - " + (cur + 1) + " of " + total;
+    kspan.textContent = "Your pick · " + (cur + 1) + " of " + total;
     kicker.appendChild(kspan);
     var gspan = document.createElement("span");
     gspan.className = "train-group";
@@ -5236,43 +5273,81 @@
       return;
     }
     var groups = groupsOfRecord(r);
-    var name = document.createElement("p");
-    name.className = "last-session-name";
-    name.textContent = labelOfRecord(r, groups);
-    body.appendChild(name);
-    /* The header summary, in the form the person asked for —
-       status, the total sets done, their level or tier, and the
-       equipment they trained with: "Completed · 26 sets total ·
-       Intermediate · Gym". A session banked short of its full set
-       count reads "Ended early" instead of "Completed". Her level
-       and place ride on the record itself; his tier and equipment
-       are his standing answers, the only place they live. */
-    var head = document.createElement("p");
-    head.className = "last-session-head";
     var complete = (r.total || 0) > 0 && (r.done || 0) >= (r.total || 0);
-    var bits = [complete ? "Completed" : "Ended early", (r.done || 0) + " sets total"];
+    var pct = Math.max(0, Math.min(100, r.pct || (r.total ? Math.round((r.done || 0) * 100 / r.total) : 0)));
+    var detail = [];
     if (r.gender === "female"){
       var lvl = r.level || profile.level;
-      if (lvl) bits.push("Level " + lvl);
-      bits.push((r.place || profile.place) === "home" ? "No equipment" : "Gym");
+      if (lvl) detail.push("Level " + lvl);
+      detail.push((r.place || profile.place) === "home" ? "No equipment" : "Gym");
     } else {
-      bits.push(levelFor("male") === 1 ? "Beginner" : "Intermediate");
-      bits.push(equipFor("male") === "home" ? "No equipment" : "Gym");
+      detail.push(levelFor("male") === 1 ? "Beginner" : "Intermediate");
+      detail.push(equipFor("male") === "home" ? "No equipment" : "Gym");
     }
-    head.textContent = bits.join(" · ");
-    body.appendChild(head);
-    var when = document.createElement("p");
-    when.className = "last-session-line";
-    when.textContent = lastSessionWhen(r);
-    body.appendChild(when);
-    var areaBits = groups.slice();
+    /* Photo banner: the lead photo of the plan session with this
+       name, the session name over it, and its status badge. */
+    var photo = null;
+    Object.keys(PLANS).forEach(function(k){
+      (PLANS[k] || []).forEach(function(d){
+        if (photo || !d || d.muscle !== r.muscle) return;
+        (d.exercises || []).forEach(function(ex){ if (!photo && ex.img && ex.group !== "Warm-Up") photo = ex.img; });
+      });
+    });
+    var hero = document.createElement("div");
+    hero.className = "ls-hero" + (photo ? "" : " no-photo");
+    if (photo){
+      var im = document.createElement("img");
+      im.src = imgSrc(photo); im.alt = ""; im.className = "ls-photo";
+      hero.appendChild(im);
+    }
+    var badge = document.createElement("span");
+    badge.className = "ls-badge" + (complete ? " done" : "");
+    badge.textContent = complete ? "✓ Completed" : "Ended early";
+    hero.appendChild(badge);
+    var nm = document.createElement("h3");
+    nm.className = "ls-name";
+    nm.textContent = labelOfRecord(r, groups);
+    hero.appendChild(nm);
+    body.appendChild(hero);
+    /* Ring + when / detail. */
+    var row = document.createElement("div");
+    row.className = "ls-row";
+    var C = 2 * Math.PI * 30;
+    row.innerHTML = '<div class="ls-ring"><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="trk" cx="36" cy="36" r="30"/>' +
+      (pct > 0 ? '<circle class="arc" cx="36" cy="36" r="30" stroke-dasharray="' + (C * pct / 100).toFixed(1) + ' ' + C.toFixed(1) + '"/>' : '') +
+      '</svg><b></b></div><div class="ls-when"><span class="ls-when-main"></span><span class="ls-when-sub"></span></div>';
+    row.querySelector(".ls-ring b").textContent = pct + "%";
+    row.querySelector(".ls-when-main").textContent = lastSessionWhen(r);
+    row.querySelector(".ls-when-sub").textContent = detail.join(" · ");
+    body.appendChild(row);
+    /* Three tiles: sets done, exercises, muscle groups. */
     var exCount = exerciseCountOfRecord(r);
-    if (exCount) areaBits.push(exCount + (exCount === 1 ? " exercise" : " exercises"));
-    if (areaBits.length){
-      var areas = document.createElement("p");
-      areas.className = "last-session-line";
-      areas.textContent = areaBits.join(" · ");
-      body.appendChild(areas);
+    var tiles = document.createElement("div");
+    tiles.className = "ls-tiles";
+    [[(r.done || 0) + "/" + (r.total || 0), "Sets"], [exCount || "–", "Exercises"], [groups.length || "–", groups.length === 1 ? "Muscle" : "Muscles"]].forEach(function(t){
+      var d = document.createElement("div"); d.className = "stat-tile";
+      d.innerHTML = '<span class="stat-num"></span><span class="stat-lab"></span>';
+      d.firstChild.textContent = t[0]; d.lastChild.textContent = t[1];
+      tiles.appendChild(d);
+    });
+    body.appendChild(tiles);
+    /* Muscles worked: one bar per muscle, longest = most sets. */
+    var ms = r.muscles || {};
+    var keys = Object.keys(ms).filter(function(k){ return ms[k] > 0; }).sort(function(x, y){ return ms[y] - ms[x]; });
+    if (keys.length){
+      var t = document.createElement("p"); t.className = "coverage-title ls-sec"; t.textContent = "Muscles worked";
+      body.appendChild(t);
+      var bars = document.createElement("div"); bars.className = "ls-bars";
+      var max = ms[keys[0]];
+      keys.slice(0, 6).forEach(function(k){
+        var b2 = document.createElement("div"); b2.className = "ls-bar";
+        b2.innerHTML = '<span class="ls-bar-name"></span><span class="ls-bar-track"><i></i></span><span class="ls-bar-n"></span>';
+        b2.querySelector(".ls-bar-name").textContent = k;
+        b2.querySelector("i").style.width = Math.max(6, Math.round(ms[k] * 100 / max)) + "%";
+        b2.querySelector(".ls-bar-n").textContent = ms[k] + (ms[k] === 1 ? " set" : " sets");
+        bars.appendChild(b2);
+      });
+      body.appendChild(bars);
     }
   }
   function openLastSession(){
