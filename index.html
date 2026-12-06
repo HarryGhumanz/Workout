@@ -708,6 +708,23 @@
   .ls-bar-name{ font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .ls-bar-track{ height:8px; border-radius:99px; background:var(--surface-2); overflow:hidden; }
   .ls-bar-track i{ display:block; height:100%; border-radius:99px; background:var(--accent); }
+  /* Apple Health (iOS shell only): today's tiles on Home, Watch
+     workouts in Sessions, and the live heart-rate chip. */
+  .home-health{ margin-top:14px; }
+  .home-health[hidden]{ display:none; }
+  .hh-tiles{ display:grid; gap:6px; margin-top:8px; }
+  .hh-tile{ display:flex; flex-direction:column; align-items:center; padding:7px 4px; border-radius:12px; background:var(--tile); border:1px solid var(--line); min-width:0; }
+  .hh-num{ font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.2rem; line-height:1.1; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .hh-lab{ margin-top:2px; font-size:.6rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-faint); white-space:nowrap; }
+  @media (max-height: 700px){ .home-health{ display:none !important; } }
+  .hk-row{ cursor:default; }
+  .hk-date{ border-color:rgba(255,93,71,.35); }
+  .hk-badge{ flex:none; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(255,93,71,.14); color:#ff5d47; font-size:1rem; }
+  .train-hr{ display:inline-flex; align-items:center; gap:4px; margin-left:auto; padding:2px 9px; border-radius:999px; background:rgba(255,93,71,.14); color:#ff6b57; font-variant-numeric:tabular-nums; }
+  .train-hr[hidden]{ display:none; }
+  .train-hr b{ font-weight:800; }
+  .hr-heart{ animation:hrbeat 1s ease-in-out infinite; }
+  @keyframes hrbeat{ 0%,100%{ transform:scale(1); } 40%{ transform:scale(1.25); } }
   .ls-bar-n{ color:var(--ink-soft); font-size:.82rem; font-variant-numeric:tabular-nums; }
   /* Short screens: a shorter banner and the top 3 muscles only. */
   @media (max-height: 700px){ .ls-hero{ height:104px; } .ls-bars > :nth-child(n+4){ display:none; } .ls-row, .ls-tiles{ margin-top:10px; } .ls-sec{ margin-top:12px; } }
@@ -1389,6 +1406,12 @@
     <div class="home-rings">
       <p class="coverage-title">This week · by muscle</p>
       <div class="muscle-rings" id="homeRings"></div>
+    </div>
+    <!-- Apple Health: only inside the iOS shell, filled from the
+         phone's Health data. Hidden in a plain browser. -->
+    <div class="home-health" id="homeHealth" hidden>
+      <p class="coverage-title">Today · Apple Health</p>
+      <div class="hh-tiles" id="homeHealthTiles"></div>
     </div>
     <!-- Status on top, actions at the bottom in thumb reach, just
          above the tab bar: the main action, then Last session. -->
@@ -5099,6 +5122,7 @@
        Logs only, the same figures the Logs page computes —
        sessions since Monday, every set banked, and the day
        streak. Nothing here is estimated or invented. */
+    paintHomeHealth();
     var myLogs = historyForGender();
     var wkStart = weekStartDate(new Date());
     var inWeek = 0, setsTotal = 0;
@@ -5440,6 +5464,8 @@
     var sb = document.getElementById("settingsBtn");
     if (sb) sb.setAttribute("aria-expanded", showSettings ? "true" : "false");
     paintStepBar();
+    syncLiveHR();
+    paintLiveHR();
   }
   function toggleSettings(){
     settingsOpen = !settingsOpen;
@@ -5652,6 +5678,12 @@
         gspan.textContent = ex.group;
         kicker.appendChild(gspan);
       }
+      /* Live heart rate from the Watch, inside the iOS shell only. */
+      var hrChip = document.createElement("span");
+      hrChip.className = "train-hr";
+      hrChip.hidden = true;
+      hrChip.innerHTML = '<span class="hr-heart" aria-hidden="true">♥</span><b></b>';
+      kicker.appendChild(hrChip);
       body.appendChild(kicker);
       var nm = document.createElement("h3");
       nm.className = "train-name";
@@ -6602,6 +6634,107 @@
       if (any) body.appendChild(pills);
     }
   }
+  /* ---------- Apple Health (inside the iOS shell only) ----------
+     A web page cannot read HealthKit, so the iOS shell app reads it
+     on the phone and calls window.__healthReceive with:
+       snapshot: { workouts[], today{steps, moveKcal, exerciseMin,
+                   distanceKm, restingHR}, weight{kg, date} }
+       hr:       { bpm, at }   (live, every few seconds)
+     The data lives in memory only: never saved to localStorage,
+     never in backups, never sent anywhere. In a normal browser none
+     of this runs and nothing on screen changes. */
+  var health = { snap: null, hr: null, hrAt: 0, liveOn: false };
+  function inShell(){ return !!(window.HealthShell && window.HealthShell.available); }
+  function healthSend(msg){ if (inShell()) window.HealthShell.send(msg); }
+  function healthWorkouts(){ return inShell() && health.snap && Array.isArray(health.snap.workouts) ? health.snap.workouts : []; }
+  window.__healthReceive = function(msg){
+    if (!msg || typeof msg !== "object") return;
+    if (msg.type === "snapshot"){
+      health.snap = msg;
+      if (appMode === "home") paintHomeHealth();
+      if (appMode === "logs") renderLogsKeepPanel();
+    } else if (msg.type === "hr"){
+      health.hr = msg.bpm;
+      health.hrAt = Date.now();
+      paintLiveHR();
+    }
+  };
+  function renderLogsKeepPanel(){
+    var keep = logsPanelName;
+    try { renderLogs(); } catch (e) { /* keep the page usable */ }
+    if (keep && keep !== logsPanelName) showLogsPanel(keep);
+  }
+  function fmtNum(n){ return Math.round(n).toLocaleString(); }
+  function paintHomeHealth(){
+    var box = document.getElementById("homeHealth");
+    if (!box) return;
+    var snap = health.snap;
+    if (!inShell() || !snap){ box.hidden = true; return; }
+    var t = snap.today || {};
+    var tiles = [
+      [fmtNum(t.steps || 0), "Steps"],
+      [fmtNum(t.moveKcal || 0), "Move kcal"],
+      [fmtNum(t.exerciseMin || 0), "Exercise min"]
+    ];
+    if (snap.weight && snap.weight.kg) tiles.push([snap.weight.kg.toFixed(1), "Weight kg"]);
+    else if (t.restingHR) tiles.push([t.restingHR, "Resting ♥"]);
+    var wrap = document.getElementById("homeHealthTiles");
+    wrap.innerHTML = "";
+    wrap.style.gridTemplateColumns = "repeat(" + tiles.length + ", 1fr)";
+    tiles.forEach(function(x){
+      var d = document.createElement("div");
+      d.className = "hh-tile";
+      d.innerHTML = '<span class="hh-num"></span><span class="hh-lab"></span>';
+      d.firstChild.textContent = x[0];
+      d.lastChild.textContent = x[1];
+      wrap.appendChild(d);
+    });
+    box.hidden = false;
+  }
+  /* One Apple Health workout in Sessions: its type, when, and what
+     the Watch measured. A list entry only (no summary page). */
+  function healthRowEl(w){
+    var d = new Date(w.start);
+    var row = document.createElement("div");
+    row.className = "all-row hk-row";
+    row.innerHTML = '<span class="all-date hk-date"><b></b><span></span></span>' +
+      '<span class="all-main"><span class="all-title"></span><span class="all-meta"></span></span>' +
+      '<span class="hk-badge" aria-label="From Apple Health">♥</span>';
+    row.querySelector(".all-date b").textContent = d.getDate();
+    row.querySelector(".all-date span").textContent = WEEKDAY_NAMES[d.getDay()].slice(0, 3);
+    row.querySelector(".all-title").textContent = w.kind || "Workout";
+    var bits = [];
+    if (w.minutes) bits.push(w.minutes + " min");
+    if (w.km) bits.push(w.km + " km");
+    if (w.kcal) bits.push(w.kcal + " kcal");
+    if (w.avgHR) bits.push("♥ " + w.avgHR + " avg");
+    row.querySelector(".all-meta").textContent = bits.join(" · ");
+    row.querySelector(".all-title").style.display = "block";
+    row.querySelector(".all-meta").style.display = "block";
+    return row;
+  }
+  /* Live heart rate on the workout card: shown while readings are
+     fresh (the last 30 seconds), hidden otherwise. */
+  function paintLiveHR(){
+    var fresh = health.hr && Date.now() - health.hrAt < 30000;
+    Array.prototype.forEach.call(document.querySelectorAll(".train-hr"), function(el){
+      el.hidden = !fresh;
+      if (fresh) el.querySelector("b").textContent = health.hr;
+    });
+  }
+  /* Ask the shell for live heart rate only during a session. */
+  function syncLiveHR(){
+    var want = inShell() && appMode === "training";
+    if (want === health.liveOn) return;
+    health.liveOn = want;
+    healthSend({ type: "liveHR", on: want });
+  }
+  if (inShell()){
+    document.documentElement.classList.add("in-shell");
+    setInterval(paintLiveHR, 5000);
+    healthSend({ type: "ready" });
+  }
+
   function renderLogs(){
     var records = readHistory().filter(function(r){ return r && typeof r === "object" && r.date; });
     /* Dates are stored unpadded (2026-12-5), so sort on the parsed
@@ -6651,14 +6784,23 @@
     var list = document.getElementById("logList");
     list.innerHTML = "";
     var lastMonth = "";
-    records.slice().reverse().forEach(function(r){
+    /* Sessions from this app, plus (inside the iOS shell) workouts
+       from Apple Health, newest first. Health workouts are listed
+       only; they never count toward this app's own totals. */
+    var items = records.slice().reverse().map(function(r, i){
       var sd = splitDate(r.date);
-      var mk = sd ? MONTHS_FULL_NAME(sd.m) + " " + sd.y : "Earlier";
+      return { t: sd ? new Date(sd.y, sd.m - 1, sd.d, 12).getTime() - i : 0, r: r };
+    });
+    healthWorkouts().forEach(function(w){ items.push({ t: new Date(w.start).getTime(), w: w }); });
+    items.sort(function(a, b){ return b.t - a.t; });
+    items.forEach(function(it){
+      var d = new Date(it.t);
+      var mk = it.t ? MONTHS_FULL_NAME(d.getMonth() + 1) + " " + d.getFullYear() : "Earlier";
       if (mk !== lastMonth){
         var h = document.createElement("h4"); h.className = "all-month"; h.textContent = mk;
         list.appendChild(h); lastMonth = mk;
       }
-      list.appendChild(allRowEl(r));
+      list.appendChild(it.r ? allRowEl(it.r) : healthRowEl(it.w));
     });
     var stats = document.getElementById("allStats");
     stats.innerHTML = "";
