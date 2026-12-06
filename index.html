@@ -332,7 +332,7 @@
      bottom, in thumb reach. It shows on Home, Logs and Settings
      only; workout and setup screens cover it with their own full
      screen. Pages leave --tabbar-h of room at the bottom for it. */
-  :root{ --tabbar-h:58px; }
+  :root{ --tabbar-h:68px; }
   .tab-bar{ position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; justify-content:center;
     padding:6px max(10px, calc((100vw - 430px) / 2 + 10px)) calc(6px + env(safe-area-inset-bottom));
     background:rgba(8,14,26,.94); border-top:1px solid var(--line); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
@@ -341,6 +341,12 @@
   .tab-btn svg{ width:24px; height:24px; }
   .tab-btn .tab-gear{ width:22px; height:22px; }
   .tab-btn[aria-pressed="true"]{ color:var(--accent); }
+  /* Floating pill: the bar sits off the bottom edge with rounded
+     ends, and the active tab gets a soft pill of its own. */
+  .tab-bar{ left:max(14px, calc((100vw - 430px) / 2 + 14px)); right:max(14px, calc((100vw - 430px) / 2 + 14px)); bottom:calc(8px + env(safe-area-inset-bottom));
+    padding:5px; border:1px solid var(--line); border-radius:999px; box-shadow:0 10px 30px rgba(0,0,0,.45); }
+  .tab-btn{ border-radius:999px; min-height:44px; }
+  .tab-btn[aria-pressed="true"]{ background:var(--accent-soft); }
   .tab-btn:active{ background:var(--surface-2); }
   body.mode-home, body.mode-logs{ padding-top:env(safe-area-inset-top); }
   /* Settings is a tab now: leaving it is a tap on Workout or Logs,
@@ -607,6 +613,17 @@
 
   /* ---------- Home ---------- */
   .home-card{ padding:18px; margin-top:12px; }
+  .home-head{ display:flex; align-items:center; gap:12px; }
+  .home-avatar{ flex:none; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:var(--accent); color:var(--accent-ink); font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.5rem; }
+  .home-hello{ flex:1; min-width:0; }
+  .home-greet{ margin:0 0 2px; font-size:.82rem; font-weight:600; color:var(--ink-soft); }
+  .home-head .home-name{ font-size:1.7rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .home-lvl{ flex:none; padding:5px 11px; border-radius:999px; border:1px solid var(--accent); color:var(--accent); font-weight:800; font-size:.85rem; }
+  .home-week{ margin-top:12px; }
+  .hw-top{ display:flex; justify-content:space-between; font-size:.8rem; font-weight:700; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em; }
+  .hw-top span:last-child{ color:var(--ink); text-transform:none; letter-spacing:0; }
+  .hw-bar{ height:8px; margin-top:6px; border-radius:999px; background:var(--surface-2); overflow:hidden; }
+  .hw-bar span{ display:block; height:100%; width:0; border-radius:inherit; background:var(--accent); transition:width .4s ease; }
   .home-name{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:2.05rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
   .home-plan{ margin:6px 0 0; color:var(--ink-soft); font-size:.98rem; font-weight:600; }
   .home-rec{ margin:12px 0 0; font-size:1.12rem; font-weight:700; line-height:1.3; }
@@ -1397,12 +1414,23 @@
      nothing else. Logs is reached only from the top-bar toggle. -->
 <section class="wrap home-wrap" id="homeView" aria-label="Home" hidden>
   <div class="panel home-card">
-    <h2 class="home-name" id="homeName">Welcome</h2>
+    <div class="home-head">
+      <span class="home-avatar" id="homeAvatar" aria-hidden="true">?</span>
+      <div class="home-hello">
+        <p class="home-greet" id="homeGreet">Hello</p>
+        <h2 class="home-name" id="homeName">Welcome</h2>
+      </div>
+      <span class="home-lvl" id="homeLvl"></span>
+    </div>
     <p class="home-plan" id="homePlan"></p>
     <p class="home-rec" id="homeRec"></p>
     <p class="home-status" id="homeStatus"></p>
+    <div class="home-week" aria-live="polite">
+      <div class="hw-top"><span>This week</span><span id="homeWeekTxt">0 of 4 sessions</span></div>
+      <div class="hw-bar" aria-hidden="true"><span id="homeWeekFill"></span></div>
+    </div>
     <div class="home-stats" role="group" aria-label="Your training so far">
-      <div class="stat-tile"><span class="stat-num" id="homeStatWeek">0</span><span class="stat-lab">Sessions this week</span></div>
+      <div class="stat-tile"><span class="stat-num" id="homeStatWeek">0</span><span class="stat-lab">Sessions</span></div>
       <div class="stat-tile"><span class="stat-num" id="homeStatSets">0</span><span class="stat-lab">Total sets</span></div>
       <div class="stat-tile"><span class="stat-num" id="homeStatStreak">0</span><span class="stat-lab">Day streak</span></div>
     </div>
@@ -5250,13 +5278,19 @@
     var nameEl = document.getElementById("homeName");
     if (!nameEl) return;
     nameEl.textContent = profile.nickname || "Welcome";
+    /* Greeting row: initial in a round avatar, a time-of-day hello,
+       and the level as a small badge on the right. */
+    var hr = new Date().getHours();
+    document.getElementById("homeGreet").textContent = hr < 5 ? "Late session?" : (hr < 12 ? "Good morning" : (hr < 17 ? "Good afternoon" : "Good evening"));
+    document.getElementById("homeAvatar").textContent = (profile.nickname || "?").charAt(0).toUpperCase();
     var g = profile.gender;
     var bits = [g === "female" ? "Female plan" : "Male plan", equipFor(g) === "home" ? "No equipment" : "Gym"];
     var gl = goalFor(g);
     if (gl && GOAL_INFO[gl]) bits.push(GOAL_INFO[gl].label);
     var LEVEL_NAMES = ["Foundation", "Building", "Progressing", "Confident"];
-    if (g === "female") bits.push("Level " + profile.level + " " + LEVEL_NAMES[profile.level - 1]);
-    else { var lt = levelFor("male"); bits.push("Level " + lt + " " + LEVEL_NAMES[lt - 1]); }
+    var lvNow = g === "female" ? profile.level : levelFor("male");
+    bits.push(LEVEL_NAMES[lvNow - 1]);
+    document.getElementById("homeLvl").textContent = "Lvl " + lvNow;
     document.getElementById("homePlan").textContent = bits.join(" · ");
     var recEl = document.getElementById("homeRec");
     var btn = document.getElementById("homeStartBtn");
@@ -5311,7 +5345,13 @@
       if (d && d >= wkStart) inWeek++;
     });
     var hwEl = document.getElementById("homeStatWeek");
-    if (hwEl) hwEl.textContent = inWeek;
+    if (hwEl) hwEl.textContent = myLogs.length;
+    /* Weekly goal: both plans are four days a week. */
+    var WEEK_GOAL = 4;
+    var wkTxt = document.getElementById("homeWeekTxt");
+    if (wkTxt) wkTxt.textContent = inWeek >= WEEK_GOAL ? inWeek + " sessions · goal met" : inWeek + " of " + WEEK_GOAL + " sessions";
+    var wkFill = document.getElementById("homeWeekFill");
+    if (wkFill) wkFill.style.width = Math.min(100, Math.round(inWeek / WEEK_GOAL * 100)) + "%";
     var hsEl = document.getElementById("homeStatSets");
     if (hsEl) hsEl.textContent = setsTotal;
     var hkEl = document.getElementById("homeStatStreak");
