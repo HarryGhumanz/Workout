@@ -1290,7 +1290,17 @@
   .home-stats .stat-tile .stat-num{ font-size:1.8rem; text-align:center; }
   .home-stats .stat-tile .stat-lab{ grid-column:1 / span 2; text-align:center; margin-top:4px; }
   #homeStartBtn{ position:relative; border-radius:999px; }
-  #homeStartBtn::after{ content:"→"; position:absolute; right:22px; top:50%; transform:translateY(-52%); font-size:1.4rem; font-weight:700; }
+  /* Same satin finish as the training card's Done button, with the
+     dark round arrow on the right. */
+  #homeStartBtn{ padding-left:60px; padding-right:60px; color:#0b0f17;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 55%),
+      linear-gradient(100deg, color-mix(in srgb, var(--accent) 72%, #fff) 0%, color-mix(in srgb, var(--accent) 88%, #fff) 35%, var(--accent) 65%, color-mix(in srgb, var(--accent) 82%, #000) 100%);
+    border:1px solid color-mix(in srgb, var(--accent) 55%, #fff);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 6px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.25), 0 10px 30px -10px color-mix(in srgb, var(--accent) 70%, transparent); }
+  #homeStartBtn::before{ content:""; position:absolute; right:8px; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:#0b0f17; box-shadow:0 2px 6px rgba(0,0,0,.35); }
+  #homeStartBtn::after{ content:""; position:absolute; right:19px; top:50%; transform:translateY(-50%); width:18px; height:18px;
+    background:color-mix(in srgb, var(--accent) 80%, #fff); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
   @media (max-height: 740px){
     .home-panel{ padding:10px 12px; border-radius:18px; }
     .home-rings.home-panel, .home-go{ margin-top:8px; }
@@ -1302,6 +1312,8 @@
     body.mode-home .home-panel .mlegend{ gap:1px; }
     body.mode-home .coverage-title{ font-size:.66rem; }
     body.mode-home #homeStartBtn{ min-height:46px; }
+    body.mode-home #homeStartBtn::before{ width:34px; height:34px; right:6px; }
+    body.mode-home #homeStartBtn::after{ right:14px; width:16px; height:16px; }
     body.mode-home .home-go .home-links{ margin-top:6px; gap:0; }
     body.mode-home .home-week{ margin-top:6px; }
     body.mode-home .hw-bar{ margin-top:4px; }
@@ -1376,6 +1388,20 @@
   .tn-muscle{ padding-bottom:10px; margin-bottom:10px; }
   .tn-effort{ padding:10px 14px; }
   .tn-effort .train-effort{ font-size:1.05rem; }
+
+  /* Done button: a soft satin gradient — light at the top left,
+     deepening to the right — with a fine light rim, an inner top
+     highlight and a warm glow in the plan's accent. */
+  body.mode-training #cards .tn-panel .train-next-btn{
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 55%),
+      linear-gradient(100deg, color-mix(in srgb, var(--accent) 72%, #fff) 0%, color-mix(in srgb, var(--accent) 88%, #fff) 35%, var(--accent) 65%, color-mix(in srgb, var(--accent) 82%, #000) 100%);
+    border:1px solid color-mix(in srgb, var(--accent) 55%, #fff);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 6px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.25), 0 10px 30px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+    color:#0b0f17;
+  }
+  body.mode-training #cards .tn-panel .train-next-btn .tn-sub{ font-weight:500; opacity:.78; margin-top:2px; }
+  .tn-arrow{ background:#0b0f17; color:color-mix(in srgb, var(--accent) 80%, #fff); box-shadow:0 2px 6px rgba(0,0,0,.35); }
 </style>
 <script>
 /* The full-screen pages size themselves to the viewport, but on an
