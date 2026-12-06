@@ -1402,6 +1402,17 @@
   }
   body.mode-training #cards .tn-panel .train-next-btn .tn-sub{ font-weight:500; opacity:.78; margin-top:2px; }
   .tn-arrow{ background:#0b0f17; color:color-mix(in srgb, var(--accent) 80%, #fff); box-shadow:0 2px 6px rgba(0,0,0,.35); }
+
+  .ex-media.no-photo{ display:flex !important; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    background:radial-gradient(120% 90% at 50% 20%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%), linear-gradient(180deg, var(--surface), var(--bg)); }
+  .np-ic{ width:96px; height:96px; color:var(--accent); opacity:.9; }
+  .np-ic svg{ width:100%; height:100%; }
+  .np-tx{ font-family:"Barlow Condensed", sans-serif; font-size:1.3rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); }
+  .tn-dots{ flex-wrap:wrap; max-width:110px; }
+
+  body.mode-training #cards .train-now.tn-refined .train-body{ flex:0 0 auto; }
+  .tn-dots{ max-width:none; flex-wrap:nowrap; gap:2px; }
+  .tn-dots i{ width:6px; height:6px; }
 </style>
 <script>
 /* The full-screen pages size themselves to the viewport, but on an
@@ -2242,6 +2253,23 @@
     if (/back|lat|spine/.test(t)) return MUSCLE_ICONS.back;
     if (/abs|core|oblique/.test(t)) return MUSCLE_ICONS.core;
     return MUSCLE_ICONS.body;
+  }
+  /* One line describing a session: "8 exercises · 24 sets" for
+     strength, "8 poses · 14 min" for yoga, "3 blocks · 30 min" for
+     cardio — timed sessions are counted in minutes, not sets. */
+  function daySummary(day){
+    var timed = day && (day.muscle === "Yoga" || day.muscle === "Cardio");
+    if (!timed) return day.exercises.length + " exercises · " + totalSets(day) + " sets";
+    var secs = 0;
+    day.exercises.forEach(function(e){ (e.reps || []).forEach(function(v){ secs += e.unit === "min" ? v * 60 : v; }); });
+    var mins = Math.round(secs / 60);
+    return day.exercises.length + (day.muscle === "Yoga" ? " poses · " : " blocks · ") + mins + " min";
+  }
+  function fmtDur(v, unit){
+    var secs = unit === "min" ? v * 60 : v;
+    if (secs >= 60 && secs % 60 === 0) return (secs / 60) + " min";
+    if (secs > 90) return Math.floor(secs / 60) + " min " + (secs % 60) + " s";
+    return secs + " s";
   }
   /* The info bar that sits under each exercise photo: the published
      anatomy image for that exercise, a gold divider, the main-muscle
@@ -5403,7 +5431,7 @@
       sub("Train this?");
       var wr = choices();
       var recDay = (typeof rec.dayIdx === "number") ? sessionDays()[rec.dayIdx] : null;
-      if (recDay) photoChoice(wr, recDay, recDay.exercises.length + " exercises · " + totalSets(recDay) + " sets", "Recommended", function(){ acceptRecommendation(); }, true, "Train " + rec.label);
+      if (recDay) photoChoice(wr, recDay, daySummary(recDay), "Recommended", function(){ acceptRecommendation(); }, true, "Train " + rec.label);
       else choice(wr, "Train " + rec.label, "", "Recommended", function(){ acceptRecommendation(); }, true);
       choice(wr, "Something different", "", "", function(){
         flowStep = "alt";
@@ -5423,7 +5451,7 @@
       var wa = choices();
       sessionDays().forEach(function(day, i){
         if (i === altIdx) return;
-        photoChoice(wa, day, day.exercises.length + " exercises · " + totalSets(day) + " sets", "", function(){ planStartFrom = "alt"; askTreadPlaceOrStart(i); }, false);
+        photoChoice(wa, day, daySummary(day), "", function(){ planStartFrom = "alt"; askTreadPlaceOrStart(i); }, false);
       });
       choice(wa, "Build my own", "One muscle · Two muscles · Full body", "", function(){
         buildMode = ""; buildMajor = null; buildPartner = null;
@@ -5438,12 +5466,12 @@
            screen; today's session carries the suggested ring. */
         var w3c = circles();
         sessionDays().forEach(function(day, i){
-          circleChoice(w3c, day, day.muscle, day.exercises.length + " exercises · " + totalSets(day) + " sets", function(){ planStartFrom = "day"; askTreadPlaceOrStart(i); }, i === todayIdx);
+          circleChoice(w3c, day, day.muscle, daySummary(day), function(){ planStartFrom = "day"; askTreadPlaceOrStart(i); }, i === todayIdx);
         });
       } else {
         var w3 = choices();
         PLANS[week].forEach(function(day, i){
-          photoChoice(w3, day, day.exercises.length + " exercises · " + totalSets(day) + " sets", i === todayIdx ? "Suggested" : "", function(){ planStartFrom = "day"; askTreadPlaceOrStart(i); }, i === todayIdx);
+          photoChoice(w3, day, daySummary(day), i === todayIdx ? "Suggested" : "", function(){ planStartFrom = "day"; askTreadPlaceOrStart(i); }, i === todayIdx);
         });
       }
     } else if (flowStep === "mode"){
@@ -6243,6 +6271,16 @@
         im.alt = "Photo of " + ex.name + " being performed";
         media.appendChild(im);
         card.appendChild(media);
+      } else {
+        /* No photo for this step (most yoga poses): a calm panel
+           with a large line figure and the pose name, so the card
+           keeps its shape instead of collapsing. */
+        media = document.createElement("div");
+        media.className = "ex-media no-photo";
+        var mp = MUSCLES[ex.name];
+        media.innerHTML = '<span class="np-ic" aria-hidden="true">' + muscleIconFor(ex.group === "Yoga" ? "whole body" : (mp && mp.pl) || ex.group) + '</span><span class="np-tx"></span>';
+        media.querySelector(".np-tx").textContent = ex.spec ? ex.spec.split(" · ")[0] : ex.name;
+        card.appendChild(media);
       }
       var m = MUSCLES[ex.name];
       var body = document.createElement("div");
@@ -6268,16 +6306,26 @@
       }
       /* Two tiles: where you are in the session (with dots), and
          this muscle group's prescription. */
-      var setsLine = (ex.spec || !ex.reps) ? (ex.spec ? ex.spec : setsSummary(ex)) :
-        ex.reps.length + " sets · " + ex.reps.join(", ") + (ex.unit ? " " + ex.unit : " reps");
+      var isYoga = ex.group === "Yoga", isCardio = ex.group === "Cardio";
+      var timedEx = ex.unit === "sec" || ex.unit === "min";
+      var setsLine;
+      if (timedEx && ex.reps && ex.reps.length){
+        var allSame = ex.reps.every(function(v){ return v === ex.reps[0]; });
+        if (ex.reps.length === 2 && allSame && /each side/i.test(ex.spec || "")) setsLine = fmtDur(ex.reps[0], ex.unit) + " each side";
+        else if (ex.reps.length === 1) setsLine = fmtDur(ex.reps[0], ex.unit);
+        else setsLine = ex.reps.map(function(v){ return fmtDur(v, ex.unit); }).join(" · ");
+      } else {
+        setsLine = (ex.spec || !ex.reps) ? (ex.spec ? ex.spec : setsSummary(ex)) :
+          ex.reps.length + " sets · " + ex.reps.join(", ") + (ex.unit ? " " + ex.unit : " reps");
+      }
       var tiles = document.createElement("div");
       tiles.className = "tn-tiles";
       var t1 = document.createElement("div");
       t1.className = "tn-tile";
       t1.innerHTML = '<span class="tn-tic" aria-hidden="true">' + TN_ICONS.dumbbell + '</span><span class="tn-tt"><span class="tn-ttag"></span><span class="tn-tval"></span></span>';
-      t1.querySelector(".tn-ttag").textContent = isWork ? "Now" : "Warm-up";
+      t1.querySelector(".tn-ttag").textContent = isYoga ? "Pose" : isCardio ? "Block" : isWork ? "Now" : "Warm-up";
       t1.querySelector(".tn-tval").textContent = (cur + 1) + " of " + total;
-      if (total <= 10){
+      if (total <= 16){
         var dots = document.createElement("span");
         dots.className = "tn-dots";
         dots.setAttribute("aria-hidden", "true");
@@ -6292,6 +6340,7 @@
       var t2 = document.createElement("div");
       t2.className = "tn-tile";
       var grpName = ex.group && ex.group !== "Warm-Up" ? ex.group : (m && m.pl ? m.pl : "Warm-up");
+      if (isYoga || isCardio) grpName = timedEx ? (isYoga ? "Hold" : "Time") : grpName;
       t2.innerHTML = '<span class="tn-tic" aria-hidden="true">' + muscleIconFor(grpName) + '</span><span class="tn-tt"><span class="tn-ttag"></span><span class="tn-tval tn-tsmall"></span></span>';
       t2.querySelector(".tn-ttag").textContent = grpName;
       t2.querySelector(".tn-tval").textContent = setsLine;
@@ -6303,7 +6352,7 @@
       var eq = document.createElement("div");
       eq.className = "tn-eq";
       var eqTx = document.createElement("span");
-      eqTx.textContent = !isWork ? "Warm-up" :
+      eqTx.textContent = isYoga ? "Yoga pose" : isCardio ? (/warm-up/i.test(ex.name) ? "Warm-up" : /cool-down/i.test(ex.name) ? "Cool-down" : "Cardio block") : !isWork ? "Warm-up" :
         (/push-up|plank|crunch|raise|bridge|squats$|lunges|dips|mountain|twists|sit|superman|snow|wall|bodyweight/i.test(ex.name) && !/dumbbell|barbell|cable|machine|weighted/i.test(ex.name) ? "Bodyweight" :
         (equipKind(ex.name) === "machine" ? "Machine" : "Free weight"));
       eq.appendChild(eqTx);
@@ -6394,7 +6443,8 @@
       } else {
         var nxStep0 = steps[nxIdx];
         var nxPicker0 = isPickerStep(nxStep0) && !slotResolved(key, di, day, nxStep0);
-        nextBtn.innerHTML = "<span>" + (nxStep0.kind === "exercise" ? "Done — Next Exercise" : "Done — Next") + '<span class="tn-sub"></span></span>';
+        var nxG = nxStep0.ex && nxStep0.ex.group;
+        nextBtn.innerHTML = "<span>" + (nxG === "Yoga" ? "Done — Next Pose" : nxG === "Cardio" ? "Done — Next Block" : nxStep0.kind === "exercise" ? "Done — Next Exercise" : "Done — Next") + '<span class="tn-sub"></span></span>';
         nextBtn.querySelector(".tn-sub").textContent = "Next: " + (nxPicker0 ? "Pick a " + slotGroupId(nxStep0.ex, !!isFemale) + " exercise" : nxStep0.ex.name);
       }
       var arr = document.createElement("span");
@@ -7574,7 +7624,11 @@
     customDay = null;
     PLANS.custom = [];
     sessionMode = "plan";
-    week = monthPlan;
+    /* Her plan is always "female"; only his follows the month's
+       main / alternative rotation (or his chosen week). Resetting
+       to monthPlan here sent her session picks into his plan. */
+    week = profile.gender === "female" ? "female" : ((profile.maleWeek === "main" || profile.maleWeek === "alt") ? profile.maleWeek : monthPlan);
+    computeToday();
     selected = todayIdx;
     render();
   }
