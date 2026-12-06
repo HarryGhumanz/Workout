@@ -3874,7 +3874,10 @@
   function assembleSession(groupIds, label, capFn){
     var lib = libraryByGroup();
     var groups = planGroups().filter(function(g){ return groupIds.indexOf(g.id) >= 0; });
-    groups.sort(function(a, b){ return a.rank - b.rank; });
+    /* One or two muscles run in the order they were picked (the first
+       pick is trained first); Full Body keeps the plan's own order. */
+    if (groupIds.length > 2) groups.sort(function(a, b){ return a.rank - b.rank; });
+    else groups.sort(function(a, b){ return groupIds.indexOf(a.id) - groupIds.indexOf(b.id); });
     var exercises = [];
     groups.forEach(function(g){
       var seg = lib[g.id].slice(0, capFn(g));
@@ -4909,7 +4912,7 @@
       choice(w4, "Two muscles", "", "", function(){ buildMode = "two"; flowStep = "major"; paintFlow(); }, false);
       choice(w4, "Full body", "", "", function(){ buildMode = "full"; afterMuscles(); }, false);
     } else if (flowStep === "major"){
-      q(buildMode === "one" ? "Which muscle group?" : "First, the major muscle");
+      q(buildMode === "one" ? "Which muscle group?" : "Which muscle do you train first?");
       chips(groups, function(id){
         buildMajor = id;
         if (buildMode === "one") afterMuscles();
@@ -4917,7 +4920,7 @@
       });
     } else if (flowStep === "partner"){
       var pair = (PAIRINGS[profile.gender] || {})[buildMajor] || {};
-      q(buildMajor + " — pick its partner");
+      q(buildMajor + " first — then which one?");
       var ordered = [];
       groups.forEach(function(g){ if (g.id === pair.s) ordered.push(g); });
       groups.forEach(function(g){ if (g.id === pair.a) ordered.push(g); });
