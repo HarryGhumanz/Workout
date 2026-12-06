@@ -1333,6 +1333,49 @@
     .train-now.tn-refined .train-step-footer .end-session-btn{ min-height:38px; }
     body.mode-training #cards .train-now.tn-refined .ex-media{ min-height:110px; }
   }
+
+  /* Switch chips with muscle icons; the active one in a gradient. */
+  .train-now.tn-refined .gs-chip{ display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+  .gs-ic{ display:inline-flex; width:22px; height:22px; color:var(--ink-soft); }
+  .gs-ic svg{ width:100%; height:100%; }
+  .train-now.tn-refined .gs-chip.on{ background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 75%, #fff), var(--accent)); box-shadow:0 6px 18px -10px var(--accent); }
+  .train-now.tn-refined .gs-chip.on .gs-ic{ color:var(--accent-ink); }
+  /* Session tiles */
+  .tn-tiles{ display:grid; grid-template-columns:1fr 1.25fr; gap:8px; }
+  .tn-tile{ display:flex; align-items:center; gap:10px; min-width:0; padding:10px; border-radius:16px; border:1px solid var(--line); background:var(--tile); }
+  .tn-tic{ flex:none; display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; border:1px solid var(--line); color:var(--accent); background:var(--bg); }
+  .tn-tic svg{ width:20px; height:20px; }
+  .tn-tt{ min-width:0; }
+  .tn-ttag{ display:block; font-size:.64rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tn-tval{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; margin-top:2px; font-size:1.15rem; font-weight:700; color:var(--ink); line-height:1.15; }
+  .tn-tval.tn-tsmall{ font-size:.86rem; font-weight:600; }
+  .tn-dots{ display:inline-flex; gap:3px; }
+  .tn-dots i{ width:7px; height:7px; border-radius:50%; border:1px solid var(--ink-faint); }
+  .tn-dots i.on{ background:var(--accent); border-color:var(--accent); }
+  /* Title with equipment label on an accent bar */
+  .tn-title{ margin-top:14px; padding-left:14px; border-left:3px solid var(--accent); }
+  .tn-eq{ display:flex; align-items:center; font-size:.74rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); }
+  .tn-eq .tn-swap{ margin-left:auto; letter-spacing:0; text-transform:none; font-size:.85rem; padding:0; }
+  .tn-title .train-name{ margin-top:2px; }
+  .tn-panel .ex-chips{ gap:6px; }
+  .tn-panel .ex-chip{ border:0; background:transparent; padding:2px 10px 2px 0; min-height:0; }
+  .tn-panel .ex-chip + .ex-chip{ padding-left:12px; border-left:1px solid var(--line); border-radius:0; }
+  @media (max-height: 700px){
+    .tn-tile{ padding:7px; gap:8px; }
+    .tn-tic{ width:30px; height:30px; }
+    .tn-tic svg{ width:16px; height:16px; }
+    .tn-tval{ font-size:1rem; }
+    .tn-tval.tn-tsmall{ font-size:.78rem; }
+    .tn-title{ margin-top:9px; }
+    .tn-panel .ex-chips{ margin-top:6px; }
+    .gs-ic{ width:18px; height:18px; }
+  }
+
+  .tn-mname{ font-size:1.3rem; }
+  .tn-micon{ width:42px; height:42px; }
+  .tn-muscle{ padding-bottom:10px; margin-bottom:10px; }
+  .tn-effort{ padding:10px 14px; }
+  .tn-effort .train-effort{ font-size:1.05rem; }
 </style>
 <script>
 /* The full-screen pages size themselves to the viewport, but on an
@@ -2145,6 +2188,35 @@
     calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>',
     clipboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 4.5V3h6v1.5"/><path d="M9 12.5l2 2 4-4"/></svg>'
   };
+  /* One line icon per muscle area, picked from the muscle's name,
+     so the card's muscle icon and the switch chips match the
+     muscle actually being trained. */
+  var MUSCLE_ICONS = {
+    chest: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5c-3 1-5 3-6 6l2 4 3-1 1 10c2 3 10 3 12 0l1-10 3 1 2-4c-1-3-3-5-6-6"/><path d="M13 6l3 3 3-3"/><path d="M9.5 13c2 3 5 3 6.5 1 1.5 2 4.5 2 6.5-1"/></svg>',
+    back: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5c-3 1-5 3-6 6l2 4 3-1 1 10c2 3 10 3 12 0l1-10 3 1 2-4c-1-3-3-5-6-6"/><path d="M13 5.5c1 1 2 1.5 3 1.5s2-.5 3-1.5"/><path d="M16 8v16"/><path d="M10 11c1 4 3 7 5 9M22 11c-1 4-3 7-5 9"/></svg>',
+    shoulders: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="7" r="3.5"/><path d="M13 12c-4 0-7 2-8 6v4M19 12c4 0 7 2 8 6v4"/><path d="M5.5 15c1.5-2 3.5-3 5.5-3M26.5 15c-1.5-2-3.5-3-5.5-3" stroke-width="3"/><path d="M11 13v14M21 13v14"/></svg>',
+    arms: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 27c3-1 6-1 9 0 5 1 10-2 11-7 .5-3-1-5-3-5.5"/><path d="M6 27l1-9c.5-3 2-5 4-6l3-5c1-1.5 3-1 3 .5l-1 4"/><path d="M13 16c2-2 5-3 8-1.5"/></svg>',
+    legs: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h10c1.5 4 1.5 8 0 11.5l-1 2.5c-.5 3 0 6 .8 8.5L23 27v2H12.5l-.8-3c-.8-3-.8-6 0-9C9 13 8 8 9 3z"/><path d="M11 9c2 1.5 5 1.5 7 0"/><path d="M12.3 17.2c1.6.8 3.6.8 5.2 0"/><path d="M13.5 21c.8 1.5 2.5 1.5 3.6 0"/></svg>',
+    calves: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-1 8c-1 4-1 7 0 10l1 4-3 3h8l1-3V3"/><path d="M12.2 12c3 1 4.5 4 4 8" stroke-width="2.6"/></svg>',
+    glutes: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5c-1 4-2 8-2 11 0 4 2 7 5 8l1 4M24 5c1 4 2 8 2 11 0 4-2 7-5 8l-1 4"/><path d="M16 11v8"/><path d="M7 17c1 4 5 5 9 2 4 3 8 2 9-2"/></svg>',
+    core: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4c-1 5-1 9 0 13 0 4 2 8 7 11 5-3 7-7 7-11 1-4 1-8 0-13"/><path d="M16 7v18"/><rect x="11" y="8" width="4" height="4" rx="1.2"/><rect x="17" y="8" width="4" height="4" rx="1.2"/><rect x="11" y="14" width="4" height="4" rx="1.2"/><rect x="17" y="14" width="4" height="4" rx="1.2"/></svg>',
+    body: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="5.5" r="3"/><path d="M8 12l8-2 8 2M16 10v9l-4 9M16 19l4 9"/></svg>',
+    cardio: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27S4 20 4 12a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 8-12 15-12 15z"/><path d="M7 15h5l2-3 3 6 2-3h6"/></svg>'
+  };
+  function muscleIconFor(text){
+    var t = String(text || "").toLowerCase();
+    if (/cardio|heart|treadmill/.test(t)) return MUSCLE_ICONS.cardio;
+    if (/whole|full body|stretch|mobility/.test(t)) return MUSCLE_ICONS.body;
+    if (/calf|calves/.test(t)) return MUSCLE_ICONS.calves;
+    if (/glute|hip/.test(t)) return MUSCLE_ICONS.glutes;
+    if (/quad|hamstring|leg|thigh/.test(t)) return MUSCLE_ICONS.legs;
+    if (/chest|pec/.test(t)) return MUSCLE_ICONS.chest;
+    if (/shoulder|delt|trap/.test(t)) return MUSCLE_ICONS.shoulders;
+    if (/bicep|tricep|forearm|arm/.test(t)) return MUSCLE_ICONS.arms;
+    if (/back|lat|spine/.test(t)) return MUSCLE_ICONS.back;
+    if (/abs|core|oblique/.test(t)) return MUSCLE_ICONS.core;
+    return MUSCLE_ICONS.body;
+  }
   /* The info bar that sits under each exercise photo: the published
      anatomy image for that exercise, a gold divider, the main-muscle
      name with its helpers, and the sets-done pill on the right. */
@@ -4426,7 +4498,8 @@
       var on = g === curG;
       b.className = "gs-chip" + (on ? " on" : "") + (open[g] ? "" : " done");
       b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.textContent = open[g] ? g : g + " ✓";
+      b.innerHTML = '<span class="gs-ic" aria-hidden="true">' + muscleIconFor(g) + '</span><span class="gs-tx"></span>';
+      b.querySelector(".gs-tx").textContent = open[g] ? g : g + " ✓";
       b.disabled = !open[g] || on;
       b.addEventListener("click", function(){ if (firstOf[g] !== undefined) jumpTo(firstOf[g]); });
       wrap.appendChild(b);
@@ -6159,7 +6232,7 @@
       if (m && m.pl){
         var mrow = document.createElement("div");
         mrow.className = "tn-muscle";
-        mrow.innerHTML = '<span class="tn-micon" aria-hidden="true">' + TN_ICONS.muscle + '</span>' +
+        mrow.innerHTML = '<span class="tn-micon" aria-hidden="true">' + muscleIconFor(m.pl) + '</span>' +
           '<span class="tn-mtext"><span class="tn-mtag"></span><span class="tn-mname"></span><span class="tn-malso"></span></span>';
         mrow.querySelector(".tn-mtag").textContent = isWork ? "Main muscle" : "Works";
         mrow.querySelector(".tn-mname").textContent = m.pl;
@@ -6167,18 +6240,49 @@
         else mrow.querySelector(".tn-malso").remove();
         panel.appendChild(mrow);
       }
-      var kicker = document.createElement("div");
-      kicker.className = "train-kicker";
-      var kspan = document.createElement("span");
-      kspan.textContent = (isWork ? "Now" : "Warm-up") + " · " + (cur + 1) + " of " + total;
-      kicker.appendChild(kspan);
-      if (ex.group && ex.group !== "Warm-Up"){
-        var gspan = document.createElement("span");
-        gspan.className = "train-group";
-        gspan.textContent = ex.group;
-        kicker.appendChild(gspan);
+      /* Two tiles: where you are in the session (with dots), and
+         this muscle group's prescription. */
+      var setsLine = (ex.spec || !ex.reps) ? (ex.spec ? ex.spec : setsSummary(ex)) :
+        ex.reps.length + " sets · " + ex.reps.join(", ") + (ex.unit ? " " + ex.unit : " reps");
+      var tiles = document.createElement("div");
+      tiles.className = "tn-tiles";
+      var t1 = document.createElement("div");
+      t1.className = "tn-tile";
+      t1.innerHTML = '<span class="tn-tic" aria-hidden="true">' + TN_ICONS.dumbbell + '</span><span class="tn-tt"><span class="tn-ttag"></span><span class="tn-tval"></span></span>';
+      t1.querySelector(".tn-ttag").textContent = isWork ? "Now" : "Warm-up";
+      t1.querySelector(".tn-tval").textContent = (cur + 1) + " of " + total;
+      if (total <= 10){
+        var dots = document.createElement("span");
+        dots.className = "tn-dots";
+        dots.setAttribute("aria-hidden", "true");
+        for (var dd = 0; dd < total; dd++){
+          var dot = document.createElement("i");
+          if (dd <= cur) dot.className = "on";
+          dots.appendChild(dot);
+        }
+        t1.querySelector(".tn-tval").appendChild(dots);
       }
-      panel.appendChild(kicker);
+      tiles.appendChild(t1);
+      var t2 = document.createElement("div");
+      t2.className = "tn-tile";
+      var grpName = ex.group && ex.group !== "Warm-Up" ? ex.group : (m && m.pl ? m.pl : "Warm-up");
+      t2.innerHTML = '<span class="tn-tic" aria-hidden="true">' + muscleIconFor(grpName) + '</span><span class="tn-tt"><span class="tn-ttag"></span><span class="tn-tval tn-tsmall"></span></span>';
+      t2.querySelector(".tn-ttag").textContent = grpName;
+      t2.querySelector(".tn-tval").textContent = setsLine;
+      tiles.appendChild(t2);
+      panel.appendChild(tiles);
+      /* Equipment label over the name, on an accent bar. */
+      var titleBlock = document.createElement("div");
+      titleBlock.className = "tn-title";
+      var eq = document.createElement("div");
+      eq.className = "tn-eq";
+      var eqTx = document.createElement("span");
+      eqTx.textContent = !isWork ? "Warm-up" :
+        (/push-up|plank|crunch|raise|bridge|squats$|lunges|dips|mountain|twists|sit|superman|snow|wall|bodyweight/i.test(ex.name) && !/dumbbell|barbell|cable|machine|weighted/i.test(ex.name) ? "Bodyweight" :
+        (equipKind(ex.name) === "machine" ? "Machine" : "Free weight"));
+      eq.appendChild(eqTx);
+      titleBlock.appendChild(eq);
+      var kicker = eq; /* the Swap link sits on this row */
       var nm = document.createElement("h3");
       nm.className = "train-name";
       nm.textContent = ex.name;
@@ -6188,7 +6292,8 @@
         badge.textContent = "Rotated in";
         nm.appendChild(badge);
       }
-      panel.appendChild(nm);
+      titleBlock.appendChild(nm);
+      panel.appendChild(titleBlock);
       var chips = document.createElement("div");
       chips.className = "ex-chips";
       function chip(icon, txt){
@@ -6202,10 +6307,12 @@
         chip(TN_ICONS.clock, ex.spec ? ex.spec : setsSummary(ex));
         chips.lastChild.classList.add("is-long");
       } else {
-        chip(TN_ICONS.dumbbell, ex.reps.length + " sets");
-        chip(TN_ICONS.repeat, ex.reps.join(", ") + (ex.unit ? " " + ex.unit : " reps"));
+        chip(TN_ICONS.clock, ex.reps.length + " sets");
+        chip(TN_ICONS.dumbbell, ex.reps.join(", ") + (ex.unit ? " " + ex.unit : " reps"));
       }
-      panel.appendChild(chips);
+      /* The sets-and-reps tile above already says this; the chip
+         row only shows when there is no tile line to lean on. */
+      if (!(ex.reps && !ex.spec)) panel.appendChild(chips);
       /* A picked exercise not yet started can be swapped back to
          the picker: one tap, for when the machine is taken. */
       if (step.kind === "exercise" && picks[key] && picks[key][di] && picks[key][di][step.ei] &&
