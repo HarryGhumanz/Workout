@@ -1107,7 +1107,11 @@
   body.mode-training #cards .pick-choice .pk-name{ font-size:1rem; }
   body.mode-training #cards .pick-choice .pk-meta{ font-size:.84rem; margin-top:1px; }
   body.mode-training #cards .train-body:has(> .pick-list){ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
-  body.mode-training #cards .train-now:has(.pick-list){ height:100%; max-height:100%; }
+  body.mode-training #cards .train-now:has(.pick-list){ flex:1 1 auto; min-height:0; }
+  /* Pin the full-screen layers to the measured app height rather
+     than to inset:0's bottom edge, which iOS Home Screen apps can
+     place short of the real screen bottom. */
+  body.mode-training #cards, body.mode-setup #flowView{ bottom:auto; height:var(--app-h, 100dvh); }
 
   /* ---------- Effort & rest hints (Now card, text only) ---------- */
   .train-hint{ margin:8px 0 0; color:var(--ink-soft); font-size:.93rem; line-height:1.35; }
@@ -1223,8 +1227,20 @@
 (function(){
   var root = document.documentElement;
   function setAppH(){
-    root.style.setProperty("--app-h", window.innerHeight + "px");
+    var h = window.innerHeight;
+    /* Opened from the Home Screen with a see-through status bar,
+       iOS can report innerHeight short by the status bar, so the
+       full-screen layers stop above the bottom edge. Standalone
+       always owns the whole screen, so use the screen's height. */
+    var standalone = window.navigator.standalone === true ||
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    if (standalone && screen && screen.height){
+      var sh = window.innerWidth > window.innerHeight ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
+      if (sh > h) h = sh;
+    }
+    root.style.setProperty("--app-h", h + "px");
   }
+  window.addEventListener("load", function(){ setAppH(); setTimeout(setAppH, 300); });
   setAppH();
   window.addEventListener("resize", setAppH);
   window.addEventListener("pageshow", setAppH);
