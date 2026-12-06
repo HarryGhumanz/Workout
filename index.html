@@ -661,12 +661,14 @@
      which way the ring is closing. */
   .home-rings{ margin-top:14px; }
   .muscle-rings{ margin-top:10px; }
-  .rings-wrap{ display:flex; align-items:center; gap:16px; }
-  .rings-svg{ display:block; width:142px; height:142px; flex:none; }
+  /* Rings and legend sit side by side as one centred group; the
+     legend is one compact column (name, then sets as 3 / 15). */
+  .rings-wrap{ display:flex; align-items:center; justify-content:center; gap:22px; }
+  .rings-svg{ display:block; width:150px; height:150px; flex:none; }
   .rings-svg .ring-track{ fill:none; stroke:var(--line); }
   .rings-svg .ring-arc{ fill:none; stroke-linecap:round; }
   .rings-svg .ring-dot{ stroke:none; }
-  .mlegend{ flex:1; min-width:0; display:flex; flex-direction:column; gap:7px; }
+  .mlegend{ flex:0 1 150px; min-width:0; display:flex; flex-direction:column; gap:5px; }
   .mlegend-row{ display:flex; align-items:center; gap:8px; }
   .mlegend-dot{ width:10px; height:10px; border-radius:50%; flex:none; background:#f0b73f; }
   .mlegend-name{ flex:1; min-width:0; font-size:.88rem; font-weight:700; color:var(--ink); line-height:1.2; }
@@ -793,22 +795,18 @@
     body.mode-home .home-stats .stat-tile{ padding-top:8px; padding-bottom:8px; }
     body.mode-home .home-rings{ margin-top:10px; }
     body.mode-home .muscle-rings{ margin-top:6px; }
-    body.mode-home .rings-svg{ width:112px; height:112px; }
+    body.mode-home .rings-svg{ width:136px; height:136px; }
     body.mode-home .mlegend{ gap:3px; }
     body.mode-home .home-links{ padding-top:10px; }
     body.mode-home .home-links .ghost-btn{ min-height:44px; }
   }
   @media (max-height: 700px){
     body.mode-home .home-plan{ font-size:.88rem; }
-    body.mode-home .rings-svg{ width:96px; height:96px; }
     body.mode-home .mlegend-name{ font-size:.8rem; }
     body.mode-home .mlegend-count{ font-size:.74rem; }
     body.mode-home .home-start{ white-space:nowrap; font-size:1.02rem; }
-    /* The legend goes two columns, three rows, beside smaller rings. */
-    body.mode-home .rings-svg{ width:78px; height:78px; }
-    body.mode-home .mlegend{ display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; }
-    body.mode-home .mlegend-row{ flex-wrap:wrap; gap:0 6px; }
-    body.mode-home .mlegend-count{ flex-basis:100%; padding-left:16px; }
+    body.mode-home .rings-svg{ width:118px; height:118px; }
+    body.mode-home .mlegend{ gap:2px; }
   }
   @media (max-height: 620px){
     body.mode-home .home-name{ font-size:1.5rem; }
@@ -5456,7 +5454,8 @@
           nm.textContent = e.grp;
           var ct = document.createElement("span");
           ct.className = "mlegend-count" + (e.over ? " over" : "");
-          ct.textContent = e.full ? e.wk + " of " + e.full + " sets" : e.wk + " sets";
+          ct.textContent = e.full ? e.wk + " / " + e.full : String(e.wk);
+          ct.title = e.full ? e.wk + " of " + e.full + " sets this week" : e.wk + " sets this week";
           row.appendChild(dot);
           row.appendChild(nm);
           row.appendChild(ct);
