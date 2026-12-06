@@ -91,3 +91,10 @@ Replace `index.html` (and any changed files under `assets/`) with a new build an
 - Home rings: exactly six (Chest, Back, Arms, Shoulders, Legs, Core); Arms combines biceps, triceps and forearms; glutes and hip flexors count to Legs; honest counts past target, and a ring over target changes colour to signal overtraining; rounded dot cap at each arc's leading end.
 - "Train another session" is now a filled pill button in the Start style and plan colour.
 - Logs rebuilt: one-screen non-scrolling landing telling the overall story (progress sparkline, totals pills, Fitness Journey door with stage dots, four compact recent sessions); no repeat of Home's rings or stats; All sessions, the full Journey and per-session summaries one tap deeper.
+
+## Photo credits
+
+From Wikimedia Commons, resized and converted to WebP:
+
+- `assets/exercises/photo-chest-press-machine.webp`: "Girl doing chest press machine exercise", CC BY 2.0. https://commons.wikimedia.org/wiki/File:Girl_doing_chest_press_machine_exercise.jpg
+- `assets/exercises/photo-smith-machine.webp`: "Bench press Machine", CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Bench_press_Machine.jpg

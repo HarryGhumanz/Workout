@@ -1056,7 +1056,7 @@
   .pick-choice{ display:flex; align-items:center; gap:13px; width:100%; padding:10px 12px; text-align:left;
     background:var(--tile); border:1px solid var(--line); border-radius:14px; color:var(--ink); min-height:72px; }
   .pick-choice:active{ border-color:var(--accent); }
-  .pick-choice img{ width:64px; height:48px; object-fit:cover; border-radius:9px; flex:none; background:var(--surface-2); }
+  .pick-choice img{ width:104px; height:72px; object-fit:cover; border-radius:9px; flex:none; background:var(--surface-2); }
   .pick-choice .pk-main{ flex:1; min-width:0; }
   .pick-choice .pk-name{ display:block; font-size:1.08rem; font-weight:700; line-height:1.2; }
   .pick-choice .pk-meta{ display:block; color:var(--ink-soft); font-size:.9rem; margin-top:2px; }
@@ -1065,8 +1065,8 @@
      the rows are compact, and if the list is still taller than the
      space, only the list scrolls while the footer stays put. */
   body.mode-training #cards .pick-list{ gap:7px; margin-top:12px; flex:1 1 auto; min-height:0; overflow-y:auto; align-content:start; overscroll-behavior:contain; }
-  body.mode-training #cards .pick-choice{ min-height:60px; padding:7px 10px; gap:11px; }
-  body.mode-training #cards .pick-choice img{ width:56px; height:44px; }
+  body.mode-training #cards .pick-choice{ min-height:84px; padding:7px 10px; gap:12px; }
+  body.mode-training #cards .pick-choice img{ width:104px; height:72px; }
   body.mode-training #cards .pick-choice .pk-name{ font-size:1rem; }
   body.mode-training #cards .pick-choice .pk-meta{ font-size:.84rem; margin-top:1px; }
   body.mode-training #cards .train-body:has(> .pick-list){ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
@@ -1713,6 +1713,10 @@
     "Cable Lateral Raises": { pl:"Side shoulders", sl:"" },
     "Smith Machine Shoulder Press": { pl:"Shoulders", sl:"Triceps" },
     "Seated Chest Press Machine": { pl:"Chest", sl:"Triceps · Front shoulders" },
+    "Cable Biceps Curls": { pl:"Biceps", sl:"" },
+    "Preacher Curl Machine": { pl:"Biceps", sl:"" },
+    "Cable Hammer Curls (Rope)": { pl:"Biceps & forearms", sl:"" },
+    "Triceps Extension Machine": { pl:"Triceps", sl:"" },
 
     "Kneeling Torso Rotation Machine": { pl:"Obliques", sl:"Abs" },
     "Leg Press": { pl:"Quadriceps (front thighs)", sl:"Glutes" },
@@ -2049,6 +2053,7 @@
       if (p.cardioGoal === "endurance" || p.cardioGoal === "fatloss" || p.cardioGoal === "heart") profile.cardioGoal = p.cardioGoal;
       if (p.treadmill === "yes" || p.treadmill === "no") profile.treadmill = p.treadmill;
       if (p.equipMale === "gym" || p.equipMale === "home") profile.equipMale = p.equipMale;
+      if (p.gymKind === "machine" || p.gymKind === "free" || p.gymKind === "all") profile.gymKind = p.gymKind;
       if (p.equipFemale === "gym" || p.equipFemale === "home") profile.equipFemale = p.equipFemale;
       else if (p.equipFemale !== "gym" && p.equipFemale !== "home" && (p.place === "gym" || p.place === "home") && p.placeAnswered === true) profile.equipFemale = p.place;
     } catch (e) { /* a damaged profile simply starts fresh */ }
@@ -2897,12 +2902,16 @@
     addLib({ group: "Legs", name: "Romanian Deadlifts", reps: [12, 10, 10], img: "exercises/impact-romanian-deadlift.webp" });
     /* Library-only machine choices, so a gym that is short on free
        weights (or a day you'd rather use machines) still has a full
-       picker. They have no photo yet. */
-    addLib({ group: "Shoulders", name: "Lateral Raise Machine", reps: [15, 12, 12], img: null });
-    addLib({ group: "Shoulders", name: "Reverse Pec Deck", reps: [15, 12, 12], img: null });
-    addLib({ group: "Shoulders", name: "Cable Lateral Raises", reps: [15, 12, 12], img: null });
-    addLib({ group: "Shoulders", name: "Smith Machine Shoulder Press", reps: [12, 10, 8], img: null });
-    addLib({ group: "Chest", name: "Seated Chest Press Machine", reps: [12, 10, 8], img: null });
+       picker. Each borrows the photo of the same machine or movement. */
+    addLib({ group: "Shoulders", name: "Lateral Raise Machine", reps: [15, 12, 12], img: "exercises/photo-side-lateral-raise.jpg" });
+    addLib({ group: "Shoulders", name: "Reverse Pec Deck", reps: [15, 12, 12], img: "exercises/photo-machine-fly.jpg" });
+    addLib({ group: "Shoulders", name: "Cable Lateral Raises", reps: [15, 12, 12], img: "exercises/photo-side-lateral-raise.jpg" });
+    addLib({ group: "Shoulders", name: "Smith Machine Shoulder Press", reps: [12, 10, 8], img: "exercises/photo-smith-machine.jpg" });
+    addLib({ group: "Chest", name: "Seated Chest Press Machine", reps: [12, 10, 8], img: "exercises/photo-chest-press-machine.jpg" });
+    addLib({ group: "Biceps", name: "Cable Biceps Curls", reps: [15, 12, 10], img: "exercises/photo-standing-barbell-curl.jpg" });
+    addLib({ group: "Biceps", name: "Preacher Curl Machine", reps: [12, 10, 8], img: "exercises/photo-machine-biceps-curl.jpg" });
+    addLib({ group: "Biceps", name: "Cable Hammer Curls (Rope)", reps: [15, 12, 10], img: "exercises/photo-hammer-curls.jpg" });
+    addLib({ group: "Triceps", name: "Triceps Extension Machine", reps: [15, 12, 10], img: "exercises/photo-overhead-cable-extension.jpg" });
   })();
   function capPlanExercises(days){
     days.forEach(function(d){
@@ -2975,7 +2984,12 @@
   function equipKind(name){
     return /machine|smith|pec deck|cable|pulldown|pushdown|face pull|leg press|leg extension|leg curl|crossover|captain's chair|hyperextension/i.test(name) ? "machine" : "free";
   }
-  var pickKind = "all";
+  var pickKind = (profile && profile.gymKind) || "all";
+  function setGymKind(k){
+    pickKind = k;
+    profile.gymKind = k;
+    saveProfile();
+  }
   function slotChoices(key, di, day, step, female, kind){
     var gid = slotGroupId(step.ex, female);
     var lib;
@@ -3078,7 +3092,7 @@
       if (noAutoSlot[key + "|" + di + "|" + st.ei]) return;
       var name = usualPick(day, st, female);
       if (!name) return;
-      var hit = slotChoices(key, di, day, st, female).filter(function(e2){ return e2.name === name; })[0];
+      var hit = slotChoices(key, di, day, st, female, slotEquip(female) === "home" ? "all" : pickKind).filter(function(e2){ return e2.name === name; })[0];
       if (!hit) return;
       setPick(key, di, day, st, hit, female ? "female" : "male");
       changed = true;
@@ -4233,7 +4247,7 @@
         kb.className = "pk-kind" + (pickKind === k[0] ? " on" : "");
         kb.setAttribute("aria-pressed", pickKind === k[0] ? "true" : "false");
         kb.textContent = k[1];
-        kb.addEventListener("click", function(){ pickKind = k[0]; render(); });
+        kb.addEventListener("click", function(){ setGymKind(k[0]); render(); });
         kinds.appendChild(kb);
       });
       body.appendChild(kinds);
@@ -4558,12 +4572,23 @@
       if (from < 0 || c > ov[from]) from = i;
     }
     var minOv = Math.min.apply(null, ov);
+    /* No plan session is fully fresh (four muscles ticked, say):
+       build one from the muscles that were not trained instead of
+       repeating any of them. */
+    if (minOv > 0){
+      var fresh = planGroups().map(function(g){ return g.id; }).filter(function(id){ return sel.indexOf(id) < 0; }).slice(0, 2);
+      if (fresh.length){
+        return { kind: "groups", groups: fresh, label: fresh.join(" + "),
+          reason: "You trained " + sel.join(" + ") + " last time. Fresh today: " + fresh.join(" + ") + "." };
+      }
+      return recForDayIdx((from + 1) % n, "You trained everything last time. Next in line: " + names[(from + 1) % n] + ".");
+    }
     for (i = 1; i <= n; i++){
       var k = (from + i) % n;
       if (ov[k] === minOv){ best = k; break; }
     }
     if (best < 0) best = 0;
-    return recForDayIdx(best, "You trained " + sel.join(" + ") + " last time. Next up: " + names[best] + (minOv ? "." : " — fresh muscles."));
+    return recForDayIdx(best, "You trained " + sel.join(" + ") + " last time. Next up: " + names[best] + " — fresh muscles.");
   }
   /* Which session of the rotation a banked record was. A plan record
      carries its session name in the record itself (and its day matches
@@ -5092,8 +5117,18 @@
       q("Where are you training?");
       sub("Asked once only.");
       var we = choices();
-      choice(we, "Gym", "Proper equipment", "", function(){ answerEquip("gym"); }, equipFor(profile.gender) === "gym");
+      choice(we, "Gym", "Proper equipment", "", function(){ flowStep = "gymkind"; paintFlow(); }, equipFor(profile.gender) === "gym");
       choice(we, "No equipment", "At home · Bodyweight only", "", function(){ answerEquip("home"); }, equipFor(profile.gender) === "home");
+    } else if (flowStep === "gymkind"){
+      /* Gym only: which kit to lean on. It sets the exercise
+         picker's filter, and the picker's own Machines / Free
+         weights buttons change it again on any day. */
+      q("Machines or free weights?");
+      sub("You can switch any time in the exercise picker.");
+      var wk = choices();
+      [["machine", "Machines only", "Machines and cables"], ["all", "A mix", "Whatever is free"], ["free", "Free weights only", "Barbells, dumbbells, bodyweight"]].forEach(function(k){
+        choice(wk, k[1], k[2], "", function(){ setGymKind(k[0]); answerEquip("gym"); }, (profile.gymKind || "all") === k[0]);
+      });
     } else if (flowStep === "treadPlace"){
       q("Treadmill first, or at the end?");
       var w8 = choices();
@@ -5158,6 +5193,7 @@
     var entryBack = (needsEquip() ? "equip" : (goalFor(profile.gender) ? "plan" : "goal"));
     if (flowStep === "goal") flowStep = "plan";
     else if (flowStep === "equip") flowStep = goalFor(profile.gender) ? "plan" : "goal";
+    else if (flowStep === "gymkind") flowStep = "equip";
     else if (flowStep === "path" || flowStep === "lastq") flowStep = entryBack;
     else if (flowStep === "rec") flowStep = recManual ? "lastq" : entryBack;
     else if (flowStep === "alt") flowStep = "rec";

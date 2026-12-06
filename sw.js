@@ -5,13 +5,15 @@
    once, in the background after the first visit, and then load
    instantly even with no gym signal. Bump VERSION whenever files in
    assets/ change, so phones fetch the new set. */
-var VERSION = "workout-v1";
+var VERSION = "workout-v2";
 var PRECACHE = [
 "./",
 "index.html",
 "assets/banner-portrait.webp",
 "assets/banner-landscape.webp",
 "assets/exercises/her-ab-crunch-machine.webp",
+"assets/exercises/photo-chest-press-machine.webp",
+"assets/exercises/photo-smith-machine.webp",
 "assets/exercises/her-back-hyperextension.webp",
 "assets/exercises/her-barbell-hip-thrust.webp",
 "assets/exercises/her-barbell-upright-row.webp",
