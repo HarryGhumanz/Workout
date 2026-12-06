@@ -256,7 +256,7 @@
      and the sets-done pill on the right. */
   .info-bar{
     display:flex; align-items:center; gap:13px;
-    padding:12px 16px; border-top:1px solid var(--line); background:var(--surface);
+    padding:9px 16px; border-top:1px solid var(--line); background:var(--surface);
   }
   .info-bar .mm-img{ height:62px; width:auto; max-width:104px; object-fit:contain; flex:none; display:block; border-radius:8px; background:#e8ebe4; }
   @media (max-width:600px){ .info-bar .mm-img{ height:54px; max-width:88px; } }
@@ -281,10 +281,10 @@
      plan and nothing of his. paintProfileUI stamps data-gender on
      the body, and the pink applies only while her plan is showing. */
   body[data-gender="female"]{
-    --accent:#e6a6b8;
-    --accent-soft:rgba(230,166,184,.14);
-    --done:#e6a6b8;
-    --done-soft:rgba(230,166,184,.14);
+    --accent:#f4a3c8;
+    --accent-soft:rgba(244,163,200,.14);
+    --done:#f4a3c8;
+    --done-soft:rgba(244,163,200,.14);
   }
   body[data-gender="female"] .set-row[aria-pressed="true"]{
     border-color:rgba(230,166,184,.55);
@@ -643,7 +643,7 @@
     body.mode-home .home-stats{ margin-top:8px; }
   }
   .hw-bar{ height:16px; margin-top:8px; padding:3px; border-radius:999px; background:var(--surface-2); box-shadow:inset 0 2px 4px rgba(0,0,0,.45); overflow:hidden; }
-  .hw-bar span{ display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 55%, rgba(0,0,0,.15)), linear-gradient(90deg, #e0a52e, var(--accent)); box-shadow:0 1px 3px rgba(0,0,0,.35); transition:width .4s ease; }
+  .hw-bar span{ display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 55%, rgba(0,0,0,.15)), linear-gradient(90deg, color-mix(in srgb, var(--accent) 80%, #000), var(--accent)); box-shadow:0 1px 3px rgba(0,0,0,.35); transition:width .4s ease; }
   .home-name{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:2.05rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
   .home-plan{ margin:6px 0 0; color:var(--ink-soft); font-size:.98rem; font-weight:600; }
   .home-rec{ margin:12px 0 0; font-size:1.12rem; font-weight:700; line-height:1.3; }
@@ -1217,6 +1217,122 @@
   .train-swap{ background:none; border:0; padding:4px 0; margin:2px 0 0; color:var(--accent); font:inherit; font-size:.9rem; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
   .train-level{ margin:6px 0 0; font-size:.95rem; font-weight:700; color:var(--ink-soft); }
   .train-level .train-swap{ margin:0; }
+  /* ---------- Training card: refined layout ----------
+     Switch chips on top, the photo framed below them, then one
+     framed info panel (muscle row, step + name, icon chips, effort
+     box, Done), with Back / End session under the panel. */
+  body.mode-training #cards .train-now.tn-refined{ background:transparent; border:0; box-shadow:none; overflow:visible; }
+  .train-now.tn-refined .group-switch.is-top{ display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:8px; padding:0; margin:0 0 12px; }
+  .train-now.tn-refined .group-switch .gs-label{ display:none; }
+  .train-now.tn-refined .gs-chip{ min-height:44px; border-radius:999px; font-size:1rem; background:var(--surface); border-color:var(--line); }
+  .train-now.tn-refined .gs-chip.on{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  body.mode-training #cards .train-now.tn-refined .ex-media{ flex:1 1 auto; min-height:190px; border-radius:20px; overflow:hidden; border:1px solid var(--line); }
+  .train-now.tn-refined .train-body{ padding:12px 0 0; }
+  .tn-panel{ display:flex; flex-direction:column; background:linear-gradient(180deg, var(--surface), var(--bg)); border:1px solid var(--line); border-radius:22px; padding:16px 16px 18px; box-shadow:0 18px 40px -26px rgba(0,0,0,.9); }
+  .tn-muscle{ display:flex; align-items:center; gap:14px; padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid var(--line); }
+  .tn-micon{ flex:none; width:50px; height:50px; color:var(--accent); }
+  .tn-micon svg{ width:100%; height:100%; display:block; }
+  .tn-mtext{ min-width:0; }
+  .tn-mtag{ display:block; font-size:.7rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .tn-mname{ display:block; margin-top:1px; font-size:1.55rem; font-weight:800; line-height:1.1; color:var(--ink); }
+  .tn-malso{ display:block; margin-top:2px; font-size:.9rem; color:var(--ink-soft); }
+  .tn-panel .train-kicker{ letter-spacing:.14em; }
+  .tn-panel .train-kicker .train-group{ padding:3px 10px; border-radius:999px; background:var(--surface-2); color:var(--ink-soft); letter-spacing:.1em; }
+  .tn-panel .train-kicker .tn-swap{ margin-left:auto; text-transform:none; letter-spacing:0; font-size:.85rem; padding:0; }
+  .tn-panel .train-name{ margin-top:8px; }
+  .ex-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .ex-chip{ display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:5px 16px 5px 6px; border-radius:999px; border:1px solid var(--line); background:var(--tile); font-size:1rem; font-weight:600; color:var(--ink); white-space:nowrap; }
+  .ex-chip.is-long{ white-space:normal; border-radius:18px; line-height:1.3; padding-top:7px; padding-bottom:7px; }
+  .ex-chip-ic{ display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; border:1px solid var(--line); color:var(--accent); background:var(--bg); }
+  .ex-chip-ic svg{ width:17px; height:17px; }
+  .tn-effort{ display:flex; align-items:center; gap:14px; margin-top:14px; padding:13px 16px; border-radius:16px; border:1px solid var(--line); background:var(--tile); }
+  .tn-bolt{ flex:none; width:28px; height:28px; color:var(--accent); }
+  .tn-bolt svg{ width:100%; height:100%; display:block; }
+  .tn-effort .train-effort{ display:block; margin:0; font-size:1.15rem; color:var(--ink); }
+  .tn-rest{ display:block; margin-top:3px; font-size:.9rem; color:var(--ink-soft); }
+  body.mode-training #cards .tn-panel .train-next-btn{ position:relative; margin-top:16px; min-height:70px; border-radius:999px; padding-right:64px; padding-left:64px;
+    background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, #fff), var(--accent)); box-shadow:0 10px 26px -12px var(--accent); }
+  .tn-arrow{ position:absolute; right:12px; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--accent-ink); color:var(--accent); }
+  .tn-arrow svg{ width:20px; height:20px; }
+  .train-now.tn-refined .train-step-footer{ margin-top:12px; }
+  .train-now.tn-refined .train-step-footer .step-back-btn,
+  .train-now.tn-refined .train-step-footer .end-session-btn{ min-height:46px; padding:6px 22px; border-radius:999px; font-size:.95rem; }
+  @media (max-height: 740px){
+    .tn-muscle{ padding-bottom:9px; margin-bottom:9px; }
+    .tn-micon{ width:40px; height:40px; }
+    .tn-mname{ font-size:1.3rem; }
+    .tn-panel{ padding:12px 14px 14px; }
+    .ex-chip{ min-height:38px; font-size:.92rem; }
+    .ex-chip-ic{ width:28px; height:28px; }
+    .tn-effort{ margin-top:10px; padding:10px 14px; }
+    body.mode-training #cards .tn-panel .train-next-btn{ min-height:60px; margin-top:12px; }
+    .train-now.tn-refined .gs-chip{ min-height:38px; }
+    body.mode-training #cards .train-now.tn-refined .ex-media{ min-height:140px; }
+  }
+
+  /* ---------- Home: refined panels ----------
+     No outer card; the rings and the level + action block each sit
+     in their own framed panel, the stat tiles carry an icon beside
+     the number, and the main action ends in an arrow. */
+  #homeView .home-card{ background:transparent; border:0; box-shadow:none; padding:4px 14px 8px; }
+  .home-panel{ border:1px solid var(--line); border-radius:22px; padding:14px 16px; background:linear-gradient(180deg, var(--surface), var(--bg)); }
+  .home-rings.home-panel{ margin-top:12px; }
+  .home-panel .rings-wrap{ gap:14px; }
+  .home-panel .rings-svg{ width:min(160px, 40vw); height:min(160px, 40vw); }
+  .home-panel .mlegend{ flex:1 1 auto; max-width:160px; }
+  .home-panel .mlegend-row{ gap:7px; }
+  .home-go{ margin-top:12px; }
+  .home-go .home-xp{ margin-top:0; }
+  .home-go .home-links{ margin-top:12px; }
+  .home-stats .stat-tile{ display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto; column-gap:10px; align-items:center; padding:11px 10px; border-radius:16px; }
+  .stat-tile .stat-ic{ grid-row:1 / span 2; width:24px; height:24px; color:var(--accent); }
+  .stat-tile .stat-ic svg{ width:100%; height:100%; display:block; }
+  .home-stats .stat-tile .stat-num{ font-size:1.8rem; text-align:center; }
+  .home-stats .stat-tile .stat-lab{ grid-column:1 / span 2; text-align:center; margin-top:4px; }
+  #homeStartBtn{ position:relative; border-radius:999px; }
+  #homeStartBtn::after{ content:"→"; position:absolute; right:22px; top:50%; transform:translateY(-52%); font-size:1.4rem; font-weight:700; }
+  @media (max-height: 740px){
+    .home-panel{ padding:10px 12px; border-radius:18px; }
+    .home-rings.home-panel, .home-go{ margin-top:8px; }
+    .home-go .home-links{ margin-top:8px; }
+    .home-stats .stat-tile{ padding:7px 8px; }
+    body.mode-home .home-panel .rings-svg{ width:104px; height:104px; }
+  }
+  @media (max-height: 700px){
+    body.mode-home .home-panel .mlegend{ gap:1px; }
+    body.mode-home .coverage-title{ font-size:.66rem; }
+    body.mode-home #homeStartBtn{ min-height:46px; }
+    body.mode-home .home-go .home-links{ margin-top:6px; gap:0; }
+    body.mode-home .home-week{ margin-top:6px; }
+    body.mode-home .hw-bar{ margin-top:4px; }
+    body.mode-home .home-stats .stat-lab{ margin-top:2px; font-size:.64rem; }
+    body.mode-home .home-status{ display:none; }
+    .home-stats .stat-tile .stat-num{ font-size:1.45rem; }
+    .stat-tile .stat-ic{ width:20px; height:20px; }
+  }
+
+  @media (max-height: 700px){
+    .tn-malso{ display:none; }
+    .tn-micon{ width:32px; height:32px; }
+    .tn-mname{ font-size:1.15rem; }
+    .tn-muscle{ padding-bottom:7px; margin-bottom:8px; gap:10px; }
+    .tn-panel .train-name{ margin-top:4px; font-size:1.5rem; }
+    .ex-chips{ margin-top:8px; }
+    .ex-chip{ min-height:34px; font-size:.88rem; padding-right:12px; }
+    .ex-chip-ic{ width:24px; height:24px; }
+    .tn-effort{ margin-top:8px; padding:8px 12px; }
+    .tn-effort .train-effort{ font-size:1rem; }
+    .tn-bolt{ width:22px; height:22px; }
+    body.mode-training #cards .tn-panel .train-next-btn{ min-height:54px; font-size:1.05rem; margin-top:10px; padding-left:52px; padding-right:52px; }
+    .tn-arrow{ width:36px; height:36px; right:9px; }
+    .train-now.tn-refined .gs-chip{ min-height:36px; font-size:.92rem; }
+    .train-now.tn-refined .group-switch.is-top{ margin-bottom:8px; }
+    .train-now.tn-refined .train-body{ padding-top:8px; }
+    .train-now.tn-refined .train-step-footer{ margin-top:8px; }
+    .train-now.tn-refined .train-step-footer .step-back-btn,
+    .train-now.tn-refined .train-step-footer .end-session-btn{ min-height:38px; }
+    body.mode-training #cards .train-now.tn-refined .ex-media{ min-height:110px; }
+  }
 </style>
 <script>
 /* The full-screen pages size themselves to the viewport, but on an
@@ -1466,14 +1582,15 @@
       <div class="hw-bar" aria-hidden="true"><span id="homeWeekFill"></span></div>
     </div>
     <div class="home-stats" role="group" aria-label="Your training so far">
-      <div class="stat-tile"><span class="stat-num" id="homeStatWeek">0</span><span class="stat-lab">Sessions</span></div>
-      <div class="stat-tile"><span class="stat-num" id="homeStatSets">0</span><span class="stat-lab">Total sets</span></div>
-      <div class="stat-tile"><span class="stat-num" id="homeStatStreak">0</span><span class="stat-lab">Day streak</span></div>
+      <div class="stat-tile"><span class="stat-ic" data-ic="dumbbell" aria-hidden="true"></span><span class="stat-num" id="homeStatWeek">0</span><span class="stat-lab">Sessions</span></div>
+      <div class="stat-tile"><span class="stat-ic" data-ic="clipboard" aria-hidden="true"></span><span class="stat-num" id="homeStatSets">0</span><span class="stat-lab">Total sets</span></div>
+      <div class="stat-tile"><span class="stat-ic" data-ic="calendar" aria-hidden="true"></span><span class="stat-num" id="homeStatStreak">0</span><span class="stat-lab">Day streak</span></div>
     </div>
-    <div class="home-rings">
+    <div class="home-rings home-panel">
       <p class="coverage-title">This week · by muscle</p>
       <div class="muscle-rings" id="homeRings"></div>
     </div>
+    <div class="home-panel home-go">
     <div class="home-xp" id="homeXp" aria-live="polite">
       <div class="xp-top"><span class="xp-lvl" id="homeXpLvl">Lvl 1</span><span class="xp-pts" id="homeXpPts">0 XP</span><span class="xp-next" id="homeXpNext"></span></div>
       <div class="xp-bar" id="homeXpBar" aria-hidden="true"></div>
@@ -1486,6 +1603,7 @@
         <button type="button" class="ghost-btn home-start home-more" id="homeMoreBtn" hidden>Train another session</button>
       </div>
       <button type="button" class="link-btn home-last" id="homeLastBtn">Last session ›</button>
+    </div>
     </div>
   </div>
 </section>
@@ -2016,6 +2134,17 @@
     "Russian Twists": "exercises/impact-russian-twist.webp"
   };
 
+  /* Line icons for the training card (stroke = currentColor). */
+  var TN_ICONS = {
+    muscle: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4c-3 1-6 3-7 7l2 5 3-1 1 9c2 3 10 3 12 0l1-9 3 1 2-5c-1-4-4-6-7-7"/><path d="M13 5l3 3 3-3"/><path d="M11 13c2 2 4 2 5 0 1 2 3 2 5 0"/><path d="M16 14v7"/></svg>',
+    dumbbell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/></svg>',
+    repeat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 8"/><path d="M20 3v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 16"/><path d="M4 21v-5h5"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4.5 14h6l-1 8 9-12h-6l1-8z"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>',
+    clipboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 4.5V3h6v1.5"/><path d="M9 12.5l2 2 4-4"/></svg>'
+  };
   /* The info bar that sits under each exercise photo: the published
      anatomy image for that exercise, a gold divider, the main-muscle
      name with its helpers, and the sets-done pill on the right. */
@@ -2024,12 +2153,11 @@
   function infoBarEl(m, name, doneCount, total, time){
     var d = document.createElement("div");
     d.className = "info-bar";
-    var html = "";
-    if (name && IMPACT[name]) html += '<img class="mm-img" src="' + imgSrc(IMPACT[name]) + '" alt="" loading="lazy" />';
-    html += '<span class="info-divider" aria-hidden="true"></span>' +
-      '<div class="mm-text"><span class="mm-tag">Main muscle</span><span class="mm-primary"></span></div>' +
-      '<span class="ex-count"></span>';
-    d.innerHTML = html;
+    /* Text only: the muscle name is the useful part. The anatomy
+       picture repeated the photo above, and the sets count is
+       already on the card, so both are gone. */
+    d.innerHTML = '<span class="info-divider" aria-hidden="true"></span>' +
+      '<div class="mm-text"><span class="mm-tag">Main muscle</span><span class="mm-primary"></span></div>';
     d.querySelector(".mm-primary").textContent = m.pl;
     if (m.sl){
       var sec = document.createElement("span");
@@ -2037,10 +2165,7 @@
       sec.textContent = "Also: " + m.sl;
       d.querySelector(".mm-text").appendChild(sec);
     }
-    var count = d.querySelector(".ex-count");
-    count.textContent = time ? (doneCount >= total ? "Done" : time) : doneCount + "/" + total + " sets";
     if (time) d.querySelector(".mm-tag").textContent = "Works";
-    if (doneCount === total) count.classList.add("full");
     return d;
   }
 
@@ -5447,6 +5572,9 @@
       var d = parseKey(r.date);
       if (d && d >= wkStart) inWeek++;
     });
+    Array.prototype.forEach.call(document.querySelectorAll(".stat-ic[data-ic]"), function(el){
+      if (!el.firstChild && TN_ICONS[el.dataset.ic]) el.innerHTML = TN_ICONS[el.dataset.ic];
+    });
     var hwEl = document.getElementById("homeStatWeek");
     if (hwEl) hwEl.textContent = myLogs.length;
     /* Weekly goal: both plans are four days a week. */
@@ -5988,6 +6116,7 @@
         card.appendChild(pickerCardEl(key, di, day, step, cur, total, doneSteps, steps, !!isFemale));
         cardsEl.appendChild(card);
       } else {
+      var media = null;
       if (ex.supersetPair){
         var pairMedia = document.createElement("div");
         pairMedia.className = "so-pics pair-media";
@@ -6007,7 +6136,7 @@
         });
         card.appendChild(pairMedia);
       } else if (ex.img){
-        var media = document.createElement("div");
+        media = document.createElement("div");
         media.className = "ex-media";
         var im = document.createElement("img");
         im.className = "ex-img";
@@ -6017,17 +6146,31 @@
         card.appendChild(media);
       }
       var m = MUSCLES[ex.name];
-      if (m){
-        var dc = step.kind === "exercise" ? exDoneCount(key, di, step.ei, ex) : (isStepDone(key, di, day, step) ? 1 : 0);
-        var tt = step.kind === "exercise" ? ex.reps.length : 1;
-        card.appendChild(infoBarEl(m, ex.name, dc, tt, step.kind === "exercise" && ex.group !== "Warm-Up" ? "" : ex.time));
-      }
       var body = document.createElement("div");
       body.className = "train-body";
+      /* Refined layout: photo on top, then one framed info panel —
+         muscle row, step + name, icon chips, effort box, Done —
+         with Back / End session under the panel. */
+      card.classList.add("tn-refined");
+      var panel = document.createElement("div");
+      panel.className = "tn-panel";
+      body.appendChild(panel);
+      var isWork = step.kind === "exercise" && ex.group !== "Warm-Up";
+      if (m && m.pl){
+        var mrow = document.createElement("div");
+        mrow.className = "tn-muscle";
+        mrow.innerHTML = '<span class="tn-micon" aria-hidden="true">' + TN_ICONS.muscle + '</span>' +
+          '<span class="tn-mtext"><span class="tn-mtag"></span><span class="tn-mname"></span><span class="tn-malso"></span></span>';
+        mrow.querySelector(".tn-mtag").textContent = isWork ? "Main muscle" : "Works";
+        mrow.querySelector(".tn-mname").textContent = m.pl;
+        if (m.sl) mrow.querySelector(".tn-malso").textContent = "Also: " + m.sl;
+        else mrow.querySelector(".tn-malso").remove();
+        panel.appendChild(mrow);
+      }
       var kicker = document.createElement("div");
       kicker.className = "train-kicker";
       var kspan = document.createElement("span");
-      kspan.textContent = (step.kind === "exercise" && ex.group !== "Warm-Up" ? "Now" : "Warm-up") + " · " + (cur + 1) + " of " + total;
+      kspan.textContent = (isWork ? "Now" : "Warm-up") + " · " + (cur + 1) + " of " + total;
       kicker.appendChild(kspan);
       if (ex.group && ex.group !== "Warm-Up"){
         var gspan = document.createElement("span");
@@ -6035,7 +6178,7 @@
         gspan.textContent = ex.group;
         kicker.appendChild(gspan);
       }
-      body.appendChild(kicker);
+      panel.appendChild(kicker);
       var nm = document.createElement("h3");
       nm.className = "train-name";
       nm.textContent = ex.name;
@@ -6045,21 +6188,34 @@
         badge.textContent = "Rotated in";
         nm.appendChild(badge);
       }
-      body.appendChild(nm);
-      var spec = document.createElement("p");
-      spec.className = "train-spec";
-      spec.textContent = ex.spec ? ex.spec : setsSummary(ex);
-      body.appendChild(spec);
+      panel.appendChild(nm);
+      var chips = document.createElement("div");
+      chips.className = "ex-chips";
+      function chip(icon, txt){
+        var c = document.createElement("span");
+        c.className = "ex-chip";
+        c.innerHTML = '<span class="ex-chip-ic" aria-hidden="true">' + icon + '</span><span class="ex-chip-tx"></span>';
+        c.querySelector(".ex-chip-tx").textContent = txt;
+        chips.appendChild(c);
+      }
+      if (ex.spec || !ex.reps){
+        chip(TN_ICONS.clock, ex.spec ? ex.spec : setsSummary(ex));
+        chips.lastChild.classList.add("is-long");
+      } else {
+        chip(TN_ICONS.dumbbell, ex.reps.length + " sets");
+        chip(TN_ICONS.repeat, ex.reps.join(", ") + (ex.unit ? " " + ex.unit : " reps"));
+      }
+      panel.appendChild(chips);
       /* A picked exercise not yet started can be swapped back to
          the picker: one tap, for when the machine is taken. */
       if (step.kind === "exercise" && picks[key] && picks[key][di] && picks[key][di][step.ei] &&
           exDoneCount(key, di, step.ei, ex) === 0){
         var swapBtn = document.createElement("button");
         swapBtn.type = "button";
-        swapBtn.className = "train-swap";
-        swapBtn.textContent = "Swap exercise";
+        swapBtn.className = "train-swap tn-swap";
+        swapBtn.textContent = "Swap";
         swapBtn.addEventListener("click", function(){ swapPick(key, di, step); });
-        body.appendChild(swapBtn);
+        kicker.appendChild(swapBtn);
       }
       if (levelNote && levelNote.gender === (isFemale ? "female" : "male") && doneSteps === 0){
         var lvlEl = document.createElement("p");
@@ -6071,37 +6227,29 @@
         undoBtn.textContent = "Undo";
         undoBtn.addEventListener("click", undoLevelUp);
         lvlEl.appendChild(undoBtn);
-        body.appendChild(lvlEl);
+        panel.appendChild(lvlEl);
       }
-      /* The effort cue: large, bold, three or four words — the
-         goal-and-level effort for strength work, the pose's own
-         breath cue for yoga, the block's RPE / talk-test cue for
-         cardio. It shows on EVERY Now card, the warm-up and
-         stretching cards included: a live session opens on the
-         warm-up card, so a cue that only appears from the first
-         strength exercise on is a cue the session start never
-         shows. Any step without a cue of its own falls back to
-         the goal-and-level cue. Under it, one small rest line
-         for strength work only. No sentences, no timers. */
+      /* Effort box: the cue large, the rest time under it. */
       if (!ex.superset){
         var cueText = ex.cue || (ex.group === "Warm-Up" || step.kind !== "exercise" ? "Easy pace · breathe easy" : effortCue(isFemale ? "female" : "male"));
         if (cueText){
-          var cueEl = document.createElement("p");
-          cueEl.className = "train-effort";
-          cueEl.textContent = cueText;
-          body.appendChild(cueEl);
-        }
-        if (step.kind === "exercise" && !ex.unit){
-          var hint2 = document.createElement("p");
-          hint2.className = "train-hint";
-          hint2.textContent = COMPOUNDS[ex.name] ? "Rest: 2–3 minutes." : "Rest: 60–90 seconds.";
-          body.appendChild(hint2);
-          if (easeBackIn(isFemale ? "female" : "male")){
-            var easeEl = document.createElement("p");
-            easeEl.className = "train-hint";
-            easeEl.textContent = "Easing back in · one set lighter today.";
-            body.appendChild(easeEl);
+          var eff = document.createElement("div");
+          eff.className = "tn-effort";
+          eff.innerHTML = '<span class="tn-bolt" aria-hidden="true">' + TN_ICONS.bolt + '</span><span class="tn-etext"><span class="train-effort"></span></span>';
+          eff.querySelector(".train-effort").textContent = cueText;
+          if (step.kind === "exercise" && !ex.unit){
+            var restEl = document.createElement("span");
+            restEl.className = "tn-rest";
+            restEl.textContent = "Rest: " + (COMPOUNDS[ex.name] ? "2–3 minutes." : "60–90 seconds.");
+            eff.querySelector(".tn-etext").appendChild(restEl);
+            if (easeBackIn(isFemale ? "female" : "male")){
+              var easeEl = document.createElement("span");
+              easeEl.className = "tn-rest";
+              easeEl.textContent = "Easing back in · one set lighter today.";
+              eff.querySelector(".tn-etext").appendChild(easeEl);
+            }
           }
+          panel.appendChild(eff);
         }
       }
       var nxIdx = firstUndoneStep(key, di, day, steps, cur + 1);
@@ -6116,17 +6264,20 @@
         nextBtn.innerHTML = "<span>" + (nxStep0.kind === "exercise" ? "Done — Next Exercise" : "Done — Next") + '<span class="tn-sub"></span></span>';
         nextBtn.querySelector(".tn-sub").textContent = "Next: " + (nxPicker0 ? "Pick a " + slotGroupId(nxStep0.ex, !!isFemale) + " exercise" : nxStep0.ex.name);
       }
+      var arr = document.createElement("span");
+      arr.className = "tn-arrow";
+      arr.setAttribute("aria-hidden", "true");
+      arr.innerHTML = TN_ICONS.arrow;
+      nextBtn.appendChild(arr);
       nextBtn.addEventListener("click", onNext);
-      /* Near the end, one short motivational line — large and
-         bold, readable at a glance across the gym. */
       var remainSteps = total - doneSteps;
       if (doneSteps > 0 && remainSteps <= 2){
         var cheer = document.createElement("p");
         cheer.className = "train-cheer";
         cheer.textContent = remainSteps === 1 ? "One more to go" : "Almost there";
-        body.appendChild(cheer);
+        panel.appendChild(cheer);
       }
-      body.appendChild(nextBtn);
+      panel.appendChild(nextBtn);
       body.appendChild(stepFooterEl(cur, doneSteps, false));
       card.appendChild(body);
       var swN = groupSwitchEl(key, di, day, steps, cur, !!isFemale);
