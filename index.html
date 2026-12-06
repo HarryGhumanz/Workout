@@ -1089,6 +1089,11 @@
   .gs-chip.done{ opacity:.5; }
   .pick-kinds{ display:flex; gap:6px; margin-top:10px; }
   .pk-kind{ flex:1; min-height:32px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--ink-soft); font:inherit; font-size:.86rem; font-weight:600; cursor:pointer; }
+  .pick-list.slide-from-right{ animation:pkSlideR .22s ease-out; }
+  .pick-list.slide-from-left{ animation:pkSlideL .22s ease-out; }
+  @keyframes pkSlideR{ from{ transform:translateX(40px); opacity:0; } to{ transform:none; opacity:1; } }
+  @keyframes pkSlideL{ from{ transform:translateX(-40px); opacity:0; } to{ transform:none; opacity:1; } }
+  @media (prefers-reduced-motion: reduce){ .pick-list.slide-from-right, .pick-list.slide-from-left{ animation:none; } }
   .pk-kind.on{ border-color:var(--accent); color:var(--accent); }
   .pick-choice{ display:flex; align-items:center; gap:13px; width:100%; padding:10px 12px; text-align:left;
     background:var(--tile); border:1px solid var(--line); border-radius:14px; color:var(--ink); min-height:72px; }
@@ -3079,6 +3084,7 @@
     return /machine|smith|pec deck|cable|pulldown|pushdown|face pull|leg press|leg extension|leg curl|crossover|captain's chair|hyperextension/i.test(name) ? "machine" : "free";
   }
   var pickKind = (profile && profile.gymKind) || "all";
+  var pickSlideDir = 0;
   function setGymKind(k){
     pickKind = k;
     profile.gymKind = k;
@@ -4349,6 +4355,32 @@
     var list = document.createElement("div");
     list.className = "pick-list";
     var choicesP = slotChoices(key, di, day, step, female, atHomeP ? "all" : pickKind);
+    /* Swipe the list left / right to step through All → Machines →
+       Free weights for a quick look; the new list slides in from
+       the side it came from. */
+    if (!atHomeP){
+      if (pickSlideDir){ list.classList.add(pickSlideDir > 0 ? "slide-from-right" : "slide-from-left"); pickSlideDir = 0; }
+      var KIND_ORDER = ["all", "machine", "free"];
+      var sx = 0, sy = 0, tracking = false;
+      list.addEventListener("touchstart", function(ev){
+        if (ev.touches.length !== 1) return;
+        sx = ev.touches[0].clientX; sy = ev.touches[0].clientY; tracking = true;
+      }, { passive: true });
+      list.addEventListener("touchend", function(ev){
+        if (!tracking) return;
+        tracking = false;
+        var t = ev.changedTouches[0];
+        var dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        var i = KIND_ORDER.indexOf(pickKind), dir = dx < 0 ? 1 : -1;
+        var ni = i + dir;
+        if (ni < 0 || ni >= KIND_ORDER.length) return;
+        ev.preventDefault();
+        pickSlideDir = dir;
+        setGymKind(KIND_ORDER[ni]);
+        render();
+      });
+    }
     if (!choicesP.length){
       var none = document.createElement("p");
       none.className = "train-spec";
@@ -5075,6 +5107,10 @@
         b.setAttribute("aria-pressed", on ? "true" : "false");
         b.setAttribute("aria-label", g.id);
         var first = (lib0[g.id] || []).filter(function(e){ return e.img; })[0];
+        /* Muscles with no photo in this plan's library (her Calves
+           and Arms) borrow a matching photo, so no tile is blank. */
+        var TILE_FALLBACK = { Calves: "exercises/her-standing-calf-raise.jpg", Arms: "exercises/her-ez-bar-curl.jpg" };
+        if (!first && TILE_FALLBACK[g.id]) first = { img: TILE_FALLBACK[g.id] };
         var ph;
         if (first){
           ph = document.createElement("img");
