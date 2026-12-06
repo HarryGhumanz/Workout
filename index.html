@@ -321,31 +321,33 @@
     font-weight:800; font-size:.95rem; text-transform:uppercase;
   }
   .link-btn{ border:0; background:transparent; color:var(--accent); font-weight:700; font-size:.9rem; padding:6px 4px; min-height:44px; text-decoration:underline; text-underline-offset:3px; }
-  .view-seg .seg-btn{ padding:8px 20px; }
 
   /* ---------- Main nav & Settings ---------- */
   /* The main screen carries only the Workout / Logs switch and the
      Settings entry. Every standing choice (plan, goal, nickname,
      her place / treadmill / level, his week) lives in the Settings
      panels, which show only while Settings is open. */
-  .nav-bar{ padding-top:10px; }
-  .nav-card{ padding:10px 12px; }
-  /* One row only: the Workout / Logs toggle flexes to fill the row
-     and the Settings gear sits at its right, the same height as the
-     toggle (toggle = 44px button + 2×4px seg padding = 52px) —
-     never a wide pill on a second row of its own. */
-  .nav-row{ flex-wrap:nowrap; }
-  .nav-row .view-seg{ flex:1 1 auto; min-width:0; width:auto; display:flex; }
-  .nav-row .view-seg .seg-btn{ flex:1 1 0; }
-  .settings-entry-btn{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:52px; height:52px; min-height:52px; padding:0; border-radius:999px; }
-  .settings-entry-btn svg{ width:22px; height:22px; flex:none; }
-  /* Slimmer top bar: no card around it, and a 40px-tall toggle
-     (36px buttons + 2×2px seg padding) with a gear to match. */
-  .nav-card{ padding:0 2px; background:none; border:0; box-shadow:none; }
-  .nav-row .view-seg{ padding:2px; }
-  .nav-row .view-seg .seg-btn{ min-height:36px; padding-top:4px; padding-bottom:4px; }
-  .settings-entry-btn{ width:40px; height:40px; min-height:40px; }
-  .settings-entry-btn svg{ width:19px; height:19px; }
+  /* ---------- Bottom tab bar ----------
+     Workout, Logs and Settings as three equal tabs fixed to the
+     bottom, in thumb reach. It shows on Home, Logs and Settings
+     only; workout and setup screens cover it with their own full
+     screen. Pages leave --tabbar-h of room at the bottom for it. */
+  :root{ --tabbar-h:58px; }
+  .tab-bar{ position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; justify-content:center;
+    padding:6px max(10px, calc((100vw - 430px) / 2 + 10px)) calc(6px + env(safe-area-inset-bottom));
+    background:rgba(8,14,26,.94); border-top:1px solid var(--line); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+  .tab-btn{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:46px; padding:4px 0;
+    background:none; border:0; border-radius:12px; color:var(--ink-faint); font:inherit; font-size:.72rem; font-weight:700; letter-spacing:.03em; cursor:pointer; }
+  .tab-btn svg{ width:24px; height:24px; }
+  .tab-btn .tab-gear{ width:22px; height:22px; }
+  .tab-btn[aria-pressed="true"]{ color:var(--accent); }
+  .tab-btn:active{ background:var(--surface-2); }
+  body.mode-home, body.mode-logs{ padding-top:env(safe-area-inset-top); }
+  /* Settings is a tab now: leaving it is a tap on Workout or Logs,
+     so its own Done button is not needed. */
+  .tab-bar ~ * .settings-done-btn, #settingsDoneBtn{ display:none; }
+  body.mode-home{ padding-bottom:calc(var(--tabbar-h) + 12px + env(safe-area-inset-bottom)) !important; }
+  body.mode-logs{ padding-bottom:calc(var(--tabbar-h) + 10px + env(safe-area-inset-bottom)) !important; }
   .settings-title{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.7rem; text-transform:uppercase; letter-spacing:.03em; line-height:1; }
   .settings-done-btn{ margin-top:10px; width:100%; }
 
@@ -478,7 +480,7 @@
      the numbers underneath overlap. */
   body.mode-logs{ display:flex; flex-direction:column; min-height:100dvh; min-height:var(--app-h, 100dvh);
     padding-bottom:calc(12px + env(safe-area-inset-bottom)); }
-  body.mode-logs .hero, body.mode-logs .nav-bar{ flex:none; }
+  body.mode-logs .hero{ flex:none; }
   body.mode-logs > .wrap{ width:100%; }
   body.mode-logs #logsView:not([hidden]){ flex:1 1 auto; display:flex; flex-direction:column; width:100%; }
   body.mode-logs .logs-card{ flex:1 1 auto; display:flex; flex-direction:column; }
@@ -496,7 +498,15 @@
   body.mode-logs #logsLanding{ overflow-y:auto; }
   body.mode-logs #logsAllView:not([hidden]), body.mode-logs #logsJourneyView:not([hidden]), body.mode-logs #logsSessionView:not([hidden]){ display:flex; flex-direction:column; flex:1 1 auto; min-height:0; }
   body.mode-logs #logList, body.mode-logs #journeyStages, body.mode-logs #logsSessionBody{ flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
-  #logsLanding #logsAllDoor{ margin-top:auto; }
+  /* A page's way back sits at the bottom, full width, like every
+     other page's bottom action. */
+  /* Recent shows 5 sessions on taller screens, 3 on short ones. */
+  @media (max-height: 700px){ #logsRecent > :nth-child(n+4){ display:none; } }
+  .page-back-btn{ width:100%; min-height:48px; margin-top:auto; flex:none; }
+  #logsSessionView .page-back-btn{ margin-top:12px; }
+  #settingsEditor:not([hidden]){ display:flex; flex-direction:column; flex:1 1 auto; }
+  #settingsEditor .page-back-btn{ margin-top:auto; padding-top:0; }
+  #settingsEditor .set-edit-title{ margin-top:4px; }
   .logs-sec-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:16px; }
   .logs-sec-head h3{ margin:0; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.18rem; text-transform:uppercase; letter-spacing:.04em; }
   .spark-box{ margin-top:8px; background:var(--tile); border:1px solid var(--line); border-radius:12px; padding:10px 12px 4px; }
@@ -666,6 +676,9 @@
   .circle-choice.suggested .cc-label{ color:var(--accent); }
   .home-links{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
   .home-links .ghost-btn{ flex:1 1 30%; min-height:48px; }
+  #homeView .home-links{ flex-direction:column; flex-wrap:nowrap; gap:4px; }
+  #homeView .home-actions{ margin-top:0; width:100%; }
+  .home-last{ align-self:center; min-height:40px; padding:6px 12px; text-decoration:none; font-size:.95rem; }
   /* Last session summary: a few compact lines — the session name,
      when it happened, the areas it covered and its totals. */
   .last-session-name{ margin:14px 0 0; font-size:1.3rem; font-weight:800; line-height:1.3; }
@@ -682,7 +695,7 @@
      the card and pushes the content past one screen. */
   body.mode-home{ display:flex; flex-direction:column; min-height:100dvh; min-height:var(--app-h, 100dvh);
     padding-bottom:calc(12px + env(safe-area-inset-bottom)); }
-  body.mode-home .hero, body.mode-home .nav-bar{ flex:none; }
+  body.mode-home .hero{ flex:none; }
   body.mode-home #homeView:not([hidden]){ flex:1 1 auto; display:flex; flex-direction:column; width:100%; }
   body.mode-home .home-card{ flex:1 1 auto; display:flex; flex-direction:column; }
   body.mode-home .home-links{ margin-top:auto; padding-top:14px; }
@@ -699,7 +712,6 @@
      each page fits one screen with room to breathe. */
   @media (max-height: 820px){
     body.mode-home .hero, body.mode-logs .hero{ display:none; }
-    body.mode-home .nav-bar, body.mode-logs .nav-bar{ padding-top:calc(10px + env(safe-area-inset-top)); }
   }
   /* Logs, like Home, fits one screen on shorter phones. */
   @media (max-height: 820px){
@@ -715,7 +727,6 @@
     body.mode-logs .spark-box svg{ max-height:40px; }
   }
   @media (max-height: 620px){
-    body.mode-logs .nav-bar{ padding-top:calc(6px + env(safe-area-inset-top)); }
     body.mode-logs .logs-card{ margin-top:6px; padding-top:10px; padding-bottom:10px; }
     body.mode-logs .logs-card h2{ font-size:1.5rem; }
     body.mode-logs .logs-sec-head{ margin-top:6px; }
@@ -732,7 +743,6 @@
     body.mode-home .home-card{ padding:14px 16px; margin-top:8px; }
     body.mode-home .home-name{ font-size:1.75rem; }
     body.mode-home .home-rec{ margin-top:8px; }
-    body.mode-home .home-actions{ margin-top:10px; }
     body.mode-home .home-start{ min-height:48px; }
     body.mode-home .home-status{ margin-top:8px; font-size:.88rem; }
     body.mode-home .home-stats{ margin-top:10px; }
@@ -760,8 +770,7 @@
     body.mode-home .home-name{ font-size:1.5rem; }
     body.mode-home .home-stats .stat-tile{ padding-top:5px; padding-bottom:5px; }
     body.mode-home .home-stats .stat-lab{ font-size:.6rem; letter-spacing:.02em; }
-    body.mode-home .nav-bar{ padding-top:calc(6px + env(safe-area-inset-top)); }
-    body.mode-home .home-card{ margin-top:6px; padding-top:10px; padding-bottom:10px; }
+    body.mode-home .home-card{ margin-top:2px; padding-top:8px; padding-bottom:8px; }
     body.mode-home .home-rec{ margin-top:4px; }
     body.mode-home .home-rings{ margin-top:8px; }
     body.mode-home .home-links{ padding-top:8px; }
@@ -775,6 +784,8 @@
      row does. */
   body.mode-home.settings-open #homeView{ display:none; }
   body.mode-home.settings-open #settingsPanel{ flex:1 1 auto; display:flex; flex-direction:column; }
+  body.mode-logs.settings-open #settingsPanel{ flex:1 1 auto; display:flex; flex-direction:column; width:100%; }
+  body.mode-logs.settings-open #settingsPanel .profile-card{ flex:1 1 auto; display:flex; flex-direction:column; }
   body.mode-home.settings-open #settingsPanel .profile-card{ flex:1 1 auto; display:flex; flex-direction:column; }
   body.mode-home.settings-open .settings-done-btn{ margin-top:auto; }
   /* The Last session summary is a Home page of its own the same
@@ -1037,6 +1048,12 @@
   .set-chev{ color:var(--ink-faint); font-size:1.2rem; line-height:1; }
   #settingsList .backup-status{ margin:8px 4px 0; }
   #settingsList{ margin-bottom:14px; }
+  @media (max-height: 620px){
+    #settingsList .set-row{ min-height:40px; padding-top:7px; padding-bottom:7px; }
+    .set-group-title{ margin-top:8px; }
+    #settingsPanel .settings-title{ font-size:1.4rem; }
+    #settingsPanel .profile-card{ padding-top:10px; padding-bottom:10px; }
+  }
   .set-label{ font-weight:700; font-size:1.02rem; }
   .set-value{ margin-left:auto; color:var(--ink-soft); font-weight:600; text-align:right; }
   .set-chev{ color:var(--ink-soft); font-size:1.3rem; line-height:1; flex:none; }
@@ -1219,17 +1236,11 @@
   }
 })();
 </script>
-<section class="wrap nav-bar" id="navBar" aria-label="Workout and logs">
-  <div class="panel nav-card">
-    <div class="profile-row nav-row">
-      <div class="seg view-seg" role="group" aria-label="Switch between workout and logs">
-        <button type="button" class="seg-btn" id="viewWorkoutBtn" aria-pressed="true">Workout</button>
-        <button type="button" class="seg-btn" id="viewLogsBtn" aria-pressed="false">Logs</button>
-      </div>
-      <button type="button" class="ghost-btn settings-entry-btn" id="settingsEntryBtn" aria-expanded="false" aria-controls="settingsPanel" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
-    </div>
-  </div>
-</section>
+<nav class="tab-bar" id="navBar" aria-label="Main">
+  <button type="button" class="tab-btn" id="viewWorkoutBtn" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span>Workout</span></button>
+  <button type="button" class="tab-btn" id="viewLogsBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 20V12M12 20V5M19 20v-9"/></svg><span>Logs</span></button>
+  <button type="button" class="tab-btn" id="settingsEntryBtn" aria-pressed="false" aria-expanded="false" aria-controls="settingsPanel"><svg class="tab-gear" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg><span>Settings</span></button>
+</nav>
 
 <section class="wrap profile-bar" id="settingsPanel" aria-label="Settings">
   <div class="panel profile-card">
@@ -1262,7 +1273,6 @@
       <p class="backup-status" id="backupStatus" aria-live="polite"></p>
     </div>
     <div id="settingsEditor" hidden>
-      <button type="button" class="link-btn set-back" id="settingsBackBtn">← Settings</button>
       <h3 class="set-edit-title" id="settingsEditTitle">Plan</h3>
       <div class="set-block" data-block="plan">
         <div class="seg plan-seg" role="group" aria-label="Plan">
@@ -1317,6 +1327,7 @@
           <button type="button" class="seg-btn" id="level4Btn" aria-pressed="false">4 · Confident</button>
         </div>
       </div>
+      <button type="button" class="ghost-btn page-back-btn" id="settingsBackBtn">← Settings</button>
     </div>
     <button type="button" class="ghost-btn settings-done-btn" id="settingsDoneBtn">Done</button>
   </div>
@@ -1332,10 +1343,6 @@
     <h2 class="home-name" id="homeName">Welcome</h2>
     <p class="home-plan" id="homePlan"></p>
     <p class="home-rec" id="homeRec"></p>
-    <div class="home-actions">
-      <button type="button" class="primary-btn home-start" id="homeStartBtn">Start</button>
-      <button type="button" class="primary-btn home-start home-more" id="homeMoreBtn" hidden>Train another session</button>
-    </div>
     <p class="home-status" id="homeStatus"></p>
     <div class="home-stats" role="group" aria-label="Your training so far">
       <div class="stat-tile"><span class="stat-num" id="homeStatWeek">0</span><span class="stat-lab">Sessions this week</span></div>
@@ -1346,8 +1353,14 @@
       <p class="coverage-title">This week · by muscle</p>
       <div class="muscle-rings" id="homeRings"></div>
     </div>
+    <!-- Status on top, actions at the bottom in thumb reach, just
+         above the tab bar: the main action, then Last session. -->
     <div class="home-links">
-      <button type="button" class="ghost-btn" id="homeLastBtn">Last session</button>
+      <div class="home-actions">
+        <button type="button" class="primary-btn home-start" id="homeStartBtn">Start</button>
+        <button type="button" class="ghost-btn home-start home-more" id="homeMoreBtn" hidden>Train another session</button>
+      </div>
+      <button type="button" class="link-btn home-last" id="homeLastBtn">Last session ›</button>
     </div>
   </div>
 </section>
@@ -1363,7 +1376,7 @@
     <h2 class="home-name">Last session</h2>
     <div id="lastSessionBody"></div>
     <div class="home-links">
-      <button type="button" class="ghost-btn" id="lastSessionDoneBtn">Done</button>
+      <button type="button" class="ghost-btn" id="lastSessionDoneBtn">← Back</button>
     </div>
   </div>
 </section>
@@ -1435,13 +1448,6 @@
       </div>
       <p class="logs-empty" id="logsEmpty">Nothing here yet. Finish an exercise and today's session shows up right away.</p>
       <div class="logs-recent-list" id="logsRecent"></div>
-      <button type="button" class="logs-door" id="logsAllDoor" aria-label="Open all sessions">
-        <span class="door-main">
-          <span class="door-title">All sessions</span>
-          <span class="door-sub" id="logsAllLine">Full history</span>
-        </span>
-        <span class="door-chev" aria-hidden="true">›</span>
-      </button>
     </div>
     <!-- All sessions: the full banked history, newest first. This
          inner list is allowed to scroll; the landing never does. -->
@@ -1465,8 +1471,8 @@
     </div>
     <!-- One session's summary: tapped from Recent or All sessions. -->
     <div id="logsSessionView" hidden>
-      <button type="button" class="link-btn logs-back" id="logsSessionBackBtn">← Back</button>
       <div id="logsSessionBody"></div>
+      <button type="button" class="ghost-btn page-back-btn" id="logsSessionBackBtn">← Back</button>
     </div>
   </div>
 </section>
@@ -5350,7 +5356,12 @@
     var prof = document.getElementById("settingsPanel");
     if (prof) prof.style.display = showSettings ? "" : "none";
     var eb = document.getElementById("settingsEntryBtn");
-    if (eb) eb.setAttribute("aria-expanded", showSettings ? "true" : "false");
+    if (eb){ eb.setAttribute("aria-expanded", showSettings ? "true" : "false"); eb.setAttribute("aria-pressed", showSettings ? "true" : "false"); }
+    /* Bottom tab bar: exactly one tab lit. Settings outranks the
+       page under it while it is open. */
+    var wb = document.getElementById("viewWorkoutBtn"), lb = document.getElementById("viewLogsBtn");
+    if (wb) wb.setAttribute("aria-pressed", !showSettings && appMode !== "logs" ? "true" : "false");
+    if (lb) lb.setAttribute("aria-pressed", !showSettings && appMode === "logs" ? "true" : "false");
     var sb = document.getElementById("settingsBtn");
     if (sb) sb.setAttribute("aria-expanded", showSettings ? "true" : "false");
     paintStepBar();
@@ -6558,7 +6569,7 @@
     var recent = document.getElementById("logsRecent");
     if (recent){
       recent.innerHTML = "";
-      records.slice().reverse().slice(0, 3).forEach(function(r){ recent.appendChild(logRowEl(r, true)); });
+      records.slice().reverse().slice(0, 5).forEach(function(r){ recent.appendChild(logRowEl(r, true)); });
     }
     var allLine = document.getElementById("logsAllLine");
     if (allLine) allLine.textContent = records.length ? records.length + (records.length === 1 ? " session banked" : " sessions banked") : "Full history";
@@ -6585,7 +6596,6 @@
       stats.appendChild(d);
     });
   }
-  document.getElementById("logsAllDoor").addEventListener("click", function(){ showLogsPanel("all"); });
   [].forEach.call(document.querySelectorAll("#logsTabs .seg-btn"), function(b){
     b.addEventListener("click", function(){ showLogsPanel(b.getAttribute("data-panel")); });
   });
