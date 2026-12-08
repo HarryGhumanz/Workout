@@ -1472,9 +1472,9 @@
   .yp-filters{ display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; flex:none; scrollbar-width:none; }
   .yp-f{ flex:none; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--tile); color:var(--ink-soft); font-weight:700; font-size:.85rem; }
   .yp-f.on{ background:var(--accent); border-color:var(--accent); color:#0b0f17; }
-  .yp-grid{ flex:1 1 auto; min-height:0; overflow-y:auto; display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:2px; overscroll-behavior:contain; align-content:start; grid-auto-rows:max-content; }
-  .yp-card{ position:relative; min-height:0; height:auto; display:flex; flex-direction:column; align-items:flex-start; text-align:left; padding:0 0 8px; border-radius:14px; border:1.5px solid var(--line); background:var(--tile); color:var(--ink); overflow:hidden; }
-  .yp-card img{ width:100%; height:auto; flex:none; aspect-ratio:16/10; object-fit:cover; display:block; background:#0b0f17; opacity:.75; transition:opacity .15s; }
+  .yp-grid{ flex:1 1 auto; min-height:0; overflow-y:auto; display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:2px; overscroll-behavior:contain; align-content:start; grid-auto-rows:auto; -webkit-overflow-scrolling:touch; }
+  .yp-card{ position:relative; min-height:max-content; height:auto; flex-shrink:0; display:flex; flex-direction:column; align-items:flex-start; text-align:left; padding:0 0 8px; border-radius:14px; border:1.5px solid var(--line); background:var(--tile); color:var(--ink); overflow:hidden; }
+  .yp-card img{ width:100%; height:clamp(96px, 26vw, 132px); min-height:96px; flex:0 0 auto; aspect-ratio:auto; object-fit:cover; display:block; background:#0b0f17; opacity:.75; transition:opacity .15s; }
   .yp-card.on{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), 0 6px 18px -8px color-mix(in srgb, var(--accent) 70%, transparent); }
   .yp-card.on img{ opacity:1; }
   .yp-tick{ position:absolute; top:6px; right:6px; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:800; border:1.5px solid rgba(255,255,255,.5); color:transparent; background:rgba(0,0,0,.35); }
