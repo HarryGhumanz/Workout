@@ -1485,6 +1485,20 @@
   .yp-count{ flex:1; color:var(--ink-soft); font-size:.88rem; font-weight:600; }
   .yp-go{ min-width:120px; min-height:46px; }
   .yp-sheet .sc-close{ flex:none; margin-top:8px; min-height:42px; }
+  .rs-sheet{ text-align:center; max-width:360px; }
+  .rs-icon{ width:56px; height:56px; margin:4px auto 10px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.6rem; font-weight:800; }
+  .rs-work .rs-icon{ border:4px solid var(--line); border-top-color:var(--accent); animation:rs-spin .8s linear infinite; }
+  .rs-ok .rs-icon{ background:var(--accent); color:#0b0f17; }
+  .rs-err .rs-icon{ background:#e5484d; color:#fff; }
+  @keyframes rs-spin{ to{ transform:rotate(360deg); } }
+  .rs-title{ font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.6rem; text-transform:uppercase; letter-spacing:.03em; color:var(--ink); }
+  .rs-body{ margin:6px 0 12px; color:var(--ink-soft); font-size:.92rem; }
+  .rs-rows{ text-align:left; border-top:1px solid var(--line); }
+  .rs-rows:empty{ display:none; }
+  .rs-row{ display:flex; justify-content:space-between; gap:12px; padding:9px 2px; border-bottom:1px solid var(--line); font-size:.92rem; }
+  .rs-row span{ color:var(--ink-soft); }
+  .rs-row b{ color:var(--ink); text-align:right; word-break:break-word; }
+  .rs-ok{ width:100%; margin-top:14px; min-height:48px; }
 </style>
 <script>
 /* The full-screen pages size themselves to the viewport, but on an
@@ -7756,6 +7770,24 @@
      this build asks, and Home is where the restored profile and
      Logs belong. Anything still owed is asked when Start is
      tapped, through the normal flow. */
+  /* One sheet for the whole restore: working, done, or failed. */
+  function restoreSheet(kind, title, body, rows){
+    var old = document.getElementById("restoreSheet"); if (old) old.remove();
+    var ov = document.createElement("div"); ov.className = "sc-overlay"; ov.id = "restoreSheet";
+    var sh = document.createElement("div"); sh.className = "sc-sheet rs-sheet rs-" + kind; sh.setAttribute("role", kind === "work" ? "status" : "alertdialog"); sh.setAttribute("aria-live", "assertive");
+    sh.innerHTML = '<div class="rs-icon" aria-hidden="true"></div><div class="rs-title"></div><p class="rs-body"></p><div class="rs-rows"></div>' + (kind === "work" ? "" : '<button type="button" class="primary-btn rs-ok">' + (kind === "ok" ? "Done" : "Close") + "</button>");
+    sh.querySelector(".rs-icon").textContent = kind === "ok" ? "✓" : kind === "err" ? "!" : "";
+    sh.querySelector(".rs-title").textContent = title;
+    sh.querySelector(".rs-body").textContent = body;
+    (rows || []).forEach(function(r){
+      var d = document.createElement("div"); d.className = "rs-row";
+      d.innerHTML = "<span></span><b></b>"; d.firstChild.textContent = r[0]; d.lastChild.textContent = r[1];
+      sh.querySelector(".rs-rows").appendChild(d);
+    });
+    var ok = sh.querySelector(".rs-ok"); if (ok) ok.addEventListener("click", function(){ ov.remove(); });
+    ov.appendChild(sh); document.body.appendChild(ov);
+  }
+  function fmtShortDate(k){ var d = parseKey(k); return d ? d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : k; }
   var RESTORE_HOME_KEY = "ghumanz-workout-restored-v1";
   var backupStatusEl = document.getElementById("backupStatus");
   function setBackupStatus(msg){ if (backupStatusEl) backupStatusEl.textContent = msg; }
@@ -7794,11 +7826,14 @@
   document.getElementById("restoreInput").addEventListener("change", function(ev){
     var file = ev.target.files && ev.target.files[0];
     if (!file) return;
+    restoreSheet("work", "Restoring your backup…", "Reading " + file.name + ". Keep the app open.");
     var reader = new FileReader();
     reader.onload = function(){
       try {
-        var data = JSON.parse(String(reader.result || ""));
-        if (!data || data.app !== "ghumanz-workout-backup") throw new Error("not a Ghumanz backup");
+        var data;
+        try { data = JSON.parse(String(reader.result || "")); } catch (pe) { throw new Error("This file isn't a readable backup — it may be the wrong file or damaged."); }
+        if (!data || data.app !== "ghumanz-workout-backup") throw new Error("This file isn't a workout backup from this app.");
+        if (Object.prototype.toString.call(data.history) !== "[object Array]") throw new Error("The backup has no Logs history in it.");
         restoringBackup = true;
         if (data.profile && typeof data.profile === "object"){
           var np = { nickname: "", gender: "male", maleWeek: "main", place: "gym", level: 1, levelMale: 2, goalMale: "", goalFemale: "", treadmill: "", nudgeMale: "", nudgeFemale: "", equipMale: "", equipFemale: "", yogaGoal: "", cardioGoal: "" };
@@ -7826,13 +7861,27 @@
         } catch (e) { /* storage unavailable */ }
         if (Object.prototype.toString.call(data.history) === "[object Array]") writeHistory(data.history);
         markBackedUp();
-        try { localStorage.setItem(RESTORE_HOME_KEY, "1"); } catch (e) { /* storage unavailable: boot routing and the empty-step guard still apply */ }
+        var sum = { n: 0, sets: 0, first: "", last: "", nick: (data.profile && data.profile.nickname) || "", at: data.exportedAt || "" };
+        data.history.forEach(function(r){
+          if (!r || !r.date) return;
+          sum.n++; sum.sets += r.done || 0;
+          var d = parseKey(r.date); if (!d) return;
+          if (!sum.first || d < parseKey(sum.first)) sum.first = r.date;
+          if (!sum.last || d > parseKey(sum.last)) sum.last = r.date;
+        });
+        try { localStorage.setItem(RESTORE_HOME_KEY, JSON.stringify(sum)); } catch (e) { /* storage unavailable: boot routing and the empty-step guard still apply */ }
         setBackupStatus("Backup restored — reloading to your Home page with your logs back in place…");
         setTimeout(function(){ location.reload(); }, 700);
       } catch (e) {
         restoringBackup = false;
-        setBackupStatus("That file could not be read as a Ghumanz backup, so nothing was changed.");
+        setBackupStatus("Restore failed — nothing was changed.");
+        restoreSheet("err", "Restore failed", ((e && e.message) || "The file could not be read.") + " Nothing on this phone was changed.", [["File", file.name]]);
       }
+      ev.target.value = "";
+    };
+    reader.onerror = function(){
+      restoringBackup = false;
+      restoreSheet("err", "Restore failed", "The file could not be opened. Nothing on this phone was changed.", [["File", file.name]]);
       ev.target.value = "";
     };
     reader.readAsText(file);
@@ -7934,7 +7983,8 @@
      flow/step layer. */
   var justRestored = false;
   try {
-    justRestored = !!localStorage.getItem(RESTORE_HOME_KEY);
+    var restoredRaw = localStorage.getItem(RESTORE_HOME_KEY);
+    justRestored = !!restoredRaw;
     if (justRestored) localStorage.removeItem(RESTORE_HOME_KEY);
   } catch (e) { justRestored = false; }
   if (justRestored || profile.nickname){
@@ -7948,6 +7998,18 @@
        questions and never flashes empty when the flow lands
        there. */
     paintHome();
+  }
+  if (justRestored){
+    var rs = null; try { rs = JSON.parse(restoredRaw); } catch (e) { rs = null; }
+    var rows = [];
+    if (rs && typeof rs === "object"){
+      if (rs.nick) rows.push(["Name", rs.nick]);
+      rows.push(["Sessions", String(rs.n || 0)]);
+      rows.push(["Sets", String(rs.sets || 0)]);
+      if (rs.first) rows.push(["Dates", rs.first === rs.last ? fmtShortDate(rs.first) : fmtShortDate(rs.first) + " – " + fmtShortDate(rs.last)]);
+      if (rs.at){ var at = new Date(rs.at); if (!isNaN(at)) rows.push(["Backup saved", at.toLocaleString(undefined, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })]); }
+    }
+    setTimeout(function(){ restoreSheet("ok", "Backup restored", "Everything from the file is back on this phone.", rows); }, 250);
   }
   if (!profile.nickname) openNick();
   /* Render the workout FIRST and mark the page booted, so the day
