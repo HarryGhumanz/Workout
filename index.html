@@ -1454,6 +1454,10 @@
   .sc-close{ width:100%; margin-top:14px; min-height:48px; }
   /* Selected muscle chip: icon in the same dark ink as its label. */
   .gs-chip.on .gs-ic, .gs-chip[aria-pressed="true"] .gs-ic{ color:#0b0f17; opacity:1; }
+  /* Picker card photos keep one fixed size, whatever the photo's shape. */
+  .flow-choice.has-photo{ align-items:stretch; }
+  .flow-choice .fc-photo{ height:auto; max-height:none; align-self:stretch; aspect-ratio:auto; object-position:center 30%; }
+  .flow-choice.has-photo .fc-photo{ height:0; min-height:66px; align-self:stretch; }
 </style>
 <script>
 /* The full-screen pages size themselves to the viewport, but on an
@@ -2807,7 +2811,7 @@
         ex("Yoga", "Child's Pose", [60], "exercises/her-yoga-childs-pose.jpg", "sec", "Balasana · 8 breaths · cool-down", "Breathe slow · rest"),
         ex("Yoga", "Savasana", [180], "exercises/her-yoga-savasana.jpg", "sec", "Corpse Pose · full rest, never skipped", "Breathe easy · let go")
       ];
-      return { day: "Any day", short: "Yoga", weekday: null, muscle: "Yoga", muscleShort: "Yoga", exercises: poses };
+      return { day: "Any day", short: "Yoga", weekday: null, muscle: "Yoga", muscleShort: "Yoga", photo: "exercises/her-yoga-low-lunge.jpg", exercises: poses };
     }
     /* Cardio, from the cardio research: defined by the intensity
        pattern, never by recycled strength moves. Every variant is
@@ -5254,7 +5258,7 @@
        screen. A day with no photo at all falls back to the plain
        text card. */
     function comboPhoto(day){
-      var img = null;
+      var img = day.photo || null;
       (day.exercises || []).forEach(function(ex){ if (!img && ex.img) img = ex.img; });
       return img;
     }
@@ -6073,8 +6077,10 @@
     appMode = "setup";
     flowDismissed = false;
     settingsOpen = false;
+    resetRecState();
+    flowStep = firstFlowStep();
     applyChrome();
-    acceptRecommendation();
+    paintFlow();
     window.scrollTo({ top: 0, behavior: "auto" });
   }
   function homeAnother(){
