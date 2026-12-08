@@ -1458,6 +1458,9 @@
   .flow-choice.has-photo{ align-items:stretch; }
   .flow-choice .fc-photo{ height:auto; max-height:none; align-self:stretch; aspect-ratio:auto; object-position:center 30%; }
   .flow-choice.has-photo .fc-photo{ height:0; min-height:66px; align-self:stretch; }
+  .tn-dots i.now{ border-color:var(--accent); box-shadow:0 0 0 1.5px color-mix(in srgb, var(--accent) 45%, transparent); }
+  /* Yoga photos: show the whole pose, never a cropped torso. */
+  body.mode-training #cards .train-now .ex-media .ex-img[src*="her-yoga-"]{ object-fit:contain; background:#0b0f17; }
 </style>
 <script>
 /* The full-screen pages size themselves to the viewport, but on an
@@ -6385,7 +6388,8 @@
         dots.setAttribute("aria-hidden", "true");
         for (var dd = 0; dd < total; dd++){
           var dot = document.createElement("i");
-          if (dd <= cur) dot.className = "on";
+          if (isStepDone(key, di, day, steps[dd])) dot.className = "on";
+          else if (dd === cur) dot.className = "now";
           dots.appendChild(dot);
         }
         t1.querySelector(".tn-tval").appendChild(dots);
