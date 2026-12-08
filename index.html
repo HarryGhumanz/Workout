@@ -3198,7 +3198,7 @@
         }
         var existing = null;
         history.forEach(function(r){
-          if (r && !r.frozen && r.date === dateStr && r.plan === w && r.day === shortKey && r.done === dn && r.total === total) existing = r;
+          if (r && !r.frozen && r.date === dateStr && r.plan === w && r.day === shortKey) existing = r;
         });
         if (existing){
           /* The same session is already banked: never duplicate

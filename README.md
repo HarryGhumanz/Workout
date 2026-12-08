@@ -54,6 +54,7 @@ The Ghumanz family workout app (it installs under the name "Workout"). It runs e
 
 - Both buttons are in **Settings**, under Keep a copy. **Back up my logs** saves one small file. Keep it anywhere: Files, OneDrive, or email it to yourself.
 - On a new phone, open the app, choose **Restore from backup**, pick that file, and your whole history is back.
+- Banking never duplicates a session: if a day is banked again (the morning-after rollover, or the reload right after a restore), a record for that date, plan and day already in Logs stays the one copy, whatever its set counts say. A restored backup shows exactly the sessions in the file, no more.
 
 ## Privacy by design
 
