@@ -7210,7 +7210,12 @@
       });
       function paint(){
         var logs = historyForGender(), days = {};
-        logs.forEach(function(r){ if (r && r.date) days[r.date] = (days[r.date] || 0) + (r.done || 0); });
+        logs.forEach(function(r){
+          var pd = r && parseKey(r.date);
+          if (!pd) return;
+          var k = dateKeyOf(pd);
+          days[k] = (days[k] || 0) + (r.done || 0);
+        });
         ov.querySelector(".sc-title").textContent = shown.toLocaleDateString(undefined, { month: "long", year: "numeric" });
         var g = ov.querySelector(".sc-grid"); g.innerHTML = "";
         ["M","T","W","T","F","S","S"].forEach(function(l){ var h = document.createElement("span"); h.className = "sc-dow"; h.textContent = l; g.appendChild(h); });
