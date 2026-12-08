@@ -104,5 +104,7 @@ From Wikimedia Commons, resized and converted to WebP:
 Yoga pose photos (`assets/exercises/her-yoga-*.webp`) are from Wikimedia Commons, resized:
 Yoga at Your Park – Bitilasana (public domain); Uttanasana finita (CC BY-SA 4.0); Āñjaneyāsana, Julija Zora Mazover (CC BY-SA 4.0);
 Paschimotanasana, Bhujangasana, Tadasana and Vriksasana Yoga-Asana Nina-Mel (CC BY 3.0); Kapotasana – Pigeon pose (CC BY 2.0);
-Savasana in yoga gembira community (CC BY-SA 3.0); Yoga asana Jean Paul Finne Svanasana (CC BY 2.0);
+Shavasana (CC BY-SA 3.0); Rocket-yoga-02 (CC BY 4.0);
 Virabhadrasana II – Warrior II Pose; Balasana zamkovoi. See each file's Commons page for author and licence.
+
+Most yoga pose photos (`her-yoga-*.webp`: mountain, tree, warrior-2, triangle, forward-fold, half-fold, low-lunge, down-dog, puppy, plank, cobra, childs-pose, bridge, seated-fold, head-to-knee, seated-twist, boat, easy-seat, savasana) are by Margaret Young (@wildsoulmagsyogi) on Unsplash, used under the Unsplash License, cut out and placed on a dark backdrop. Cat-Cow and Pigeon remain from Wikimedia Commons as credited above.

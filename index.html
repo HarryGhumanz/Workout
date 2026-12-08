@@ -1459,8 +1459,32 @@
   .flow-choice .fc-photo{ height:auto; max-height:none; align-self:stretch; aspect-ratio:auto; object-position:center 30%; }
   .flow-choice.has-photo .fc-photo{ height:0; min-height:66px; align-self:stretch; }
   .tn-dots i.now{ border-color:var(--accent); box-shadow:0 0 0 1.5px color-mix(in srgb, var(--accent) 45%, transparent); }
-  /* Yoga photos: show the whole pose, never a cropped torso. */
-  body.mode-training #cards .train-now .ex-media .ex-img[src*="her-yoga-"]{ object-fit:contain; background:#0b0f17; }
+  .ys-sheet{ max-height:85vh; overflow:auto; }
+  .ys-title{ font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.5rem; text-transform:uppercase; letter-spacing:.03em; color:var(--ink); }
+  .ys-sub{ margin:4px 0 12px; color:var(--ink-soft); font-size:.9rem; }
+  .ys-list{ display:flex; flex-direction:column; gap:8px; }
+  .ys-opt{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; width:100%; padding:12px 14px; text-align:left; border-radius:14px; border:1px solid var(--line); background:var(--tile); color:var(--ink); }
+  .ys-opt.on{ border-color:var(--accent); background:color-mix(in srgb, var(--accent) 14%, var(--tile)); }
+  .ys-n{ font-weight:800; font-size:1rem; }
+  .ys-s{ color:var(--ink-soft); font-size:.86rem; }
+  .yp-overlay{ align-items:stretch; padding:12px; }
+  .yp-sheet{ max-width:460px; margin:auto; max-height:calc(100dvh - 24px); display:flex; flex-direction:column; overflow:hidden; }
+  .yp-filters{ display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; flex:none; scrollbar-width:none; }
+  .yp-f{ flex:none; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--tile); color:var(--ink-soft); font-weight:700; font-size:.85rem; }
+  .yp-f.on{ background:var(--accent); border-color:var(--accent); color:#0b0f17; }
+  .yp-grid{ flex:1 1 auto; min-height:0; overflow-y:auto; display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:2px; overscroll-behavior:contain; align-content:start; grid-auto-rows:max-content; }
+  .yp-card{ position:relative; min-height:0; height:auto; display:flex; flex-direction:column; align-items:flex-start; text-align:left; padding:0 0 8px; border-radius:14px; border:1.5px solid var(--line); background:var(--tile); color:var(--ink); overflow:hidden; }
+  .yp-card img{ width:100%; height:auto; flex:none; aspect-ratio:16/10; object-fit:cover; display:block; background:#0b0f17; opacity:.75; transition:opacity .15s; }
+  .yp-card.on{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), 0 6px 18px -8px color-mix(in srgb, var(--accent) 70%, transparent); }
+  .yp-card.on img{ opacity:1; }
+  .yp-tick{ position:absolute; top:6px; right:6px; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:800; border:1.5px solid rgba(255,255,255,.5); color:transparent; background:rgba(0,0,0,.35); }
+  .yp-card.on .yp-tick{ background:var(--accent); border-color:var(--accent); color:#0b0f17; }
+  .yp-n{ padding:6px 10px 0; font-weight:800; font-size:.92rem; line-height:1.2; }
+  .yp-m{ padding:2px 10px 0; color:var(--ink-soft); font-size:.76rem; }
+  .yp-foot{ flex:none; display:flex; align-items:center; gap:12px; margin-top:10px; }
+  .yp-count{ flex:1; color:var(--ink-soft); font-size:.88rem; font-weight:600; }
+  .yp-go{ min-width:120px; min-height:46px; }
+  .yp-sheet .sc-close{ flex:none; margin-top:8px; min-height:42px; }
 </style>
 <script>
 /* The full-screen pages size themselves to the viewport, but on an
@@ -2427,7 +2451,7 @@
       if (typeof p.nudgeFemale === "string") profile.nudgeFemale = p.nudgeFemale;
       if (p.goalMale === "lean" || p.goalMale === "build" || p.goalMale === "shred" || p.goalMale === "fit" || p.goalMale === "lose") profile.goalMale = p.goalMale;
       if (p.goalFemale === "lean" || p.goalFemale === "build" || p.goalFemale === "shred" || p.goalFemale === "fit" || p.goalFemale === "lose") profile.goalFemale = p.goalFemale;
-      if (p.yogaGoal === "flex" || p.yogaGoal === "health") profile.yogaGoal = p.yogaGoal;
+      if (p.yogaGoal === "flex" || p.yogaGoal === "health" || p.yogaGoal === "custom") profile.yogaGoal = p.yogaGoal;
       if (p.cardioGoal === "endurance" || p.cardioGoal === "fatloss" || p.cardioGoal === "heart") profile.cardioGoal = p.cardioGoal;
       if (p.treadmill === "yes" || p.treadmill === "no") profile.treadmill = p.treadmill;
       if (p.equipMale === "gym" || p.equipMale === "home") profile.equipMale = p.equipMale;
@@ -2751,6 +2775,42 @@
       return { day: d.day, short: d.short, weekday: d.weekday, muscle: d.muscle, muscleShort: d.muscleShort, exercises: exercises };
     });
   }
+  /* ---------- Yoga pose library: she builds her own flow ----------
+     21 poses from standing to floor to rest. With the "custom"
+     yoga goal her own picks become the session, in this order. */
+  var YOGA_LIB = [
+    { id:"mountain", name:"Mountain Pose", reps:[45], spec:"Tadasana · stand tall · 5 breaths", cue:"Breathe slow · stand tall", tag:"Standing", easy:true },
+    { id:"tree", name:"Tree Pose", reps:[25,25], spec:"Vrksasana · each side · foot on calf, never the knee", cue:"Steady breath · soft gaze", tag:"Standing" },
+    { id:"warrior-2", name:"Warrior II", reps:[30,30], spec:"Virabhadrasana II · each side", cue:"Strong legs · steady breath", tag:"Standing" },
+    { id:"triangle", name:"Triangle Pose", reps:[30,30], spec:"Trikonasana · each side · hand on shin or a block", cue:"Long sides · steady breath", tag:"Standing" },
+    { id:"forward-fold", name:"Standing Forward Fold", reps:[45], spec:"Uttanasana · soft knees, long spine", cue:"Breathe slow · soften", tag:"Standing", easy:true },
+    { id:"half-fold", name:"Half Forward Fold", reps:[30], spec:"Ardha Uttanasana · hands on shins, flat back", cue:"Long spine · breathe", tag:"Standing", easy:true },
+    { id:"low-lunge", name:"Low Lunge", reps:[45,45], spec:"Anjaneyasana · each side", cue:"Breathe slow · soften", tag:"Floor" },
+    { id:"down-dog", name:"Downward-Facing Dog", reps:[45], spec:"Adho Mukha Svanasana · bend knees freely", cue:"Breathe slow · lengthen", tag:"Floor" },
+    { id:"plank", name:"Plank", reps:[30], spec:"Phalakasana · knees down is fine", cue:"Strong middle · breathe", tag:"Strength" },
+    { id:"cat-cow", name:"Cat-Cow", reps:[60], spec:"Marjaryasana-Bitilasana · 8 breaths, flowing", cue:"Move with breath", tag:"Floor", easy:true },
+    { id:"puppy", name:"Puppy Pose", reps:[45], spec:"Uttana Shishosana · hips over knees, chest soft", cue:"Breathe slow · lengthen", tag:"Floor", easy:true },
+    { id:"cobra", name:"Cobra Pose", reps:[30], spec:"Bhujangasana · low lift only", cue:"Breathe slow · soften", tag:"Floor" },
+    { id:"bridge", name:"Bridge Pose", reps:[40], spec:"Setu Bandha · 5–10 breaths", cue:"Breathe slow · soften", tag:"Floor" },
+    { id:"boat", name:"Boat Pose", reps:[20,20], spec:"Navasana · knees bent, hands behind thighs if needed", cue:"Strong middle · breathe", tag:"Strength" },
+    { id:"seated-fold", name:"Seated Forward Fold", reps:[60], spec:"Paschimottanasana · strap if tight", cue:"Breathe slow · soften", tag:"Floor" },
+    { id:"head-to-knee", name:"Head-to-Knee Fold", reps:[45,45], spec:"Janu Sirsasana · each side", cue:"Breathe slow · soften", tag:"Floor" },
+    { id:"seated-twist", name:"Seated Twist", reps:[30,30], spec:"Ardha Matsyendrasana · each side, gentle", cue:"Tall spine · breathe", tag:"Floor", easy:true },
+    { id:"pigeon", name:"Pigeon Pose", reps:[60,60], spec:"Each side · block under hip, or Figure-Four", cue:"Breathe slow · soften", tag:"Floor" },
+    { id:"easy-seat", name:"Easy Seat Breathing", reps:[60], spec:"Sukhasana · cross-legged, slow breaths", cue:"Breathe easy · settle", tag:"Rest", easy:true },
+    { id:"childs-pose", name:"Child's Pose", reps:[60], spec:"Balasana · 8 breaths", cue:"Breathe slow · rest", tag:"Rest", easy:true },
+    { id:"savasana", name:"Savasana", reps:[180], spec:"Corpse Pose · full rest", cue:"Breathe easy · let go", tag:"Rest", easy:true }
+  ];
+  var YOGA_PICKS_KEY = "ghumanz-yoga-picks-v1";
+  var YOGA_DEFAULT_PICKS = ["mountain","cat-cow","down-dog","warrior-2","tree","bridge","childs-pose","savasana"];
+  var yogaPicksMem = null;
+  function yogaPicks(){
+    if (yogaPicksMem) return yogaPicksMem.slice();
+    try { var a = JSON.parse(localStorage.getItem(YOGA_PICKS_KEY)); if (Array.isArray(a) && a.length) return a; } catch (e){}
+    return YOGA_DEFAULT_PICKS.slice();
+  }
+  function setYogaPicks(a){ yogaPicksMem = a.slice(); try { localStorage.setItem(YOGA_PICKS_KEY, JSON.stringify(a)); } catch (e){} }
+  function yogaImg(id){ return "exercises/her-yoga-" + id + ".jpg"; }
   function resolveFemale(){
     return resolveFemaleFor(profile.place, profile.level).concat(femaleExtraDays());
   }
@@ -2795,7 +2855,12 @@
        so [45, 45] is 45 seconds left, then 45 seconds right. */
     function yogaDay(){
       var flex = profile.yogaGoal === "flex";
-      var poses = flex ? [
+      var poses = profile.yogaGoal === "custom" ? (function(){
+        var pk = yogaPicks();
+        return YOGA_LIB.filter(function(p){ return pk.indexOf(p.id) >= 0; }).map(function(p){
+          return ex("Yoga", p.name, p.reps.slice(), yogaImg(p.id), "sec", p.spec, p.cue);
+        });
+      })() : flex ? [
         ex("Yoga", "Cat-Cow", [60], "exercises/her-yoga-cat-cow.jpg", "sec", "Marjaryasana-Bitilasana · 8–10 breaths, flowing", "Move with breath"),
         ex("Yoga", "Standing Forward Fold", [45], "exercises/her-yoga-forward-fold.jpg", "sec", "Uttanasana · soft knees, long spine", "Breathe slow · soften"),
         ex("Yoga", "Low Lunge", [45, 45], "exercises/her-yoga-low-lunge.jpg", "sec", "Anjaneyasana · each side", "Breathe slow · soften"),
@@ -2810,10 +2875,19 @@
         ex("Yoga", "Downward-Facing Dog", [45], "exercises/her-yoga-down-dog.jpg", "sec", "Adho Mukha Svanasana · 5 breaths · bend knees freely", "Breathe slow · lengthen"),
         ex("Yoga", "Warrior II", [30, 30], "exercises/her-yoga-warrior-2.jpg", "sec", "Virabhadrasana II · each side", "Strong legs · steady breath"),
         ex("Yoga", "Tree Pose", [25, 25], "exercises/her-yoga-tree.jpg", "sec", "Vrksasana · each side · foot on calf, never the knee", "Steady breath · soft gaze"),
-        ex("Yoga", "Bridge Pose", [40], "exercises/her-glute-bridge.jpg", "sec", "Setu Bandha · 5–10 breaths", "Breathe slow · soften"),
+        ex("Yoga", "Bridge Pose", [40], "exercises/her-yoga-bridge.jpg", "sec", "Setu Bandha · 5–10 breaths", "Breathe slow · soften"),
         ex("Yoga", "Child's Pose", [60], "exercises/her-yoga-childs-pose.jpg", "sec", "Balasana · 8 breaths · cool-down", "Breathe slow · rest"),
         ex("Yoga", "Savasana", [180], "exercises/her-yoga-savasana.jpg", "sec", "Corpse Pose · full rest, never skipped", "Breathe easy · let go")
       ];
+      /* Her own easier picks replace a pose for every later session. */
+      var ysw = yogaSwaps();
+      poses = poses.map(function(p){
+        var alt = ysw[p.name] && yogaAltFor(p.name, ysw[p.name]);
+        if (!alt) return p;
+        var q = ex("Yoga", alt.name, p.reps, alt.img || null, "sec", alt.spec, alt.cue || p.cue);
+        q.origPose = p.name;
+        return q;
+      });
       return { day: "Any day", short: "Yoga", weekday: null, muscle: "Yoga", muscleShort: "Yoga", photo: "exercises/her-yoga-low-lunge.jpg", exercises: poses };
     }
     /* Cardio, from the cardio research: defined by the intensity
@@ -4483,6 +4557,19 @@
     if (requireEquip(function(){ startPlanDay(i); })) return;
     sessionMode = "plan";
     selected = i;
+    /* A session already finished today starts over from step 1
+       when picked again, instead of reopening at its old spot.
+       Its sets stay in Logs; only the live ticks are cleared. */
+    var pd = PLANS[week] && PLANS[week][i];
+    if (pd && done[week] && done[week][i]){
+      var pst = sessionSteps(week, i, pd);
+      if (pst.length && firstUndoneStep(week, i, pd, pst, 0) === -1){
+        pst.forEach(function(st){ clearStep(week, i, pd, st); });
+        if (trainPos[week]) trainPos[week][i] = 0;
+        if (completeLive) delete completeLive[week + "|" + i];
+        saveProgress();
+      }
+    }
     setEnded(week, i, false);
     sessionStarted = true;
     appMode = "training";
@@ -5578,6 +5665,7 @@
       var wy = choices();
       choice(wy, "Flexibility", "Longer holds · hips and hamstrings", profile.yogaGoal === "flex" ? "Your yoga goal" : "", function(){ answerYogaGoal("flex"); }, profile.yogaGoal === "flex");
       choice(wy, "Overall health", "Strength · balance · breath", profile.yogaGoal === "health" ? "Your yoga goal" : "", function(){ answerYogaGoal("health"); }, profile.yogaGoal === "health");
+      choice(wy, "Pick my own poses", yogaPicks().length + " poses chosen · tap to change", profile.yogaGoal === "custom" ? "Your yoga goal" : "", function(){ openYogaPicker(function(){ if (done[week]) done[week][pendingDayIdx] = {}; if (trainPos[week]) trainPos[week][pendingDayIdx] = 0; answerYogaGoal("custom"); }); }, profile.yogaGoal === "custom");
     } else if (flowStep === "cardiogoal"){
       /* Cardio's own goal, asked inside the Cardio program: it
          picks the intensity pattern and the session length. */
@@ -6457,6 +6545,16 @@
         swapBtn.addEventListener("click", function(){ swapPick(key, di, step); });
         kicker.appendChild(swapBtn);
       }
+      if (isYoga && step.kind === "exercise" && !isStepDone(key, di, day, step) && YOGA_ALTS[ex.origPose || ex.name]){
+        var ysBtn = document.createElement("button");
+        ysBtn.type = "button";
+        ysBtn.className = "train-swap tn-swap";
+        ysBtn.textContent = "Easier options";
+        ysBtn.addEventListener("click", function(){
+          openYogaSwap(ex, function(){ PLANS.female = resolveFemale(); render(); });
+        });
+        kicker.appendChild(ysBtn);
+      }
       if (levelNote && levelNote.gender === (isFemale ? "female" : "male") && doneSteps === 0){
         var lvlEl = document.createElement("p");
         lvlEl.className = "train-level";
@@ -7120,6 +7218,136 @@
       paint();
     }
   })();
+  /* ---------- Yoga: easier options for every pose ----------
+     Not every body can do every asana. Each pose lists gentler
+     versions; the one she picks is remembered and used from then on. */
+  var YOGA_SWAP_KEY = "ghumanz-yoga-swaps-v1";
+  function yogaSwaps(){ try { return JSON.parse(localStorage.getItem(YOGA_SWAP_KEY)) || {}; } catch (e){ return {}; } }
+  function setYogaSwap(orig, alt){
+    var m = yogaSwaps();
+    if (!alt || alt === orig) delete m[orig]; else m[orig] = alt;
+    try { localStorage.setItem(YOGA_SWAP_KEY, JSON.stringify(m)); } catch (e){}
+  }
+  var YI = function(n){ return "exercises/her-yoga-" + n + ".jpg"; };
+  var YOGA_ALTS = {
+    "Mountain Pose": [
+      { name: "Seated Mountain", spec: "On a chair · feet flat, spine tall, crown lifting", cue: "Sit tall · breathe slow", img: null },
+      { name: "Wall Mountain", spec: "Back against a wall · heels a few cm away", cue: "Lean lightly · stand tall", img: YI("mountain") } ],
+    "Cat-Cow": [
+      { name: "Seated Cat-Cow", spec: "On a chair · hands on knees, round and arch the back", cue: "Move with breath", img: null },
+      { name: "Tabletop Breathing", spec: "Hands and knees · keep the back still, breathe deep", cue: "Breathe slow · stay steady", img: YI("cat-cow") } ],
+    "Downward-Facing Dog": [
+      { name: "Puppy Pose", spec: "Knees down, hips over knees · walk hands forward, chest soft", cue: "Breathe slow · lengthen", img: YI("childs-pose") },
+      { name: "Wall Dog", spec: "Hands on a wall at hip height · step back, hinge forward", cue: "Long spine · soft knees", img: null },
+      { name: "Child's Pose", spec: "Balasana · rest instead", cue: "Breathe slow · rest", img: YI("childs-pose") } ],
+    "Warrior II": [
+      { name: "Chair Warrior II", spec: "Sit sideways on a chair · front thigh on the seat, back leg long", cue: "Arms wide · steady breath", img: null },
+      { name: "Short-Stance Warrior II", spec: "Feet closer together · front knee only slightly bent", cue: "Strong legs · steady breath", img: YI("warrior-2") } ],
+    "Tree Pose": [
+      { name: "Kickstand Tree", spec: "Heel on ankle, toes on the floor · each side", cue: "Steady breath · soft gaze", img: YI("tree") },
+      { name: "Wall Tree", spec: "One hand on a wall for balance · each side", cue: "Steady breath · soft gaze", img: YI("tree") },
+      { name: "Mountain Pose", spec: "Tadasana · stand tall instead", cue: "Breathe slow · stand tall", img: YI("mountain") } ],
+    "Bridge Pose": [
+      { name: "Supported Bridge", spec: "Block or cushion under the lower back · rest on it", cue: "Breathe slow · soften", img: "exercises/her-glute-bridge.jpg" },
+      { name: "Knees to Chest", spec: "Apanasana · lying down, hug both knees in", cue: "Breathe slow · soften", img: null } ],
+    "Child's Pose": [
+      { name: "Wide-Knee Child's Pose", spec: "Knees wide, pillow under chest or hips", cue: "Breathe slow · rest", img: YI("childs-pose") },
+      { name: "Knees to Chest", spec: "Apanasana · on your back, hug both knees in", cue: "Breathe slow · rest", img: null } ],
+    "Savasana": [
+      { name: "Supported Savasana", spec: "Knees bent or a pillow under them · full rest", cue: "Breathe easy · let go", img: YI("savasana") },
+      { name: "Legs Up the Wall", spec: "Viparita Karani · hips near the wall, legs resting up it", cue: "Breathe easy · let go", img: null } ],
+    "Standing Forward Fold": [
+      { name: "Ragdoll", spec: "Knees well bent · hold opposite elbows, hang", cue: "Breathe slow · soften", img: YI("forward-fold") },
+      { name: "Half Forward Fold", spec: "Ardha Uttanasana · hands on thighs or a chair, flat back", cue: "Long spine · breathe", img: null } ],
+    "Low Lunge": [
+      { name: "Supported Low Lunge", spec: "Hands on blocks or a chair · cushion under the back knee", cue: "Breathe slow · soften", img: YI("low-lunge") },
+      { name: "Standing Lunge Stretch", spec: "Hands on a wall · back leg long, heel lifted · each side", cue: "Breathe slow · soften", img: null } ],
+    "Half Splits": [
+      { name: "Supported Half Splits", spec: "Blocks under the hands · front knee softly bent · each side", cue: "Breathe slow · soften", img: YI("low-lunge") },
+      { name: "Lying Hamstring Stretch", spec: "On your back · strap or towel around one foot · each side", cue: "Breathe slow · soften", img: null } ],
+    "Seated Forward Fold": [
+      { name: "Strap Forward Fold", spec: "Sit on a cushion · strap around the feet, knees bent", cue: "Breathe slow · soften", img: YI("seated-fold") },
+      { name: "Head-to-Knee Fold", spec: "Janu Sirsasana · one leg bent, fold over the other · each side", cue: "Breathe slow · soften", img: YI("seated-fold") },
+      { name: "Lying Hamstring Stretch", spec: "On your back · strap around one foot", cue: "Breathe slow · soften", img: null } ],
+    "Cobra Pose": [
+      { name: "Sphinx Pose", spec: "Salamba Bhujangasana · forearms down, elbows under shoulders", cue: "Breathe slow · soften", img: YI("cobra") },
+      { name: "Belly Breathing", spec: "Lying face down · forehead on hands, breathe into the belly", cue: "Breathe slow · rest", img: null } ],
+    "Pigeon Pose": [
+      { name: "Lying Figure-Four", spec: "On your back · ankle over the opposite knee · each side", cue: "Breathe slow · soften", img: null },
+      { name: "Chair Figure-Four", spec: "Seated · ankle on the opposite knee, lean forward gently", cue: "Breathe slow · soften", img: null } ]
+  };
+  function yogaAltFor(orig, altName){
+    var l = (typeof YOGA_ALTS !== "undefined" && YOGA_ALTS && YOGA_ALTS[orig]) || [];
+    for (var i = 0; i < l.length; i++) if (l[i].name === altName) return l[i];
+    return null;
+  }
+  /* Plans were built before this list existed: rebuild hers once. */
+  PLANS.female = resolveFemale();
+  function openYogaSwap(ex, onDone){
+    var orig = ex.origPose || ex.name;
+    var list = [{ name: orig, spec: "The original pose", orig: true }].concat(YOGA_ALTS[orig] || []);
+    var ov = document.createElement("div"); ov.className = "sc-overlay";
+    var sh = document.createElement("div"); sh.className = "sc-sheet ys-sheet"; sh.setAttribute("role", "dialog");
+    sh.innerHTML = '<div class="ys-title">Pick what suits you</div><p class="ys-sub">Every option works the same area. Your pick is remembered.</p><div class="ys-list"></div><button type="button" class="ghost-btn sc-close">Cancel</button>';
+    var box = sh.querySelector(".ys-list");
+    list.forEach(function(o){
+      var b = document.createElement("button"); b.type = "button";
+      b.className = "ys-opt" + (o.name === ex.name ? " on" : "");
+      b.innerHTML = '<span class="ys-n"></span><span class="ys-s"></span>';
+      b.querySelector(".ys-n").textContent = o.name + (o.orig ? "" : "");
+      b.querySelector(".ys-s").textContent = o.spec;
+      b.addEventListener("click", function(){ setYogaSwap(orig, o.orig ? null : o.name); ov.remove(); onDone(); });
+      box.appendChild(b);
+    });
+    ov.appendChild(sh); document.body.appendChild(ov);
+    ov.addEventListener("click", function(e){ if (e.target === ov) ov.remove(); });
+    sh.querySelector(".sc-close").addEventListener("click", function(){ ov.remove(); });
+  }
+  function openYogaPicker(onStart){
+    var sel = yogaPicks().slice();
+    var filt = "All";
+    var ov = document.createElement("div"); ov.className = "sc-overlay yp-overlay";
+    var sh = document.createElement("div"); sh.className = "sc-sheet yp-sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-label", "Pick your poses");
+    sh.innerHTML = '<div class="ys-title">Build your flow</div><p class="ys-sub">Tap the poses that feel right for your body. Pick at least 4 — they run in a natural order, standing to floor to rest.</p><div class="yp-filters"></div><div class="yp-grid"></div><div class="yp-foot"><span class="yp-count"></span><button type="button" class="primary-btn yp-go">Start</button></div><button type="button" class="ghost-btn sc-close">Cancel</button>';
+    var grid = sh.querySelector(".yp-grid"), fbox = sh.querySelector(".yp-filters");
+    ["All", "Gentle", "Standing", "Floor", "Strength", "Rest"].forEach(function(f){
+      var b = document.createElement("button"); b.type = "button"; b.className = "yp-f"; b.textContent = f;
+      b.addEventListener("click", function(){ filt = f; paint(); });
+      fbox.appendChild(b);
+    });
+    function paint(){
+      Array.prototype.forEach.call(fbox.children, function(b){ b.classList.toggle("on", b.textContent === filt); });
+      grid.innerHTML = "";
+      YOGA_LIB.forEach(function(p){
+        if (filt === "Gentle" ? !p.easy : (filt !== "All" && p.tag !== filt)) return;
+        var on = sel.indexOf(p.id) >= 0;
+        var c = document.createElement("button"); c.type = "button"; c.className = "yp-card" + (on ? " on" : "");
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+        c.innerHTML = '<img alt="" loading="lazy"><span class="yp-tick" aria-hidden="true">✓</span><span class="yp-n"></span><span class="yp-m"></span>';
+        c.querySelector("img").src = imgSrc(yogaImg(p.id));
+        c.querySelector(".yp-n").textContent = p.name;
+        c.querySelector(".yp-m").textContent = (p.easy ? "Gentle · " : "") + p.reps.map(function(v){ return v >= 60 ? (v / 60) + " min" : v + " s"; }).join(" + ");
+        c.addEventListener("click", function(){
+          var i = sel.indexOf(p.id);
+          if (i >= 0) sel.splice(i, 1); else sel.push(p.id);
+          paint();
+        });
+        grid.appendChild(c);
+      });
+      var secs = 0;
+      YOGA_LIB.forEach(function(p){ if (sel.indexOf(p.id) >= 0) p.reps.forEach(function(v){ secs += v + 10; }); });
+      sh.querySelector(".yp-count").textContent = sel.length + " poses · about " + Math.max(1, Math.round(secs / 60)) + " min";
+      sh.querySelector(".yp-go").disabled = sel.length < 4;
+    }
+    sh.querySelector(".yp-go").addEventListener("click", function(){
+      if (sel.length < 4) return;
+      setYogaPicks(sel); ov.remove(); onStart();
+    });
+    sh.querySelector(".sc-close").addEventListener("click", function(){ ov.remove(); });
+    ov.addEventListener("click", function(e){ if (e.target === ov) ov.remove(); });
+    ov.appendChild(sh); document.body.appendChild(ov);
+    paint();
+  }
   var JOURNEY_STAGES = [
     { name: "Started Strong", weeks: "Week 1", need: 1, desc: "First workout banked, goals set, routine established — the hardest step is already done." },
     { name: "Building Momentum", weeks: "Weeks 2–4", need: 2, desc: "Showing up week after week and finishing sessions. The habit is forming." },
@@ -7564,7 +7792,7 @@
           if (typeof data.profile.nudgeFemale === "string") np.nudgeFemale = data.profile.nudgeFemale;
           if (data.profile.goalMale === "lean" || data.profile.goalMale === "build" || data.profile.goalMale === "shred" || data.profile.goalMale === "fit" || data.profile.goalMale === "lose") np.goalMale = data.profile.goalMale;
           if (data.profile.goalFemale === "lean" || data.profile.goalFemale === "build" || data.profile.goalFemale === "shred" || data.profile.goalFemale === "fit" || data.profile.goalFemale === "lose") np.goalFemale = data.profile.goalFemale;
-          if (data.profile.yogaGoal === "flex" || data.profile.yogaGoal === "health") np.yogaGoal = data.profile.yogaGoal;
+          if (data.profile.yogaGoal === "flex" || data.profile.yogaGoal === "health" || data.profile.yogaGoal === "custom") np.yogaGoal = data.profile.yogaGoal;
           if (data.profile.cardioGoal === "endurance" || data.profile.cardioGoal === "fatloss" || data.profile.cardioGoal === "heart") np.cardioGoal = data.profile.cardioGoal;
           if (data.profile.treadmill === "yes" || data.profile.treadmill === "no") np.treadmill = data.profile.treadmill;
           profile = np;
