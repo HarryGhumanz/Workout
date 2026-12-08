@@ -3097,10 +3097,20 @@
      actually got. The midnight rollover still banks under the
      tick day as before; its identical-record check means a session
      already synced here is never duplicated there. */
+  /* Lock today's records for one session into Logs before its
+     ticks are cleared for a redo, so the redo never erases them. */
+  function freezeTodayRecords(w, di){
+    var dayPlan = PLANS[w] && PLANS[w][di];
+    if (!dayPlan) return;
+    var dateStr = (typeof stateDay === "string" && stateDay) ? stateDay : todayKey();
+    var key = dayPlan.short.toLowerCase(), h = readHistory(), ch = false;
+    h.forEach(function(r){ if (r && !r.frozen && r.date === dateStr && r.plan === w && r.day === key){ r.frozen = true; ch = true; } });
+    if (ch) writeHistory(h);
+  }
   function syncTodayLog(){
     var dateStr = (typeof stateDay === "string" && stateDay) ? stateDay : todayKey();
     var history = readHistory();
-    var kept = history.filter(function(r){ return !r || r.date !== dateStr; });
+    var kept = history.filter(function(r){ return !r || r.date !== dateStr || r.frozen; });
     if (kept.length !== history.length) writeHistory(kept);
     bankMaps(done, dateStr);
   }
@@ -3169,7 +3179,7 @@
         }
         var existing = null;
         history.forEach(function(r){
-          if (r && r.date === dateStr && r.plan === w && r.day === shortKey && r.done === dn && r.total === total) existing = r;
+          if (r && !r.frozen && r.date === dateStr && r.plan === w && r.day === shortKey && r.done === dn && r.total === total) existing = r;
         });
         if (existing){
           /* The same session is already banked: never duplicate
@@ -4564,6 +4574,7 @@
     if (pd && done[week] && done[week][i]){
       var pst = sessionSteps(week, i, pd);
       if (pst.length && firstUndoneStep(week, i, pd, pst, 0) === -1){
+        freezeTodayRecords(week, i);
         pst.forEach(function(st){ clearStep(week, i, pd, st); });
         if (trainPos[week]) trainPos[week][i] = 0;
         if (completeLive) delete completeLive[week + "|" + i];
@@ -5665,7 +5676,7 @@
       var wy = choices();
       choice(wy, "Flexibility", "Longer holds · hips and hamstrings", profile.yogaGoal === "flex" ? "Your yoga goal" : "", function(){ answerYogaGoal("flex"); }, profile.yogaGoal === "flex");
       choice(wy, "Overall health", "Strength · balance · breath", profile.yogaGoal === "health" ? "Your yoga goal" : "", function(){ answerYogaGoal("health"); }, profile.yogaGoal === "health");
-      choice(wy, "Pick my own poses", yogaPicks().length + " poses chosen · tap to change", profile.yogaGoal === "custom" ? "Your yoga goal" : "", function(){ openYogaPicker(function(){ if (done[week]) done[week][pendingDayIdx] = {}; if (trainPos[week]) trainPos[week][pendingDayIdx] = 0; answerYogaGoal("custom"); }); }, profile.yogaGoal === "custom");
+      choice(wy, "Pick my own poses", yogaPicks().length + " poses chosen · tap to change", profile.yogaGoal === "custom" ? "Your yoga goal" : "", function(){ openYogaPicker(function(){ freezeTodayRecords(week, pendingDayIdx); if (done[week]) done[week][pendingDayIdx] = {}; if (trainPos[week]) trainPos[week][pendingDayIdx] = 0; answerYogaGoal("custom"); }); }, profile.yogaGoal === "custom");
     } else if (flowStep === "cardiogoal"){
       /* Cardio's own goal, asked inside the Cardio program: it
          picks the intensity pattern and the session length. */
