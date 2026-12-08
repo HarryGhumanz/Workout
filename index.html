@@ -3077,7 +3077,11 @@
     var d = new Date();
     return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
   }
+  /* Set while a backup restore is in flight: the page is about to
+     reload, and nothing in memory may write over the restored data. */
+  var restoringBackup = false;
   function saveProgress(){
+    if (restoringBackup) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         done: done, week: week, selected: selected, day: todayKey(),
@@ -3108,6 +3112,7 @@
     if (ch) writeHistory(h);
   }
   function syncTodayLog(){
+    if (restoringBackup) return;
     var dateStr = (typeof stateDay === "string" && stateDay) ? stateDay : todayKey();
     var history = readHistory();
     var kept = history.filter(function(r){ return !r || r.date !== dateStr || r.frozen; });
@@ -7794,6 +7799,7 @@
       try {
         var data = JSON.parse(String(reader.result || ""));
         if (!data || data.app !== "ghumanz-workout-backup") throw new Error("not a Ghumanz backup");
+        restoringBackup = true;
         if (data.profile && typeof data.profile === "object"){
           var np = { nickname: "", gender: "male", maleWeek: "main", place: "gym", level: 1, levelMale: 2, goalMale: "", goalFemale: "", treadmill: "", nudgeMale: "", nudgeFemale: "", equipMale: "", equipFemale: "", yogaGoal: "", cardioGoal: "" };
           if (typeof data.profile.nickname === "string") np.nickname = data.profile.nickname;
@@ -7824,6 +7830,7 @@
         setBackupStatus("Backup restored — reloading to your Home page with your logs back in place…");
         setTimeout(function(){ location.reload(); }, 700);
       } catch (e) {
+        restoringBackup = false;
         setBackupStatus("That file could not be read as a Ghumanz backup, so nothing was changed.");
       }
       ev.target.value = "";
