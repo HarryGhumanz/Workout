@@ -98,3 +98,11 @@ From Wikimedia Commons, resized and converted to WebP:
 
 - `assets/exercises/photo-chest-press-machine.webp`: "Girl doing chest press machine exercise", CC BY 2.0. https://commons.wikimedia.org/wiki/File:Girl_doing_chest_press_machine_exercise.jpg
 - `assets/exercises/photo-smith-machine.webp`: "Bench press Machine", CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Bench_press_Machine.jpg
+
+## Yoga photo credits
+
+Yoga pose photos (`assets/exercises/her-yoga-*.webp`) are from Wikimedia Commons, resized:
+Yoga at Your Park – Bitilasana (public domain); Uttanasana finita (CC BY-SA 4.0); Āñjaneyāsana, Julija Zora Mazover (CC BY-SA 4.0);
+Paschimotanasana, Bhujangasana, Tadasana and Vriksasana Yoga-Asana Nina-Mel (CC BY 3.0); Kapotasana – Pigeon pose (CC BY 2.0);
+Savasana in yoga gembira community (CC BY-SA 3.0); Yoga asana Jean Paul Finne Svanasana (CC BY 2.0);
+Virabhadrasana II – Warrior II Pose; Balasana zamkovoi. See each file's Commons page for author and licence.

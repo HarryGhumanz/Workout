@@ -1432,6 +1432,26 @@
   body.mode-training #cards .tn-effort{ margin-top:16px; padding:12px 16px; gap:14px; }
   .tn-effort .train-effort{ line-height:1.2; }
   .tn-effort .train-effort + *{ margin-top:3px; }
+  /* Session complete: the summary scrolls inside the card so the
+     Review & Finish / Done buttons always stay fully visible. */
+  body.mode-training #cards .train-complete{ min-height:0; overflow:hidden; }
+  body.mode-training #cards .train-complete .complete-summary{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; margin-bottom:12px; }
+  body.mode-training #cards .train-complete .train-next-btn, body.mode-training #cards .train-complete .complete-done-btn{ flex:none; }
+  .home-stats .stat-tile{ cursor:pointer; transition:transform .12s ease, border-color .12s ease; -webkit-tap-highlight-color:transparent; }
+  .home-stats .stat-tile:active{ transform:scale(.96); border-color:var(--accent); }
+  .sc-overlay{ position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; padding:20px; }
+  .sc-sheet{ width:100%; max-width:380px; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:18px; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+  .sc-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .sc-title{ font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.4rem; text-transform:uppercase; letter-spacing:.04em; color:var(--ink); }
+  .sc-nav{ width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--tile); color:var(--ink); font-size:1.4rem; line-height:1; }
+  .sc-grid{ display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; text-align:center; }
+  .sc-dow{ font-size:.7rem; font-weight:700; letter-spacing:.08em; color:var(--ink-faint); padding-bottom:4px; }
+  .sc-day{ aspect-ratio:1; display:flex; align-items:center; justify-content:center; border-radius:50%; font-size:.92rem; font-weight:600; color:var(--ink-soft); }
+  .sc-day.on{ background:var(--accent); color:#0b0f17; font-weight:800; box-shadow:0 0 12px -2px color-mix(in srgb, var(--accent) 70%, transparent); }
+  .sc-day.today{ outline:2px solid var(--accent); outline-offset:-2px; }
+  .sc-day.on.today{ outline-color:#fff; }
+  .sc-foot{ margin:14px 0 0; text-align:center; color:var(--ink-soft); font-size:.9rem; }
+  .sc-close{ width:100%; margin-top:14px; min-height:48px; }
 </style>
 <script>
 /* The full-screen pages size themselves to the viewport, but on an
@@ -2767,23 +2787,23 @@
     function yogaDay(){
       var flex = profile.yogaGoal === "flex";
       var poses = flex ? [
-        ex("Yoga", "Cat-Cow", [60], null, "sec", "Marjaryasana-Bitilasana · 8–10 breaths, flowing", "Move with breath"),
-        ex("Yoga", "Standing Forward Fold", [45], null, "sec", "Uttanasana · soft knees, long spine", "Breathe slow · soften"),
-        ex("Yoga", "Low Lunge", [45, 45], null, "sec", "Anjaneyasana · each side", "Breathe slow · soften"),
-        ex("Yoga", "Half Splits", [45, 45], null, "sec", "Ardha Hanumanasana · each side, supported", "Breathe slow · soften"),
-        ex("Yoga", "Seated Forward Fold", [60], null, "sec", "Paschimottanasana · strap if tight", "Breathe slow · soften"),
-        ex("Yoga", "Cobra Pose", [30], null, "sec", "Bhujangasana · low lift only", "Breathe slow · soften"),
-        ex("Yoga", "Pigeon Pose", [60, 60], null, "sec", "Each side · block under hip, or Figure-Four", "Breathe slow · soften"),
-        ex("Yoga", "Savasana", [180], null, "sec", "Corpse Pose · full rest, never skipped", "Breathe easy · let go")
+        ex("Yoga", "Cat-Cow", [60], "exercises/her-yoga-cat-cow.jpg", "sec", "Marjaryasana-Bitilasana · 8–10 breaths, flowing", "Move with breath"),
+        ex("Yoga", "Standing Forward Fold", [45], "exercises/her-yoga-forward-fold.jpg", "sec", "Uttanasana · soft knees, long spine", "Breathe slow · soften"),
+        ex("Yoga", "Low Lunge", [45, 45], "exercises/her-yoga-low-lunge.jpg", "sec", "Anjaneyasana · each side", "Breathe slow · soften"),
+        ex("Yoga", "Half Splits", [45, 45], "exercises/her-yoga-low-lunge.jpg", "sec", "Ardha Hanumanasana · each side, supported", "Breathe slow · soften"),
+        ex("Yoga", "Seated Forward Fold", [60], "exercises/her-yoga-seated-fold.jpg", "sec", "Paschimottanasana · strap if tight", "Breathe slow · soften"),
+        ex("Yoga", "Cobra Pose", [30], "exercises/her-yoga-cobra.jpg", "sec", "Bhujangasana · low lift only", "Breathe slow · soften"),
+        ex("Yoga", "Pigeon Pose", [60, 60], "exercises/her-yoga-pigeon.jpg", "sec", "Each side · block under hip, or Figure-Four", "Breathe slow · soften"),
+        ex("Yoga", "Savasana", [180], "exercises/her-yoga-savasana.jpg", "sec", "Corpse Pose · full rest, never skipped", "Breathe easy · let go")
       ] : [
-        ex("Yoga", "Mountain Pose", [45], null, "sec", "Tadasana · centering · 5 breaths", "Breathe slow · stand tall"),
-        ex("Yoga", "Cat-Cow", [60], null, "sec", "Marjaryasana-Bitilasana · 8 breaths, flowing", "Move with breath"),
-        ex("Yoga", "Downward-Facing Dog", [45], null, "sec", "Adho Mukha Svanasana · 5 breaths · bend knees freely", "Breathe slow · lengthen"),
-        ex("Yoga", "Warrior II", [30, 30], null, "sec", "Virabhadrasana II · each side", "Strong legs · steady breath"),
-        ex("Yoga", "Tree Pose", [25, 25], null, "sec", "Vrksasana · each side · foot on calf, never the knee", "Steady breath · soft gaze"),
+        ex("Yoga", "Mountain Pose", [45], "exercises/her-yoga-mountain.jpg", "sec", "Tadasana · centering · 5 breaths", "Breathe slow · stand tall"),
+        ex("Yoga", "Cat-Cow", [60], "exercises/her-yoga-cat-cow.jpg", "sec", "Marjaryasana-Bitilasana · 8 breaths, flowing", "Move with breath"),
+        ex("Yoga", "Downward-Facing Dog", [45], "exercises/her-yoga-down-dog.jpg", "sec", "Adho Mukha Svanasana · 5 breaths · bend knees freely", "Breathe slow · lengthen"),
+        ex("Yoga", "Warrior II", [30, 30], "exercises/her-yoga-warrior-2.jpg", "sec", "Virabhadrasana II · each side", "Strong legs · steady breath"),
+        ex("Yoga", "Tree Pose", [25, 25], "exercises/her-yoga-tree.jpg", "sec", "Vrksasana · each side · foot on calf, never the knee", "Steady breath · soft gaze"),
         ex("Yoga", "Bridge Pose", [40], "exercises/her-glute-bridge.jpg", "sec", "Setu Bandha · 5–10 breaths", "Breathe slow · soften"),
-        ex("Yoga", "Child's Pose", [60], null, "sec", "Balasana · 8 breaths · cool-down", "Breathe slow · rest"),
-        ex("Yoga", "Savasana", [180], null, "sec", "Corpse Pose · full rest, never skipped", "Breathe easy · let go")
+        ex("Yoga", "Child's Pose", [60], "exercises/her-yoga-childs-pose.jpg", "sec", "Balasana · 8 breaths · cool-down", "Breathe slow · rest"),
+        ex("Yoga", "Savasana", [180], "exercises/her-yoga-savasana.jpg", "sec", "Corpse Pose · full rest, never skipped", "Breathe easy · let go")
       ];
       return { day: "Any day", short: "Yoga", weekday: null, muscle: "Yoga", muscleShort: "Yoga", exercises: poses };
     }
@@ -6046,7 +6066,14 @@
     }
     pendingRec = computeAutoRec();
     recManual = false;
+    /* The recommendation may stop at a question (treadmill place,
+       yoga or cardio goal), so the flow must be showing first. */
+    appMode = "setup";
+    flowDismissed = false;
+    settingsOpen = false;
+    applyChrome();
     acceptRecommendation();
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
   function homeAnother(){
     appMode = "setup";
@@ -7037,6 +7064,50 @@
     records.forEach(function(r){ if (r && r.date) set[r.date] = true; });
     return Object.keys(set).length;
   }
+  /* Home stat tiles are tappable: Sessions and Total sets open
+     Logs; Day streak opens a month calendar of training days. */
+  (function(){
+    var tiles = document.querySelectorAll(".home-stats .stat-tile");
+    if (tiles.length < 3) return;
+    Array.prototype.forEach.call(tiles, function(t, i){
+      t.setAttribute("role", "button"); t.tabIndex = 0;
+      var go = i < 2 ? function(){ var b = document.getElementById("viewLogsBtn"); if (b) b.click(); } : openStreakCal;
+      t.addEventListener("click", go);
+      t.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } });
+    });
+    var shown = null;
+    function openStreakCal(){
+      var now = new Date(); shown = new Date(now.getFullYear(), now.getMonth(), 1);
+      var ov = document.createElement("div"); ov.className = "sc-overlay";
+      ov.innerHTML = '<div class="sc-sheet" role="dialog" aria-label="Training calendar"><div class="sc-head"><button type="button" class="sc-nav" data-d="-1" aria-label="Previous month">‹</button><span class="sc-title"></span><button type="button" class="sc-nav" data-d="1" aria-label="Next month">›</button></div><div class="sc-grid"></div><p class="sc-foot"></p><button type="button" class="primary-btn sc-close">Close</button></div>';
+      document.body.appendChild(ov);
+      function close(){ ov.remove(); }
+      ov.addEventListener("click", function(e){ if (e.target === ov) close(); });
+      ov.querySelector(".sc-close").addEventListener("click", close);
+      Array.prototype.forEach.call(ov.querySelectorAll(".sc-nav"), function(b){
+        b.addEventListener("click", function(){ shown = new Date(shown.getFullYear(), shown.getMonth() + (+b.dataset.d), 1); paint(); });
+      });
+      function paint(){
+        var logs = historyForGender(), days = {};
+        logs.forEach(function(r){ if (r && r.date) days[r.date] = (days[r.date] || 0) + (r.done || 0); });
+        ov.querySelector(".sc-title").textContent = shown.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+        var g = ov.querySelector(".sc-grid"); g.innerHTML = "";
+        ["M","T","W","T","F","S","S"].forEach(function(l){ var h = document.createElement("span"); h.className = "sc-dow"; h.textContent = l; g.appendChild(h); });
+        var lead = (shown.getDay() + 6) % 7;
+        for (var k = 0; k < lead; k++) g.appendChild(document.createElement("span"));
+        var dim = new Date(shown.getFullYear(), shown.getMonth() + 1, 0).getDate(), todayKey = dateKeyOf(new Date()), inMonth = 0;
+        for (var d = 1; d <= dim; d++){
+          var key = dateKeyOf(new Date(shown.getFullYear(), shown.getMonth(), d));
+          var c = document.createElement("span"); c.className = "sc-day"; c.textContent = d;
+          if (days[key] !== undefined){ c.classList.add("on"); c.title = days[key] + " sets"; inMonth++; }
+          if (key === todayKey) c.classList.add("today");
+          g.appendChild(c);
+        }
+        ov.querySelector(".sc-foot").textContent = inMonth + (inMonth === 1 ? " training day" : " training days") + " this month · " + Object.keys(days).length + " in total";
+      }
+      paint();
+    }
+  })();
   var JOURNEY_STAGES = [
     { name: "Started Strong", weeks: "Week 1", need: 1, desc: "First workout banked, goals set, routine established — the hardest step is already done." },
     { name: "Building Momentum", weeks: "Weeks 2–4", need: 2, desc: "Showing up week after week and finishing sessions. The habit is forming." },
@@ -7354,7 +7425,7 @@
     var stagesReached = renderJourney(records);
     buildSparkline(records);
     document.getElementById("logsPillSessions").textContent = records.length + (records.length === 1 ? " session" : " sessions");
-    document.getElementById("logsPillSets").textContent = totalSetsDone + " sets";
+    document.getElementById("logsPillSets").textContent = totalSetsDone + (totalSetsDone === 1 ? " set" : " sets");
     document.getElementById("logsPillStage").textContent = "Stage " + stagesReached + " of 5";
     var lastPct = document.getElementById("logsLastPct");
     if (records.length){
