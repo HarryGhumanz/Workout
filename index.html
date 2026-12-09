@@ -1451,6 +1451,14 @@
   .sc-day.today{ outline:2px solid var(--accent); outline-offset:-2px; }
   .sc-day.on.today{ outline-color:#fff; }
   .sc-foot{ margin:14px 0 0; text-align:center; color:var(--ink-soft); font-size:.9rem; }
+  .sc-sheet.cal{ max-height:calc(100vh - 32px); overflow-y:auto; }
+  .sc-bars{ margin:0 0 14px; display:flex; flex-direction:column; gap:12px; }
+  .sc-bar-row{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px; }
+  .sc-bar-name{ font-weight:700; color:var(--ink); font-size:1rem; text-transform:capitalize; }
+  .sc-bar-frac{ color:var(--ink-faint); font-weight:600; font-size:.95rem; }
+  .sc-bar-track{ height:22px; border-radius:6px; background:var(--tile); overflow:hidden; }
+  .sc-bar-fill{ height:100%; background:var(--accent); border-radius:6px; display:flex; align-items:center; justify-content:flex-end; transition:width .3s ease; }
+  .sc-bar-pct{ color:var(--accent-ink); font-weight:800; font-size:.85rem; padding:0 8px; white-space:nowrap; }
   .sc-close{ width:100%; margin-top:14px; min-height:48px; }
   /* Selected muscle chip: icon in the same dark ink as its label. */
   .gs-chip.on .gs-ic, .gs-chip[aria-pressed="true"] .gs-ic{ color:#0b0f17; opacity:1; }
@@ -7219,7 +7227,7 @@
     function openStreakCal(){
       var now = new Date(); shown = new Date(now.getFullYear(), now.getMonth(), 1);
       var ov = document.createElement("div"); ov.className = "sc-overlay";
-      ov.innerHTML = '<div class="sc-sheet" role="dialog" aria-label="Training calendar"><div class="sc-head"><button type="button" class="sc-nav" data-d="-1" aria-label="Previous month">‹</button><span class="sc-title"></span><button type="button" class="sc-nav" data-d="1" aria-label="Next month">›</button></div><div class="sc-grid"></div><p class="sc-foot"></p><button type="button" class="primary-btn sc-close">Close</button></div>';
+      ov.innerHTML = '<div class="sc-sheet cal" role="dialog" aria-label="Training calendar"><div class="sc-head"><button type="button" class="sc-nav" data-d="-1" aria-label="Previous month">‹</button><span class="sc-title"></span><button type="button" class="sc-nav" data-d="1" aria-label="Next month">›</button></div><div class="sc-bars"><div class="sc-bar"><div class="sc-bar-row"><span class="sc-bar-name">Past 30 Days</span><span class="sc-bar-frac sc-frac30"></span></div><div class="sc-bar-track"><div class="sc-bar-fill sc-fill30"><span class="sc-bar-pct sc-pct30"></span></div></div></div><div class="sc-bar"><div class="sc-bar-row"><span class="sc-bar-name sc-nameM"></span><span class="sc-bar-frac sc-fracM"></span></div><div class="sc-bar-track"><div class="sc-bar-fill sc-fillM"><span class="sc-bar-pct sc-pctM"></span></div></div></div></div><div class="sc-grid"></div><p class="sc-foot"></p><button type="button" class="primary-btn sc-close">Close</button></div>';
       document.body.appendChild(ov);
       function close(){ ov.remove(); }
       ov.addEventListener("click", function(e){ if (e.target === ov) close(); });
@@ -7248,6 +7256,22 @@
           if (key === todayKey) c.classList.add("today");
           g.appendChild(c);
         }
+        var todayD = new Date(); todayD.setHours(0, 0, 0, 0);
+        var startD = new Date(todayD); startD.setDate(startD.getDate() - 29);
+        var last30 = 0;
+        Object.keys(days).forEach(function(k){
+          var pd = parseKey(k); if (!pd) return;
+          var t = new Date(pd.getFullYear(), pd.getMonth(), pd.getDate());
+          if (t >= startD && t <= todayD) last30++;
+        });
+        var pct30 = Math.round(last30 / 30 * 100), pctM = Math.round(inMonth / dim * 100);
+        ov.querySelector(".sc-frac30").textContent = last30 + "/30";
+        ov.querySelector(".sc-fill30").style.width = pct30 + "%";
+        ov.querySelector(".sc-pct30").textContent = pct30 + "%";
+        ov.querySelector(".sc-nameM").textContent = ov.querySelector(".sc-title").textContent;
+        ov.querySelector(".sc-fracM").textContent = inMonth + "/" + dim;
+        ov.querySelector(".sc-fillM").style.width = pctM + "%";
+        ov.querySelector(".sc-pctM").textContent = pctM + "%";
         ov.querySelector(".sc-foot").textContent = inMonth + (inMonth === 1 ? " training day" : " training days") + " this month · " + Object.keys(days).length + " in total";
       }
       paint();
