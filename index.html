@@ -1457,7 +1457,7 @@
   .badge-shelf{ margin-top:18px; }
   .badge-head{ margin:0 0 10px; font-family:"Barlow Condensed", sans-serif; font-size:1.15rem; letter-spacing:.03em; text-transform:uppercase; color:var(--ink); }
   .badge-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .badge-chip{ display:flex; align-items:center; gap:9px; padding:9px 10px; border:1px solid var(--line); border-radius:12px; background:var(--surface-2); opacity:.55; }
+  .badge-chip{ display:flex; align-items:center; gap:9px; padding:9px 10px; border:1px solid var(--line); border-radius:12px; background:var(--surface-2); opacity:.8; }
   .badge-chip.earned{ opacity:1; border-color:var(--accent); background:var(--accent-soft); }
   .b-ic{ flex:none; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid var(--line); color:var(--ink-faint); font-weight:800; font-size:.85rem; }
   .badge-chip.earned .b-ic{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
@@ -1472,8 +1472,10 @@
   .xp-badge{ flex:none; width:46px; height:46px; }
   .xp-badge svg{ width:100%; height:100%; display:block; }
   .lvl-badges{ display:grid; grid-template-columns:repeat(5, 1fr); gap:12px 6px; margin-bottom:18px; }
-  .lvl-badge{ display:flex; flex-direction:column; align-items:center; gap:4px; opacity:.45; filter:grayscale(.85); }
-  .lvl-badge.earned, .lvl-badge.current{ opacity:1; filter:none; }
+  .lvl-badge{ display:flex; flex-direction:column; align-items:center; gap:4px; opacity:.85; }
+  .lvl-badge.earned, .lvl-badge.current{ opacity:1; }
+  .lvl-badge.pending{ opacity:.5; }
+  .badge-dim{ opacity:.5; filter:saturate(.5); }
   .lvl-badge .lb-ic{ width:52px; height:52px; }
   .lvl-badge .lb-ic svg{ width:100%; height:100%; display:block; }
   .lvl-badge.current .lb-ic{ filter:drop-shadow(0 0 7px var(--accent)); }
@@ -5926,12 +5928,13 @@
       });
       var li = xpLevelFor(xp);
       var xb = document.getElementById("homeXpBadge");
-      if (xb) xb.innerHTML = levelBadgeSVG(li.lvl);
+      if (xb){ xb.innerHTML = levelBadgeSVG(li.lvl); xb.classList.toggle("badge-dim", xp === 0); }
       document.getElementById("homeXpLvl").textContent = "Lvl " + li.lvl + " · " + li.name;
       document.getElementById("homeXpPts").textContent = xp + " XP";
       document.getElementById("homeXpNext").textContent = (li.next - xp) + " XP to Lvl " + (li.lvl + 1);
       var pill = document.getElementById("homeLvl");
       pill.innerHTML = levelBadgeSVG(li.lvl);
+      pill.classList.toggle("badge-dim", xp === 0);
       pill.setAttribute("aria-label", "Level " + li.lvl + " · " + li.name);
       var bar = document.getElementById("homeXpBar");
       bar.innerHTML = "";
@@ -7664,20 +7667,21 @@
     }
     var sub = document.getElementById("journeySub");
     sub.textContent = "Stages unlock on their own as the weeks of training add up.";
-    /* Level badges first: the ten milestone emblems, earned ones
-       in their tier colours, the current one lit, the rest greyed
-       until the XP reaches them. */
-    var curLvl = xpLevelFor(xpOf(records)).lvl;
+    /* Level badges first: the ten milestone emblems, all in
+       their tier colours like the reference grid. The current
+       level glows — but only once some XP is actually banked:
+       at 0 XP nothing is earned yet, Lvl 1 included. */
+    var galXp = xpOf(records), curLvl = xpLevelFor(galXp).lvl, started = galXp > 0;
     var lbHead = document.createElement("h4"); lbHead.className = "badge-head";
     lbHead.textContent = "Level badges";
     box.appendChild(lbHead);
     var lbGrid = document.createElement("div"); lbGrid.className = "lvl-badges";
     for (var bl = 1; bl <= 10; bl++){
       var cell = document.createElement("div");
-      cell.className = "lvl-badge" + (bl < curLvl ? " earned" : bl === curLvl ? " current" : "");
+      cell.className = "lvl-badge" + (bl < curLvl ? " earned" : bl === curLvl ? (started ? " current" : " pending") : "");
       var bic = document.createElement("span"); bic.className = "lb-ic"; bic.innerHTML = levelBadgeSVG(bl);
       var bnm = document.createElement("span"); bnm.className = "lb-name";
-      bnm.textContent = "Lvl " + bl + " · " + levelNameFor(bl);
+      bnm.textContent = "Lvl " + bl + " · " + levelNameFor(bl) + (bl > curLvl ? " · " + LEVEL_STEPS[bl - 1].toLocaleString() + " XP" : "");
       cell.appendChild(bic); cell.appendChild(bnm);
       lbGrid.appendChild(cell);
     }
