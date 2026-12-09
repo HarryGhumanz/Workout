@@ -1477,15 +1477,19 @@
   .xp-top{ align-items:center; }
   .xp-badge{ flex:none; width:46px; height:46px; }
   .xp-badge svg{ width:100%; height:100%; display:block; }
-  .lvl-badges{ display:grid; grid-template-columns:repeat(5, 1fr); gap:12px 6px; margin-bottom:18px; }
-  .lvl-badge{ display:flex; flex-direction:column; align-items:center; gap:4px; opacity:.65; }
+  .lvl-badges{ display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:14px 5px; margin-bottom:18px; }
+  .lvl-badge{ display:flex; flex-direction:column; align-items:center; gap:4px; }
   .lvl-badge.earned, .lvl-badge.current{ opacity:1; }
-  .lvl-badge.pending{ opacity:.5; }
+  .lvl-badge.earned .lb-name, .lvl-badge.current .lb-name{ border-color:#d6a632; }
   .badge-dim{ opacity:.5; filter:saturate(.5); }
-  .lvl-badge .lb-ic{ width:52px; height:52px; }
+  .lvl-badge .lb-ic{ width:100%; max-width:66px; aspect-ratio:1; height:auto; position:relative; z-index:1; }
   .lvl-badge .lb-ic svg{ width:100%; height:100%; display:block; }
   .lvl-badge.current .lb-ic{ filter:drop-shadow(0 0 7px var(--accent)); }
-  .lvl-badge .lb-name{ font-size:.66rem; font-weight:700; color:var(--ink-soft); text-align:center; line-height:1.15; }
+  .lvl-badge .lb-name{ display:flex; flex-direction:column; align-items:center; gap:2px; width:100%; margin-top:-8px; padding:9px 2px 5px; border:1px solid color-mix(in srgb, #d6a632 30%, var(--line)); border-radius:9px; background:rgba(0,0,0,.25); font-size:.6rem; color:var(--ink); text-align:center; line-height:1.15; }
+  .lvl-badge .lb-name b{ font-weight:800; color:var(--ink-soft); font-size:.58rem; letter-spacing:.04em; }
+  .lvl-badge .lb-nm{ font-weight:700; font-size:.62rem; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+  .lvl-badge .lb-xp{ color:#e9b949; font-weight:800; font-size:.62rem; }
+  .lvl-badge .lb-ic svg{ filter:drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
   .sc-sheet.cal{ max-height:calc(100vh - 32px); overflow-y:auto; }
   .sc-bars{ margin:0 0 14px; display:flex; flex-direction:column; gap:12px; }
   .sc-bar-row{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px; }
@@ -1494,6 +1498,81 @@
   .sc-bar-track{ height:22px; border-radius:6px; background:var(--tile); overflow:hidden; }
   .sc-bar-fill{ height:100%; background:var(--accent); border-radius:6px; display:flex; align-items:center; justify-content:flex-end; transition:width .3s ease; }
   .sc-bar-pct{ color:var(--accent-ink); font-weight:800; font-size:.85rem; padding:0 8px; white-space:nowrap; }
+
+  /* ---------- Polished cards (Home and Logs) ----------
+     Soft accent-lit glass cards: a faint accent wash at the top
+     edge, a hairline accent border, round icon wells. */
+  .sec-ic{ display:inline-block; width:18px; height:18px; margin-right:8px; vertical-align:-3px; color:var(--accent); }
+  .sec-ic svg{ width:100%; height:100%; display:block; }
+  .home-plan-card{ position:relative; overflow:hidden; margin-top:10px; border-radius:16px; border:1px solid var(--line); background:var(--tile); }
+  .hpc-body{ position:relative; padding:10px 12px 10px; }
+  body.mode-home .hero{ display:none !important; }
+  body.mode-home .home-plan-card .home-plan{ margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:.64rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
+  .home-plan-card .home-plan::before{ content:""; display:inline-block; width:5px; height:5px; margin:0 7px 2px 0; background:var(--accent); vertical-align:middle; }
+  .home-plan-card .home-rec{ margin:4px 0 0; font-size:.95rem; line-height:1.25; }
+  .home-plan-card .home-status{ margin:3px 0 0; font-size:.78rem; color:var(--ink-soft); }
+  .home-stats .stat-tile{ position:relative; }
+  .stat-chev{ position:absolute; right:8px; top:50%; transform:translateY(-50%); color:var(--ink-faint); font-size:1.2rem; line-height:1; }
+  .coverage-title{ display:flex; align-items:center; }
+  .xp-next-award{ display:flex; align-items:center; gap:7px; }
+  .xp-next-award .stat-ic{ flex:none; width:16px; height:16px; color:var(--accent); }
+  .xp-next-award .stat-ic svg{ width:100%; height:100%; display:block; }
+  .xp-next-award:has(#homeNextAward:empty){ display:none; }
+  .home-go{ border-color:color-mix(in srgb, var(--accent) 35%, var(--line)); background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--tile)), var(--tile) 60%); }
+  .home-last{ color:var(--accent); font-weight:700; }
+  /* Home fits one screen: tighter panels, smaller rings. */
+  body.mode-home .home-panel .rings-svg{ width:124px; height:124px; }
+  body.mode-home .home-rings.home-panel{ padding-top:10px; padding-bottom:10px; margin-top:10px; }
+  body.mode-home .home-go{ padding-top:10px; padding-bottom:6px; margin-top:10px; }
+  body.mode-home .xp-badge{ width:38px; height:38px; }
+  body.mode-home .xp-bar{ height:16px; margin-top:6px; padding:3px; }
+  body.mode-home .xp-next-award{ margin-top:6px; }
+  body.mode-home .home-go .home-links{ margin-top:8px; padding-top:0; gap:0; }
+  body.mode-home .home-last{ min-height:30px; padding:2px 12px; }
+  body.mode-home .home-week{ margin-top:10px; }
+  body.mode-home .home-stats{ margin-top:10px; }
+  @media (max-height: 800px){
+    body.mode-home .home-panel .rings-svg{ width:104px; height:104px; }
+    body.mode-home .home-panel .mlegend{ gap:1px; }
+    body.mode-home .home-plan-card .home-status{ display:none; }
+    body.mode-home .home-stats .stat-tile{ padding-top:6px; padding-bottom:6px; }
+    body.mode-home .home-week, body.mode-home .home-stats, body.mode-home .home-rings.home-panel, body.mode-home .home-go{ margin-top:8px; }
+  }
+  @media (max-height: 700px){ body.mode-home .home-panel .rings-svg{ width:92px; height:92px; } body.mode-home .xp-next-award{ display:none; } body.mode-home .home-avatar{ width:38px; height:38px; font-size:1.25rem; } body.mode-home .home-head .home-name{ font-size:1.35rem; } body.mode-home .home-greet{ margin:0; } body.mode-home .home-plan-card{ margin-top:6px; } body.mode-home .home-lvl{ width:34px; height:34px; } body.mode-home{ padding-bottom:calc(var(--tabbar-h) - 10px + env(safe-area-inset-bottom)) !important; } }
+  @media (max-height: 680px){ body.mode-home .home-plan-card .home-rec{ font-size:.88rem; } body.mode-home .hpc-body{ padding:8px 10px; } }
+  /* Logs Overview */
+  .lg-card{ padding:12px 12px 12px; border-radius:16px; border:1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--tile)), var(--tile) 55%); }
+  .lg-card .logs-sec-head{ margin-top:0; }
+  .lg-card .logs-sec-head h3{ display:flex; align-items:center; }
+  .lg-card .spark-box{ background:rgba(0,0,0,.22); }
+  .lg-card .logs-pills{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:5px; }
+  .lchip{ display:flex; align-items:center; gap:4px; min-width:0; padding:6px 4px; border-radius:12px; border:1px solid var(--line); background:var(--surface-2); }
+  .lchip-ic{ flex:none; width:22px; height:22px; padding:4px; border-radius:50%; background:var(--accent-soft); color:var(--accent); box-sizing:border-box; }
+  .lchip-ic svg{ width:100%; height:100%; display:block; }
+  .lchip-tx{ display:flex; flex-direction:column; min-width:0; }
+  .lchip-tx b{ font-size:.72rem; letter-spacing:-.01em; font-weight:800; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lchip-tx small{ font-size:.6rem; color:var(--ink-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .logs-door{ position:relative; overflow:hidden; border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); background:linear-gradient(90deg, var(--tile), color-mix(in srgb, var(--accent) 9%, var(--tile))); padding:12px 14px; }
+  .logs-door .door-ic{ flex:none; width:30px; height:30px; color:var(--accent); align-self:flex-start; margin-top:2px; }
+  .logs-door .door-ic svg{ width:100%; height:100%; display:block; }
+  .logs-door .door-main{ position:relative; z-index:1; }
+  .logs-door .journey-dots{ margin-top:9px; gap:0; }
+  .logs-door .journey-dots .jdot{ width:11px; height:11px; }
+  .logs-door .journey-dots .jdot + .jdot{ margin-left:18px; position:relative; }
+  .logs-door .journey-dots .jdot + .jdot::before{ content:""; position:absolute; right:100%; top:50%; width:18px; height:1.5px; background:var(--line); margin-right:1.5px; }
+  .door-peak{ position:absolute; right:22px; bottom:0; width:104px; height:62px; color:var(--accent); pointer-events:none; }
+  .logs-door .door-chev{ position:relative; z-index:1; }
+  .logs-sec-head h3{ display:flex; align-items:center; }
+  .logs-viewall{ min-height:0; padding:2px 0; color:var(--accent); font-weight:700; font-size:.88rem; text-decoration:none; }
+  .logs-recent-list{ margin-top:8px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--tile); }
+  .logs-recent-list .log-row-btn .log-row{ padding:8px 10px 8px 0; gap:10px; }
+  .logs-recent-list .log-row-btn:first-child .log-row{ border-top:0; }
+  .logs-recent-list .log-date{ align-self:stretch; display:flex; flex-direction:column; justify-content:center; background:rgba(0,0,0,.2); }
+  .log-ic{ flex:none; width:36px; height:36px; padding:8px; box-sizing:border-box; border-radius:50%; background:var(--accent-soft); color:var(--accent); }
+  .log-ic svg{ width:100%; height:100%; display:block; }
+  .logs-recent-list .log-title{ display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; }
+  .log-chev{ flex:none; color:var(--ink-faint); font-size:1.3rem; line-height:1; }
+  .logs-recent-list .log-pct .p-num{ color:var(--accent); }
   .sc-close{ width:100%; margin-top:14px; min-height:48px; }
   /* Selected muscle chip: icon in the same dark ink as its label. */
   .gs-chip.on .gs-ic, .gs-chip[aria-pressed="true"] .gs-ic{ color:#0b0f17; opacity:1; }
@@ -1783,27 +1862,31 @@
       </div>
       <span class="home-lvl" id="homeLvl"></span>
     </div>
-    <p class="home-plan" id="homePlan"></p>
-    <p class="home-rec" id="homeRec"></p>
-    <p class="home-status" id="homeStatus"></p>
+    <div class="home-plan-card">
+      <div class="hpc-body">
+        <p class="home-plan" id="homePlan"></p>
+        <p class="home-rec" id="homeRec"></p>
+        <p class="home-status" id="homeStatus"></p>
+      </div>
+    </div>
     <div class="home-week" aria-live="polite">
-      <div class="hw-top"><span>This week</span><span id="homeWeekTxt">0 of 4 sessions</span></div>
+      <div class="hw-top"><span>This week</span><span id="homeWeekTxt">0 sessions</span></div>
       <div class="hw-bar" aria-hidden="true"><span id="homeWeekFill"></span></div>
     </div>
     <div class="home-stats" role="group" aria-label="Your training so far">
-      <div class="stat-tile"><span class="stat-ic" data-ic="dumbbell" aria-hidden="true"></span><span class="stat-num" id="homeStatWeek">0</span><span class="stat-lab">Sessions</span></div>
-      <div class="stat-tile"><span class="stat-ic" data-ic="clipboard" aria-hidden="true"></span><span class="stat-num" id="homeStatSets">0</span><span class="stat-lab">Total sets</span></div>
-      <div class="stat-tile"><span class="stat-ic" data-ic="calendar" aria-hidden="true"></span><span class="stat-num" id="homeStatStreak">0</span><span class="stat-lab">Day streak</span></div>
+      <div class="stat-tile"><span class="stat-ic" data-ic="dumbbell" aria-hidden="true"></span><span class="stat-num" id="homeStatWeek">0</span><span class="stat-lab">Sessions</span><span class="stat-chev" aria-hidden="true">›</span></div>
+      <div class="stat-tile"><span class="stat-ic" data-ic="clipboard" aria-hidden="true"></span><span class="stat-num" id="homeStatSets">0</span><span class="stat-lab">Total sets</span><span class="stat-chev" aria-hidden="true">›</span></div>
+      <div class="stat-tile"><span class="stat-ic" data-ic="calendar" aria-hidden="true"></span><span class="stat-num" id="homeStatStreak">0</span><span class="stat-lab">Day streak</span><span class="stat-chev" aria-hidden="true">›</span></div>
     </div>
     <div class="home-rings home-panel">
-      <p class="coverage-title">This week · by muscle</p>
+      <p class="coverage-title"><span class="stat-ic sec-ic" data-ic="target" aria-hidden="true"></span>This week · by muscle</p>
       <div class="muscle-rings" id="homeRings"></div>
     </div>
     <div class="home-panel home-go">
     <div class="home-xp" id="homeXp" aria-live="polite">
       <div class="xp-top"><span class="xp-badge" id="homeXpBadge" aria-hidden="true"></span><span class="xp-lvl" id="homeXpLvl">Lvl 1</span><span class="xp-pts" id="homeXpPts">0 XP</span><span class="xp-next" id="homeXpNext"></span></div>
       <div class="xp-bar" id="homeXpBar" aria-hidden="true"></div>
-      <p class="xp-next-award" id="homeNextAward"></p>
+      <p class="xp-next-award"><span class="stat-ic" data-ic="trophy" aria-hidden="true"></span><span id="homeNextAward"></span></p>
     </div>
     <!-- Status on top, actions at the bottom in thumb reach, just
          above the tab bar: the main action, then Last session. -->
@@ -1878,26 +1961,31 @@
     </div>
     <div id="logsLanding">
       <h2>Logs · <span class="logs-nick" id="logsNick">…</span></h2>
-      <div class="logs-sec-head">
-        <h3>Progress</h3>
-        <span class="logs-pill" id="logsLastPct" hidden></span>
-      </div>
-      <div class="spark-box" id="sparkBox"></div>
-      <div class="logs-pills">
-        <span class="logs-pill" id="logsPillSessions">0 sessions</span>
-        <span class="logs-pill" id="logsPillSets">0 sets</span>
-        <span class="logs-pill" id="logsPillStage">Stage 0 of 5</span>
+      <div class="lg-card">
+        <div class="logs-sec-head">
+          <h3><span class="stat-ic sec-ic" data-ic="bars" aria-hidden="true"></span>Progress</h3>
+          <span class="logs-pill" id="logsLastPct" hidden></span>
+        </div>
+        <div class="spark-box" id="sparkBox"></div>
+        <div class="logs-pills">
+          <span class="lchip"><span class="lchip-ic stat-ic" data-ic="dumbbell" aria-hidden="true"></span><span class="lchip-tx"><b id="logsPillSessions">0 sessions</b><small>workouts</small></span></span>
+          <span class="lchip"><span class="lchip-ic stat-ic" data-ic="clipboard" aria-hidden="true"></span><span class="lchip-tx"><b id="logsPillSets">0 sets</b><small>logged</small></span></span>
+          <span class="lchip"><span class="lchip-ic stat-ic" data-ic="award" aria-hidden="true"></span><span class="lchip-tx"><b id="logsPillStage">Stage 0</b><small>of 5 · journey</small></span></span>
+        </div>
       </div>
       <button type="button" class="logs-door" id="logsJourneyDoor" aria-label="Open your Fitness Journey">
+        <span class="door-ic stat-ic" data-ic="target" aria-hidden="true"></span>
         <span class="door-main">
           <span class="door-title">Fitness Journey</span>
           <span class="door-sub" id="logsJourneyLine">Your first session starts it.</span>
+          <span class="journey-dots" id="journeyDots" aria-hidden="true"></span>
         </span>
-        <span class="journey-dots" id="journeyDots" aria-hidden="true"></span>
+        <svg class="door-peak" viewBox="0 0 120 70" aria-hidden="true"><path d="M0 70 L34 30 L48 42 L70 12 L96 44 L106 36 L120 52 L120 70Z" fill="currentColor" opacity=".18"/><path d="M58 70 C66 60 80 58 72 48 C64 40 78 32 70 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".7"/><path d="M70 14 V2 L80 6 L70 9" fill="currentColor"/></svg>
         <span class="door-chev" aria-hidden="true">›</span>
       </button>
       <div class="logs-sec-head">
-        <h3>Recent</h3>
+        <h3><span class="stat-ic sec-ic" data-ic="calendar" aria-hidden="true"></span>Recent</h3>
+        <button type="button" class="link-btn logs-viewall" id="logsViewAllBtn">View All ›</button>
       </div>
       <p class="logs-empty" id="logsEmpty">Nothing here yet. Finish an exercise and today's session shows up right away.</p>
       <div class="logs-recent-list" id="logsRecent"></div>
@@ -2346,6 +2434,11 @@
 
   /* Line icons for the training card (stroke = currentColor). */
   var TN_ICONS = {
+    bars: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="11" width="3.5" height="9" rx="1.5"/><rect x="10.25" y="5" width="3.5" height="15" rx="1.5"/><rect x="16.5" y="8" width="3.5" height="12" rx="1.5"/></svg>',
+    target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>',
+    award: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M12 6.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 8.3l2-.3z" fill="currentColor"/><path d="M8.5 14l-1.5 7 5-2.5 5 2.5-1.5-7"/></svg>',
+    trophy: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v2h3v2.5A4.5 4.5 0 0 1 16.3 12 5 5 0 0 1 13 14.8V17h3v3H8v-3h3v-2.2A5 5 0 0 1 7.7 12 4.5 4.5 0 0 1 4 7.5V5h3zm0 4H6v.5a2.5 2.5 0 0 0 1.2 2.1A6 6 0 0 1 7 8zm10 0v1a6 6 0 0 1-.2 1.6A2.5 2.5 0 0 0 18 7.5V7z"/></svg>',
+    yoga: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4.2" r="2.3"/><path d="M12 7.3c-2 0-3.2 1-3.6 2.6l-1 3.9-2.6 1.6a1 1 0 0 0 1 1.7l3-1.8a1 1 0 0 0 .4-.5l.6-2.4.3 3.2c-2.1.4-4.4 1.1-5.6 2-.9.7-.6 2.2.7 2.2h13.6c1.3 0 1.6-1.5.7-2.2-1.2-.9-3.5-1.6-5.6-2l.3-3.2.6 2.4a1 1 0 0 0 .4.5l3 1.8a1 1 0 0 0 1-1.7l-2.6-1.6-1-3.9C15.2 8.3 14 7.3 12 7.3z"/></svg>',
     muscle: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4c-3 1-6 3-7 7l2 5 3-1 1 9c2 3 10 3 12 0l1-9 3 1 2-5c-1-4-4-6-7-7"/><path d="M13 5l3 3 3-3"/><path d="M11 13c2 2 4 2 5 0 1 2 3 2 5 0"/><path d="M16 14v7"/></svg>',
     dumbbell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/></svg>',
     repeat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 8"/><path d="M20 3v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 16"/><path d="M4 21v-5h5"/></svg>',
@@ -5918,7 +6011,7 @@
     /* Weekly goal: both plans are four days a week. */
     var WEEK_GOAL = 4;
     var wkTxt = document.getElementById("homeWeekTxt");
-    if (wkTxt) wkTxt.textContent = inWeek >= WEEK_GOAL ? inWeek + " sessions · goal met" : inWeek + " of " + WEEK_GOAL + " sessions";
+    if (wkTxt) wkTxt.textContent = inWeek + (inWeek === 1 ? " session" : " sessions");
     var wkFill = document.getElementById("homeWeekFill");
     if (wkFill) wkFill.style.width = Math.min(100, Math.round(inWeek / WEEK_GOAL * 100)) + "%";
     var hsEl = document.getElementById("homeStatSets");
@@ -7309,23 +7402,48 @@
      violet, green, green-gold, silver-black, gold, and the
      gold-and-red prestige tier from Lvl 10 on. */
   var BADGE_TIERS = [
-    ["#8b9bb4", "#46536b"], ["#3ec6b8", "#155e57"], ["#53a8e8", "#1e4066"],
-    ["#a78bfa", "#3f2a6e"], ["#c05fd8", "#4d1e66"], ["#43b06d", "#14402a"],
-    ["#6fce62", "#7a5c14"], ["#cfd6e4", "#22252d"], ["#eec44a", "#5c3d08"],
-    ["#f5c04e", "#8c1d18"]
+    ["#f6d27a", "#c8902c", "#3a2708"], ["#5fe0b0", "#1f9c76", "#08281f"], ["#6cc0ff", "#2276d6", "#081d38"],
+    ["#b99bff", "#7444e0", "#1d0f3e"], ["#ff8fc8", "#d93a8c", "#3a0b24"], ["#8be08a", "#3c9a46", "#0d2a12"],
+    ["#ffd27a", "#e59a24", "#3a2406"], ["#f1f4fa", "#9aa3b5", "#1b1e25"], ["#ffe08a", "#d6a632", "#3a2a06"],
+    ["#ff8a8a", "#d8342e", "#3a0808"]
   ];
+  /* One small glyph per level, drawn in a 24-unit box above the number. */
+  var BADGE_GLYPHS = [
+    '<path d="M3 17h18l1-10-5.5 4L12 4l-4.5 7L2 7z"/>',
+    '<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3 0-6 1-9z"/>',
+    '<circle cx="15" cy="4" r="2.4"/><path d="M8 9l4-2 3 2 2 3 3 1-.8 1.8-3.6-1.2-1.6-1.6-1.4 3.4 2.6 2.4-.6 5.2h-2.2l.4-4.2-3-2.4-1.8 3.6-4.6.8-.4-2 3.6-1 2.4-6-1.8.8-1.4 2.6L5 11z"/>',
+    '<path d="M1 10h2V8h2v8H3v-2H1zM6 6h3v12H6zM15 6h3v12h-3zM9 10.8h6v2.4H9zM19 8h2v2h2v4h-2v2h-2z"/>',
+    '<path d="M6 21c-2-4-2-9 1-13 1-2 3-4 5-5l2 2-2 2 1 3c2-1 5-1 7 1 2 3 0 7-4 9-3 1-7 1-10 1z"/>',
+    '<path d="M1 20l7-12 4 6 3-4 8 10z"/><path d="M8 8l1.6 2.8L8 10l-1.6.8z" fill="#fff" opacity=".6"/>',
+    '<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>',
+    '<path fill-rule="evenodd" d="M7 3h10a3 3 0 0 1 2 5.2l-.6.6A8 8 0 1 1 5.6 8.8L5 8.2A3 3 0 0 1 7 3zm1.4 3a1 1 0 0 0-.7 1.7l.6.6h7.4l.6-.6A1 1 0 0 0 15.6 6z"/>',
+    '<path d="M3 17h18l1-10-5.5 4L12 4l-4.5 7L2 7z"/><rect x="3" y="18.5" width="18" height="2.5" rx="1"/>',
+    '<path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14 1.7 9l7.2-.9z"/>'
+  ];
+  var badgeSeq = 0;
   function levelBadgeSVG(lvl){
-    var t = BADGE_TIERS[Math.min(Math.max(lvl, 1), 10) - 1], main = t[0], deep = t[1];
-    var fs = lvl >= 100 ? 23 : lvl >= 10 ? 29 : 33;
-    return '<svg viewBox="0 0 100 100" aria-hidden="true">'
-      + '<polygon points="50,3 97,50 50,97 3,50" fill="' + deep + '" stroke="' + main + '" stroke-width="3"/>'
-      + '<polygon points="50,13 87,50 50,87 13,50" fill="none" stroke="' + main + '" stroke-width="1.6" opacity=".6"/>'
-      + '<polygon points="41,17 50,7 59,17 50,24" fill="' + main + '"/>'
-      + '<polygon points="17,41 7,50 17,59 24,50" fill="' + main + '"/>'
-      + '<polygon points="83,41 93,50 83,59 76,50" fill="' + main + '"/>'
-      + '<polygon points="41,83 50,93 59,83 50,76" fill="' + main + '"/>'
-      + '<polygon points="50,27 73,50 50,73 27,50" fill="' + deep + '" stroke="' + main + '" stroke-width="2"/>'
-      + '<text x="50" y="' + (50 + fs * 0.36) + '" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="' + fs + '" fill="#ffffff">' + lvl + '</text>'
+    var ti = Math.min(Math.max(lvl, 1), 10) - 1, t = BADGE_TIERS[ti], hi = t[0], main = t[1], deep = t[2];
+    var id = "lb" + (++badgeSeq), fs = lvl >= 100 ? 26 : lvl >= 10 ? 33 : 40;
+    function dia(c, r){ return (60) + "," + (c - r) + " " + (60 + r) + "," + c + " 60," + (c + r) + " " + (60 - r) + "," + c; }
+    return '<svg viewBox="0 0 120 120" aria-hidden="true">'
+      + '<defs>'
+      + '<linearGradient id="' + id + 'a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".18" stop-color="' + hi + '"/><stop offset=".5" stop-color="' + main + '"/><stop offset=".82" stop-color="' + deep + '"/><stop offset="1" stop-color="' + main + '"/></linearGradient>'
+      + '<linearGradient id="' + id + 'b" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="' + hi + '"/><stop offset=".5" stop-color="' + deep + '"/><stop offset="1" stop-color="' + main + '"/></linearGradient>'
+      + '<radialGradient id="' + id + 'c" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="' + main + '" stop-opacity=".55"/><stop offset=".45" stop-color="' + deep + '"/><stop offset="1" stop-color="#06080d"/></radialGradient>'
+      + '<linearGradient id="' + id + 'd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="' + hi + '"/></linearGradient>'
+      + '<pattern id="' + id + 'p" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="none"/><path d="M0 0V4" stroke="#fff" stroke-width=".5" opacity=".05"/></pattern>'
+      + '<filter id="' + id + 'g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>'
+      + '</defs>'
+      + '<polygon points="' + dia(60, 52) + '" fill="' + main + '" opacity=".55" filter="url(#' + id + 'g)"/>'
+      + '<polygon points="' + dia(60, 55) + '" fill="url(#' + id + 'a)"/>'
+      + '<polygon points="' + dia(60, 47) + '" fill="url(#' + id + 'b)"/>'
+      + '<polygon points="60,5 115,60 60,60" fill="#fff" opacity=".12"/>'
+      + '<polygon points="' + dia(60, 42) + '" fill="url(#' + id + 'c)" stroke="' + deep + '" stroke-width="2"/>'
+      + '<polygon points="' + dia(60, 42) + '" fill="url(#' + id + 'p)"/>'
+      + '<polygon points="' + dia(60, 39) + '" fill="none" stroke="' + hi + '" stroke-width="1.2" stroke-opacity=".75"/>'
+      + '<g transform="translate(49.2 25) scale(.9)" fill="' + hi + '">' + BADGE_GLYPHS[ti] + '</g>'
+      + '<text x="60" y="' + (68 + fs * 0.33) + '" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="' + fs + '" fill="url(#' + id + 'd)" stroke="#000" stroke-opacity=".35" stroke-width=".8">' + lvl + '</text>'
+      + '<path d="M53 88l7 5 7-5M55 92l5 3.5 5-3.5" fill="none" stroke="' + hi + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
       + "</svg>";
   }
   function xpLevelFor(xp){
@@ -7483,6 +7601,10 @@
       }
       paint();
     }
+  })();
+  (function(){
+    var va = document.getElementById("logsViewAllBtn");
+    if (va) va.addEventListener("click", function(){ showLogsPanel("all"); });
   })();
   /* The top-right level pill is tappable too: it opens Logs
      straight on the Fitness Journey. */
@@ -7694,7 +7816,10 @@
       cell.className = "lvl-badge" + (bl < curLvl ? " earned" : bl === curLvl ? (started ? " current" : " pending") : "");
       var bic = document.createElement("span"); bic.className = "lb-ic"; bic.innerHTML = levelBadgeSVG(bl);
       var bnm = document.createElement("span"); bnm.className = "lb-name";
-      bnm.textContent = "Lvl " + bl + " · " + levelNameFor(bl) + (bl > curLvl ? " · " + LEVEL_STEPS[bl - 1].toLocaleString() + " XP" : "");
+      var bt = document.createElement("b"); bt.textContent = "Lvl " + bl;
+      var bn2 = document.createElement("span"); bn2.className = "lb-nm"; bn2.textContent = levelNameFor(bl);
+      var bx = document.createElement("span"); bx.className = "lb-xp"; bx.textContent = LEVEL_STEPS[bl - 1].toLocaleString() + " XP";
+      bnm.appendChild(bt); bnm.appendChild(bn2); bnm.appendChild(bx);
       cell.appendChild(bic); cell.appendChild(bnm);
       lbGrid.appendChild(cell);
     }
@@ -7792,6 +7917,14 @@
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", "Line of completion percentage across the last " + data.length + " sessions, ending at " + (data[data.length - 1].pct || 0) + " percent");
+    var gid = "spk" + Math.random().toString(36).slice(2, 7);
+    var defs = document.createElementNS(SVGNS, "defs");
+    defs.innerHTML = '<linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + accent + '" stop-opacity=".32"/><stop offset="1" stop-color="' + accent + '" stop-opacity="0"/></linearGradient>';
+    svg.appendChild(defs);
+    var area = document.createElementNS(SVGNS, "path");
+    area.setAttribute("d", pts.map(function(pt, i){ return (i ? "L" : "M") + pt[0].toFixed(1) + " " + pt[1].toFixed(1); }).join(" ") + " L" + pts[pts.length - 1][0].toFixed(1) + " " + H + " L" + pts[0][0].toFixed(1) + " " + H + " Z");
+    area.setAttribute("fill", "url(#" + gid + ")");
+    svg.appendChild(area);
     var path = document.createElementNS(SVGNS, "path");
     path.setAttribute("d", pts.map(function(pt, i){ return (i ? "L" : "M") + pt[0].toFixed(1) + " " + pt[1].toFixed(1); }).join(" "));
     path.setAttribute("fill", "none");
@@ -7870,6 +8003,13 @@
     var dm = document.createElement("span"); dm.className = "d-mon"; dm.textContent = sd ? sd.mon : "";
     dateDiv.appendChild(dn); dateDiv.appendChild(dm);
     row.appendChild(dateDiv);
+    if (compact){
+      var ric = document.createElement("span");
+      ric.className = "log-ic";
+      ric.setAttribute("aria-hidden", "true");
+      ric.innerHTML = TN_ICONS[r.day === "yoga" ? "yoga" : "dumbbell"];
+      row.appendChild(ric);
+    }
     var main = document.createElement("div");
     main.className = "log-main";
     var title = document.createElement("div");
@@ -7902,6 +8042,11 @@
     var pl = document.createElement("span"); pl.className = "p-lab"; pl.textContent = (r.done || 0) + " of " + (r.total || 0) + " sets";
     pctDiv.appendChild(pn); pctDiv.appendChild(pl);
     row.appendChild(pctDiv);
+    if (compact){
+      var rch = document.createElement("span");
+      rch.className = "log-chev"; rch.setAttribute("aria-hidden", "true"); rch.textContent = "›";
+      row.appendChild(rch);
+    }
     btn.appendChild(row);
     btn.addEventListener("click", function(){ openLogSession(r); });
     return btn;
@@ -8023,7 +8168,7 @@
     buildSparkline(records);
     document.getElementById("logsPillSessions").textContent = records.length + (records.length === 1 ? " session" : " sessions");
     document.getElementById("logsPillSets").textContent = totalSetsDone + (totalSetsDone === 1 ? " set" : " sets");
-    document.getElementById("logsPillStage").textContent = "Stage " + stagesReached + " of 5";
+    document.getElementById("logsPillStage").textContent = "Stage " + stagesReached;
     var lastPct = document.getElementById("logsLastPct");
     if (records.length){
       lastPct.hidden = false;
