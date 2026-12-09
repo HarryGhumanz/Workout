@@ -1465,6 +1465,18 @@
   .b-sub{ font-size:.72rem; color:var(--ink-faint); }
   .award-title{ margin:0 0 8px; text-align:center; font-family:"Barlow Condensed", sans-serif; font-size:1.5rem; text-transform:uppercase; letter-spacing:.04em; color:var(--ink); }
   .award-line{ margin:6px 0; text-align:center; font-weight:700; color:var(--accent); }
+  /* Level badges: an Apex-style diamond emblem per level, the
+     tier colour escalating as the levels climb. */
+  .xp-top{ align-items:center; }
+  .xp-badge{ flex:none; width:46px; height:46px; }
+  .xp-badge svg{ width:100%; height:100%; display:block; }
+  .lvl-badges{ display:grid; grid-template-columns:repeat(5, 1fr); gap:12px 6px; margin-bottom:18px; }
+  .lvl-badge{ display:flex; flex-direction:column; align-items:center; gap:4px; opacity:.45; filter:grayscale(.85); }
+  .lvl-badge.earned, .lvl-badge.current{ opacity:1; filter:none; }
+  .lvl-badge .lb-ic{ width:52px; height:52px; }
+  .lvl-badge .lb-ic svg{ width:100%; height:100%; display:block; }
+  .lvl-badge.current .lb-ic{ filter:drop-shadow(0 0 7px var(--accent)); }
+  .lvl-badge .lb-name{ font-size:.66rem; font-weight:700; color:var(--ink-soft); text-align:center; line-height:1.15; }
   .sc-sheet.cal{ max-height:calc(100vh - 32px); overflow-y:auto; }
   .sc-bars{ margin:0 0 14px; display:flex; flex-direction:column; gap:12px; }
   .sc-bar-row{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px; }
@@ -1780,7 +1792,7 @@
     </div>
     <div class="home-panel home-go">
     <div class="home-xp" id="homeXp" aria-live="polite">
-      <div class="xp-top"><span class="xp-lvl" id="homeXpLvl">Lvl 1</span><span class="xp-pts" id="homeXpPts">0 XP</span><span class="xp-next" id="homeXpNext"></span></div>
+      <div class="xp-top"><span class="xp-badge" id="homeXpBadge" aria-hidden="true"></span><span class="xp-lvl" id="homeXpLvl">Lvl 1</span><span class="xp-pts" id="homeXpPts">0 XP</span><span class="xp-next" id="homeXpNext"></span></div>
       <div class="xp-bar" id="homeXpBar" aria-hidden="true"></div>
       <p class="xp-next-award" id="homeNextAward"></p>
     </div>
@@ -5911,6 +5923,8 @@
         for (var grp in (r.muscles || {})){ var v = r.muscles[grp] || 0; per[grp] = (per[grp] || 0) + v; xp += v; }
       });
       var li = xpLevelFor(xp);
+      var xb = document.getElementById("homeXpBadge");
+      if (xb) xb.innerHTML = levelBadgeSVG(li.lvl);
       document.getElementById("homeXpLvl").textContent = "Lvl " + li.lvl + " · " + li.name;
       document.getElementById("homeXpPts").textContent = xp + " XP";
       document.getElementById("homeXpNext").textContent = (li.next - xp) + " XP to Lvl " + (li.lvl + 1);
@@ -7273,6 +7287,31 @@
   var LEVEL_STEPS = [0, 300, 750, 1500, 2500, 4000, 6000, 8500, 11500, 15000];
   var LEVEL_NAMES = ["Starter", "Warming Up", "In Motion", "Building", "Strong", "Committed", "Relentless", "Iron", "Elite", "Royalty"];
   function levelNameFor(lvl){ return LEVEL_NAMES[Math.min(Math.max(lvl, 1), 10) - 1]; }
+  /* Level badge emblems, Apex-style: a layered diamond medallion
+     with the level number in the middle, the tier colour pair
+     escalating as the levels climb — slate, teal, blue, purple,
+     violet, green, green-gold, silver-black, gold, and the
+     gold-and-red prestige tier from Lvl 10 on. */
+  var BADGE_TIERS = [
+    ["#8b9bb4", "#46536b"], ["#3ec6b8", "#155e57"], ["#53a8e8", "#1e4066"],
+    ["#a78bfa", "#3f2a6e"], ["#c05fd8", "#4d1e66"], ["#43b06d", "#14402a"],
+    ["#6fce62", "#7a5c14"], ["#cfd6e4", "#22252d"], ["#eec44a", "#5c3d08"],
+    ["#f5c04e", "#8c1d18"]
+  ];
+  function levelBadgeSVG(lvl){
+    var t = BADGE_TIERS[Math.min(Math.max(lvl, 1), 10) - 1], main = t[0], deep = t[1];
+    var fs = lvl >= 100 ? 23 : lvl >= 10 ? 29 : 33;
+    return '<svg viewBox="0 0 100 100" aria-hidden="true">'
+      + '<polygon points="50,3 97,50 50,97 3,50" fill="' + deep + '" stroke="' + main + '" stroke-width="3"/>'
+      + '<polygon points="50,13 87,50 50,87 13,50" fill="none" stroke="' + main + '" stroke-width="1.6" opacity=".6"/>'
+      + '<polygon points="41,17 50,7 59,17 50,24" fill="' + main + '"/>'
+      + '<polygon points="17,41 7,50 17,59 24,50" fill="' + main + '"/>'
+      + '<polygon points="83,41 93,50 83,59 76,50" fill="' + main + '"/>'
+      + '<polygon points="41,83 50,93 59,83 50,76" fill="' + main + '"/>'
+      + '<polygon points="50,27 73,50 50,73 27,50" fill="' + deep + '" stroke="' + main + '" stroke-width="2"/>'
+      + '<text x="50" y="' + (50 + fs * 0.36) + '" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="' + fs + '" fill="#ffffff">' + lvl + '</text>'
+      + "</svg>";
+  }
   function xpLevelFor(xp){
     var lvl = 1, i;
     for (i = 0; i < LEVEL_STEPS.length; i++) if (xp >= LEVEL_STEPS[i]) lvl = i + 1;
@@ -7621,6 +7660,24 @@
     }
     var sub = document.getElementById("journeySub");
     sub.textContent = "Stages unlock on their own as the weeks of training add up.";
+    /* Level badges first: the ten milestone emblems, earned ones
+       in their tier colours, the current one lit, the rest greyed
+       until the XP reaches them. */
+    var curLvl = xpLevelFor(xpOf(records)).lvl;
+    var lbHead = document.createElement("h4"); lbHead.className = "badge-head";
+    lbHead.textContent = "Level badges";
+    box.appendChild(lbHead);
+    var lbGrid = document.createElement("div"); lbGrid.className = "lvl-badges";
+    for (var bl = 1; bl <= 10; bl++){
+      var cell = document.createElement("div");
+      cell.className = "lvl-badge" + (bl < curLvl ? " earned" : bl === curLvl ? " current" : "");
+      var bic = document.createElement("span"); bic.className = "lb-ic"; bic.innerHTML = levelBadgeSVG(bl);
+      var bnm = document.createElement("span"); bnm.className = "lb-name";
+      bnm.textContent = "Lvl " + bl + " · " + levelNameFor(bl);
+      cell.appendChild(bic); cell.appendChild(bnm);
+      lbGrid.appendChild(cell);
+    }
+    box.appendChild(lbGrid);
     /* The Badges shelf: every award, earned ones in colour with
        the date, the rest greyed with their target showing. */
     var badges = computeBadges(records);
