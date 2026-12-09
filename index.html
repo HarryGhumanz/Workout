@@ -5910,7 +5910,7 @@
       myLogs.forEach(function(r){
         for (var grp in (r.muscles || {})){ var v = r.muscles[grp] || 0; per[grp] = (per[grp] || 0) + v; xp += v; }
       });
-      var li = levelFor(xp);
+      var li = xpLevelFor(xp);
       document.getElementById("homeXpLvl").textContent = "Lvl " + li.lvl + " · " + li.name;
       document.getElementById("homeXpPts").textContent = xp + " XP";
       document.getElementById("homeXpNext").textContent = (li.next - xp) + " XP to Lvl " + (li.lvl + 1);
@@ -5943,7 +5943,7 @@
       if (document.querySelector(".sc-overlay")) return;
       var key = "ghumanz-awards-seen-" + (profile.gender || "male");
       var earned = computeBadges(myLogs).filter(function(b){ return b.earned; });
-      var xpT = xpOf(myLogs), lvlT = levelFor(xpT).lvl;
+      var xpT = xpOf(myLogs), lvlT = xpLevelFor(xpT).lvl;
       var seen = null;
       try { seen = JSON.parse(localStorage.getItem(key) || "null"); } catch (e){}
       function save(){ try { localStorage.setItem(key, JSON.stringify({ badges: earned.map(function(b){ return b.id; }), lvl: lvlT })); } catch (e){} }
@@ -7273,7 +7273,7 @@
   var LEVEL_STEPS = [0, 300, 750, 1500, 2500, 4000, 6000, 8500, 11500, 15000];
   var LEVEL_NAMES = ["Starter", "Warming Up", "In Motion", "Building", "Strong", "Committed", "Relentless", "Iron", "Elite", "Royalty"];
   function levelNameFor(lvl){ return LEVEL_NAMES[Math.min(Math.max(lvl, 1), 10) - 1]; }
-  function levelFor(xp){
+  function xpLevelFor(xp){
     var lvl = 1, i;
     for (i = 0; i < LEVEL_STEPS.length; i++) if (xp >= LEVEL_STEPS[i]) lvl = i + 1;
     if (xp >= LEVEL_STEPS[9]) lvl = 10 + Math.floor((xp - LEVEL_STEPS[9]) / 4000);
@@ -7354,7 +7354,7 @@
       var ratio = b.target > 1 ? b.cur / b.target : 0;
       if (!best || ratio > best.ratio) best = { kind: "badge", ratio: ratio, badge: b };
     });
-    var xp = xpOf(records), li = levelFor(xp), lratio = li.span ? li.into / li.span : 0;
+    var xp = xpOf(records), li = xpLevelFor(xp), lratio = li.span ? li.into / li.span : 0;
     if (!best || lratio > best.ratio) return { kind: "level", ratio: lratio, lvl: li, xp: xp };
     return best;
   }
