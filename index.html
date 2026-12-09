@@ -8139,6 +8139,10 @@
           if (!sum.first || d < parseKey(sum.first)) sum.first = r.date;
           if (!sum.last || d > parseKey(sum.last)) sum.last = r.date;
         });
+        /* Forget which awards were celebrated: the first Home paint
+           after the reload then marks the restored history's awards
+           as seen silently, instead of a burst of "New badge" lines. */
+        try { localStorage.removeItem("ghumanz-awards-seen-male"); localStorage.removeItem("ghumanz-awards-seen-female"); } catch (e) {}
         try { localStorage.setItem(RESTORE_HOME_KEY, JSON.stringify(sum)); } catch (e) { /* storage unavailable: boot routing and the empty-step guard still apply */ }
         setBackupStatus("Backup restored — reloading to your Home page with your logs back in place…");
         setTimeout(function(){ location.reload(); }, 700);
