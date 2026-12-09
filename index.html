@@ -1464,6 +1464,12 @@
   .b-tx{ display:flex; flex-direction:column; min-width:0; }
   .b-name{ font-weight:700; font-size:.86rem; color:var(--ink); line-height:1.15; }
   .b-sub{ font-size:.72rem; color:var(--ink-faint); }
+  .badge-sub{ margin:14px 0 8px; font-size:.75rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); }
+  .b-track{ display:block; height:4px; margin-top:5px; border-radius:2px; background:var(--line); overflow:hidden; }
+  .b-fill{ display:block; height:100%; background:var(--accent); border-radius:2px; }
+  .badge-all{ display:block; margin:12px auto 0; padding:8px 14px; background:none; border:0; color:var(--accent); font-weight:700; font-size:.88rem; cursor:pointer; }
+  .badge-all + .badge-grid{ margin-top:8px; }
+  .badge-grid[hidden]{ display:none; }
   .award-title{ margin:0 0 8px; text-align:center; font-family:"Barlow Condensed", sans-serif; font-size:1.5rem; text-transform:uppercase; letter-spacing:.04em; color:var(--ink); }
   .award-line{ margin:6px 0; text-align:center; font-weight:700; color:var(--accent); }
   /* Level badges: an Apex-style diamond emblem per level, the
@@ -7394,7 +7400,7 @@
       TIER.forEach(function(t){ add("per-" + g + "-" + t[0], g + " " + t[1], per[g] || 0, t[0], t[0] + " " + g + " sets", dated.per[g] && dated.per[g][t[0]]); });
     });
     add("perfect", "Perfect Week", maxWeekSessions, 4, "4 sessions in a week", dated.perfect);
-    add("allrounder", "All Rounder", maxWeekGroups, 6, "All six muscles in a week", dated.allrounder);
+    add("allrounder", "All Rounder", maxWeekGroups, 6, "6 muscle groups in a week", dated.allrounder);
     add("yoga", "Explorer", yoga ? 1 : 0, 1, "First Yoga session", yoga);
     add("cardio", "Engine", cardio ? 1 : 0, 1, "First Cardio session", cardio);
     add("custom", "My Own", custom ? 1 : 0, 1, "First custom session", custom);
@@ -7701,20 +7707,59 @@
     var head = document.createElement("h4"); head.className = "badge-head";
     head.textContent = "Badges · " + earnedN + " of " + badges.length + " earned";
     shelf.appendChild(head);
-    var grid = document.createElement("div"); grid.className = "badge-grid";
-    badges.forEach(function(b){
+    /* Earned badges first, in colour; then only the next goal in
+       each series (closest first, up to 8) with a progress bar;
+       the full list of 40 waits behind "See all". */
+    function chipFor(b, withBar){
       var chip = document.createElement("div"); chip.className = "badge-chip" + (b.earned ? " earned" : "");
       var ic = document.createElement("span"); ic.className = "b-ic"; ic.setAttribute("aria-hidden", "true"); ic.textContent = b.earned ? "✓" : "·";
       var tx = document.createElement("span"); tx.className = "b-tx";
       var nm = document.createElement("span"); nm.className = "b-name"; nm.textContent = b.name;
       var sb = document.createElement("span"); sb.className = "b-sub";
       if (b.earned && b.date){ var dp = parseKey(b.date); sb.textContent = dp ? dp.toLocaleDateString(undefined, { month: "short", day: "numeric" }) : ""; }
+      else if (withBar && b.target > 1) sb.textContent = b.cur.toLocaleString() + " of " + b.targetText;
       else sb.textContent = b.targetText;
       tx.appendChild(nm); tx.appendChild(sb);
+      if (withBar && !b.earned && b.target > 1){
+        var tr = document.createElement("span"); tr.className = "b-track";
+        var fl = document.createElement("span"); fl.className = "b-fill"; fl.style.width = Math.round(b.cur / b.target * 100) + "%";
+        tr.appendChild(fl); tx.appendChild(tr);
+      }
       chip.appendChild(ic); chip.appendChild(tx);
-      grid.appendChild(chip);
+      return chip;
+    }
+    function subHead(t){ var h = document.createElement("p"); h.className = "badge-sub"; h.textContent = t; return h; }
+    var earnedList = badges.filter(function(b){ return b.earned; });
+    if (earnedList.length){
+      var eg = document.createElement("div"); eg.className = "badge-grid";
+      earnedList.forEach(function(b){ eg.appendChild(chipFor(b, false)); });
+      shelf.appendChild(eg);
+    }
+    var seriesSeen = {}, nextList = [];
+    badges.forEach(function(b){
+      if (b.earned) return;
+      var sk = b.id.replace(/\d+$/, "");
+      if (seriesSeen[sk]) return;
+      seriesSeen[sk] = true; nextList.push(b);
     });
-    shelf.appendChild(grid);
+    nextList.sort(function(a, b){ return (b.cur / b.target) - (a.cur / a.target); });
+    nextList = nextList.slice(0, 8);
+    if (nextList.length){
+      shelf.appendChild(subHead("Next up"));
+      var ng = document.createElement("div"); ng.className = "badge-grid";
+      nextList.forEach(function(b){ ng.appendChild(chipFor(b, true)); });
+      shelf.appendChild(ng);
+    }
+    var allBtn = document.createElement("button"); allBtn.type = "button"; allBtn.className = "badge-all";
+    allBtn.textContent = "See all " + badges.length + " badges";
+    var allGrid = document.createElement("div"); allGrid.className = "badge-grid"; allGrid.hidden = true;
+    badges.forEach(function(b){ allGrid.appendChild(chipFor(b, false)); });
+    allBtn.addEventListener("click", function(){
+      allGrid.hidden = !allGrid.hidden;
+      allBtn.textContent = allGrid.hidden ? "See all " + badges.length + " badges" : "Hide full list";
+    });
+    shelf.appendChild(allBtn);
+    shelf.appendChild(allGrid);
     box.appendChild(shelf);
     return reachedCount;
   }
