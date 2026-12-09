@@ -623,9 +623,10 @@
   .home-week{ margin-top:12px; }
   .hw-top{ display:flex; justify-content:space-between; font-size:.8rem; font-weight:700; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em; }
   .hw-top span:last-child{ color:var(--ink); text-transform:none; letter-spacing:0; }
-  /* XP level bar: every logged set is 1 XP, 100 XP a level.
-     The bar fills toward the next level in muscle-coloured
-     segments (each muscle's share of the XP, ring colours). */
+  /* XP level bar: every logged set is 1 XP; levels sit on named
+     milestones, each gap wider than the last. The bar fills toward
+     the next level in muscle-coloured segments (each muscle's
+     share of the XP, ring colours). */
   .home-xp{ margin-top:16px; }
   .xp-top{ display:flex; align-items:baseline; gap:8px; }
   .xp-lvl{ font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.6rem; line-height:1; color:var(--ink); }
@@ -1451,6 +1452,19 @@
   .sc-day.today{ outline:2px solid var(--accent); outline-offset:-2px; }
   .sc-day.on.today{ outline-color:#fff; }
   .sc-foot{ margin:14px 0 0; text-align:center; color:var(--ink-soft); font-size:.9rem; }
+  .xp-next-award{ margin:8px 2px 0; font-size:.8rem; font-weight:600; color:var(--ink-soft); }
+  .badge-shelf{ margin-top:18px; }
+  .badge-head{ margin:0 0 10px; font-family:"Barlow Condensed", sans-serif; font-size:1.15rem; letter-spacing:.03em; text-transform:uppercase; color:var(--ink); }
+  .badge-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .badge-chip{ display:flex; align-items:center; gap:9px; padding:9px 10px; border:1px solid var(--line); border-radius:12px; background:var(--surface-2); opacity:.55; }
+  .badge-chip.earned{ opacity:1; border-color:var(--accent); background:var(--accent-soft); }
+  .b-ic{ flex:none; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid var(--line); color:var(--ink-faint); font-weight:800; font-size:.85rem; }
+  .badge-chip.earned .b-ic{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  .b-tx{ display:flex; flex-direction:column; min-width:0; }
+  .b-name{ font-weight:700; font-size:.86rem; color:var(--ink); line-height:1.15; }
+  .b-sub{ font-size:.72rem; color:var(--ink-faint); }
+  .award-title{ margin:0 0 8px; text-align:center; font-family:"Barlow Condensed", sans-serif; font-size:1.5rem; text-transform:uppercase; letter-spacing:.04em; color:var(--ink); }
+  .award-line{ margin:6px 0; text-align:center; font-weight:700; color:var(--accent); }
   .sc-sheet.cal{ max-height:calc(100vh - 32px); overflow-y:auto; }
   .sc-bars{ margin:0 0 14px; display:flex; flex-direction:column; gap:12px; }
   .sc-bar-row{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px; }
@@ -1768,6 +1782,7 @@
     <div class="home-xp" id="homeXp" aria-live="polite">
       <div class="xp-top"><span class="xp-lvl" id="homeXpLvl">Lvl 1</span><span class="xp-pts" id="homeXpPts">0 XP</span><span class="xp-next" id="homeXpNext"></span></div>
       <div class="xp-bar" id="homeXpBar" aria-hidden="true"></div>
+      <p class="xp-next-award" id="homeNextAward"></p>
     </div>
     <!-- Status on top, actions at the bottom in thumb reach, just
          above the tab bar: the main action, then Last session. -->
@@ -5888,28 +5903,64 @@
     if (hsEl) hsEl.textContent = setsTotal;
     var hkEl = document.getElementById("homeStatStreak");
     if (hkEl) hkEl.textContent = dayStreak(myLogs);
-    /* XP level: 1 XP per logged set, 100 XP per level. */
+    /* XP level: 1 XP per logged set; levels sit on named
+       milestones, each gap wider than the last. */
     (function(){
-      var XP_PER = 100, per = {}, xp = 0;
+      var per = {}, xp = 0;
       myLogs.forEach(function(r){
         for (var grp in (r.muscles || {})){ var v = r.muscles[grp] || 0; per[grp] = (per[grp] || 0) + v; xp += v; }
       });
-      var lvl = Math.floor(xp / XP_PER) + 1, into = xp % XP_PER;
-      document.getElementById("homeXpLvl").textContent = "Lvl " + lvl;
+      var li = levelFor(xp);
+      document.getElementById("homeXpLvl").textContent = "Lvl " + li.lvl + " · " + li.name;
       document.getElementById("homeXpPts").textContent = xp + " XP";
-      document.getElementById("homeXpNext").textContent = (XP_PER - into) + " XP to Lvl " + (lvl + 1);
-      document.getElementById("homeLvl").textContent = "Lvl " + lvl;
+      document.getElementById("homeXpNext").textContent = (li.next - xp) + " XP to Lvl " + (li.lvl + 1);
+      document.getElementById("homeLvl").textContent = "Lvl " + li.lvl;
       var bar = document.getElementById("homeXpBar");
       bar.innerHTML = "";
-      if (!into) return;
-      MUSCLE_GROUPS.forEach(function(grp, gi){
-        if (!per[grp]) return;
-        var seg = document.createElement("span");
-        seg.style.width = "calc(" + (into * per[grp] / xp) + "% + 12px)";
-        seg.style.backgroundColor = RING_COLORS[gi] || "#f0b73f";
-        seg.style.zIndex = String(10 - gi);
-        bar.appendChild(seg);
-      });
+      if (li.into > 0 && xp > 0){
+        MUSCLE_GROUPS.forEach(function(grp, gi){
+          if (!per[grp]) return;
+          var seg = document.createElement("span");
+          seg.style.width = "calc(" + (li.into / li.span * 100 * per[grp] / xp) + "% + 12px)";
+          seg.style.backgroundColor = RING_COLORS[gi] || "#f0b73f";
+          seg.style.zIndex = String(10 - gi);
+          bar.appendChild(seg);
+        });
+      }
+      var na = document.getElementById("homeNextAward");
+      if (na){
+        var nx = nextAward(myLogs);
+        if (!nx) na.textContent = "";
+        else if (nx.kind === "badge") na.textContent = "Next award: " + nx.badge.name + " · " + nx.badge.cur + " of " + nx.badge.target;
+        else na.textContent = "Next level: Lvl " + (nx.lvl.lvl + 1) + " " + levelNameFor(nx.lvl.lvl + 1) + " · " + nx.xp + " of " + nx.lvl.next + " XP";
+      }
+    })();
+    /* Award celebrations: a badge or level earned since the last
+       Home paint is celebrated once, on a small sheet. Awards
+       earned by history from before this feature are marked seen
+       silently the first time, so day one brings no flood. */
+    (function(){
+      if (document.querySelector(".sc-overlay")) return;
+      var key = "ghumanz-awards-seen-" + (profile.gender || "male");
+      var earned = computeBadges(myLogs).filter(function(b){ return b.earned; });
+      var xpT = xpOf(myLogs), lvlT = levelFor(xpT).lvl;
+      var seen = null;
+      try { seen = JSON.parse(localStorage.getItem(key) || "null"); } catch (e){}
+      function save(){ try { localStorage.setItem(key, JSON.stringify({ badges: earned.map(function(b){ return b.id; }), lvl: lvlT })); } catch (e){} }
+      if (!seen || !seen.badges){ save(); return; }
+      var fresh = earned.filter(function(b){ return seen.badges.indexOf(b.id) < 0; });
+      var leveled = lvlT > (seen.lvl || 1);
+      if (!fresh.length && !leveled){ save(); return; }
+      save();
+      var ov = document.createElement("div"); ov.className = "sc-overlay";
+      var lines = "";
+      if (leveled) lines += '<p class="award-line">Level up: Lvl ' + lvlT + " · " + levelNameFor(lvlT) + "</p>";
+      fresh.forEach(function(b){ lines += '<p class="award-line">New badge: ' + b.name + "</p>"; });
+      ov.innerHTML = '<div class="sc-sheet" role="dialog" aria-label="New award"><h3 class="award-title">Well earned</h3>' + lines + '<button type="button" class="primary-btn sc-close">Close</button></div>';
+      document.body.appendChild(ov);
+      function close(){ ov.remove(); }
+      ov.addEventListener("click", function(e){ if (e.target === ov) close(); });
+      ov.querySelector(".sc-close").addEventListener("click", close);
     })();
     /* This week rings: one ring per muscle group, filled by
        this week's logged sets whose exercise's main muscle is
@@ -7212,6 +7263,101 @@
     records.forEach(function(r){ if (r && r.date) set[r.date] = true; });
     return Object.keys(set).length;
   }
+  /* ---------- XP levels and badges ----------
+     XP still earns 1 per banked set, assigned to its muscle
+     group. Levels sit on fixed milestones with names, each gap
+     wider than the last, and badges award the smaller wins in
+     between: the Waze pattern, points flow and ranks move
+     slowly. Badges are a pure function of the person's logs;
+     nothing new is stored except which awards were celebrated. */
+  var LEVEL_STEPS = [0, 300, 750, 1500, 2500, 4000, 6000, 8500, 11500, 15000];
+  var LEVEL_NAMES = ["Starter", "Warming Up", "In Motion", "Building", "Strong", "Committed", "Relentless", "Iron", "Elite", "Royalty"];
+  function levelNameFor(lvl){ return LEVEL_NAMES[Math.min(Math.max(lvl, 1), 10) - 1]; }
+  function levelFor(xp){
+    var lvl = 1, i;
+    for (i = 0; i < LEVEL_STEPS.length; i++) if (xp >= LEVEL_STEPS[i]) lvl = i + 1;
+    if (xp >= LEVEL_STEPS[9]) lvl = 10 + Math.floor((xp - LEVEL_STEPS[9]) / 4000);
+    var base, next;
+    if (lvl <= 10){ base = LEVEL_STEPS[lvl - 1]; next = lvl < 10 ? LEVEL_STEPS[lvl] : LEVEL_STEPS[9] + 4000; }
+    else { base = LEVEL_STEPS[9] + (lvl - 10) * 4000; next = base + 4000; }
+    return { lvl: lvl, name: levelNameFor(lvl), base: base, next: next, into: xp - base, span: next - base };
+  }
+  function xpOf(records){
+    var xp = 0;
+    records.forEach(function(r){ for (var g in (r.muscles || {})) xp += r.muscles[g] || 0; });
+    return xp;
+  }
+  function computeBadges(records){
+    var SES = [[1, "First Session"], [10, "Getting Going"], [25, "Regular"], [50, "Half Century"], [100, "Century"], [200, "Double Century"]];
+    var SET = [[100, "First 100"], [500, "500 Club"], [1000, "1,000 Club"], [2500, "2,500 Club"], [5000, "5,000 Club"], [10000, "10,000 Club"]];
+    var DAY = [[4, "First Week"], [10, "10 Days"], [25, "25 Days"], [50, "50 Days"], [100, "100 Days"]];
+    var TIER = [[100, "Focused"], [250, "Specialist"], [500, "Master"]];
+    var recs = records.slice().sort(function(a, b){ return String(a.date) < String(b.date) ? -1 : String(a.date) > String(b.date) ? 1 : 0; });
+    var sessions = 0, sets = 0, days = {}, per = {}, weekMap = {};
+    var yoga = null, cardio = null, custom = null;
+    var dated = { sessions: {}, sets: {}, days: {}, per: {}, perfect: null, allrounder: null };
+    function checkSeries(store, series, cur, date){
+      series.forEach(function(t){ if (cur >= t[0] && !store[t[0]]) store[t[0]] = date; });
+    }
+    recs.forEach(function(r){
+      sessions++; sets += r.done || 0;
+      var isNewDay = !days[r.date]; days[r.date] = true;
+      for (var g in (r.muscles || {})) per[g] = (per[g] || 0) + (r.muscles[g] || 0);
+      var pd = parseKey(r.date);
+      if (pd){
+        var wk = dateKeyOf(weekStartDate(pd));
+        var w = weekMap[wk] || (weekMap[wk] = { n: 0, m: {} });
+        w.n++;
+        for (var g2 in (r.muscles || {})) w.m[g2] = (w.m[g2] || 0) + (r.muscles[g2] || 0);
+        if (!dated.perfect && w.n >= 4) dated.perfect = r.date;
+        if (!dated.allrounder && MUSCLE_GROUPS.every(function(g3){ return (w.m[g3] || 0) > 0; })) dated.allrounder = r.date;
+      }
+      if (r.day === "yoga" && !yoga) yoga = r.date;
+      if (r.day === "cardio" && !cardio) cardio = r.date;
+      if (r.plan === "custom" && !custom) custom = r.date;
+      checkSeries(dated.sessions, SES, sessions, r.date);
+      checkSeries(dated.sets, SET, sets, r.date);
+      if (isNewDay) checkSeries(dated.days, DAY, Object.keys(days).length, r.date);
+      MUSCLE_GROUPS.forEach(function(g4){
+        if (!dated.per[g4]) dated.per[g4] = {};
+        checkSeries(dated.per[g4], TIER, per[g4] || 0, r.date);
+      });
+    });
+    var totalDays = Object.keys(days).length, maxWeekSessions = 0, maxWeekGroups = 0;
+    Object.keys(weekMap).forEach(function(k){
+      var w = weekMap[k];
+      if (w.n > maxWeekSessions) maxWeekSessions = w.n;
+      var c = MUSCLE_GROUPS.filter(function(g){ return (w.m[g] || 0) > 0; }).length;
+      if (c > maxWeekGroups) maxWeekGroups = c;
+    });
+    var out = [];
+    function add(id, name, cur, target, targetText, date){
+      out.push({ id: id, name: name, cur: Math.min(cur, target), target: target, targetText: targetText, earned: cur >= target, date: date || null });
+    }
+    SES.forEach(function(t){ add("ses" + t[0], t[1], sessions, t[0], t[0] + (t[0] === 1 ? " session" : " sessions"), dated.sessions[t[0]]); });
+    SET.forEach(function(t){ add("set" + t[0], t[1], sets, t[0], t[0].toLocaleString() + " sets", dated.sets[t[0]]); });
+    DAY.forEach(function(t){ add("day" + t[0], t[1], totalDays, t[0], t[0] + " training days", dated.days[t[0]]); });
+    MUSCLE_GROUPS.forEach(function(g){
+      TIER.forEach(function(t){ add("per-" + g + "-" + t[0], g + " " + t[1], per[g] || 0, t[0], t[0] + " " + g + " sets", dated.per[g] && dated.per[g][t[0]]); });
+    });
+    add("perfect", "Perfect Week", maxWeekSessions, 4, "4 sessions in a week", dated.perfect);
+    add("allrounder", "All Rounder", maxWeekGroups, 6, "All six muscles in a week", dated.allrounder);
+    add("yoga", "Explorer", yoga ? 1 : 0, 1, "First Yoga session", yoga);
+    add("cardio", "Engine", cardio ? 1 : 0, 1, "First Cardio session", cardio);
+    add("custom", "My Own", custom ? 1 : 0, 1, "First custom session", custom);
+    return out;
+  }
+  function nextAward(records){
+    var best = null;
+    computeBadges(records).forEach(function(b){
+      if (b.earned) return;
+      var ratio = b.target > 1 ? b.cur / b.target : 0;
+      if (!best || ratio > best.ratio) best = { kind: "badge", ratio: ratio, badge: b };
+    });
+    var xp = xpOf(records), li = levelFor(xp), lratio = li.span ? li.into / li.span : 0;
+    if (!best || lratio > best.ratio) return { kind: "level", ratio: lratio, lvl: li, xp: xp };
+    return best;
+  }
   /* Home stat tiles are tappable: Sessions and Total sets open
      Logs; Day streak opens a month calendar of training days. */
   (function(){
@@ -7475,6 +7621,29 @@
     }
     var sub = document.getElementById("journeySub");
     sub.textContent = "Stages unlock on their own as the weeks of training add up.";
+    /* The Badges shelf: every award, earned ones in colour with
+       the date, the rest greyed with their target showing. */
+    var badges = computeBadges(records);
+    var shelf = document.createElement("div"); shelf.className = "badge-shelf";
+    var earnedN = badges.filter(function(b){ return b.earned; }).length;
+    var head = document.createElement("h4"); head.className = "badge-head";
+    head.textContent = "Badges · " + earnedN + " of " + badges.length + " earned";
+    shelf.appendChild(head);
+    var grid = document.createElement("div"); grid.className = "badge-grid";
+    badges.forEach(function(b){
+      var chip = document.createElement("div"); chip.className = "badge-chip" + (b.earned ? " earned" : "");
+      var ic = document.createElement("span"); ic.className = "b-ic"; ic.setAttribute("aria-hidden", "true"); ic.textContent = b.earned ? "✓" : "·";
+      var tx = document.createElement("span"); tx.className = "b-tx";
+      var nm = document.createElement("span"); nm.className = "b-name"; nm.textContent = b.name;
+      var sb = document.createElement("span"); sb.className = "b-sub";
+      if (b.earned && b.date){ var dp = parseKey(b.date); sb.textContent = dp ? dp.toLocaleDateString(undefined, { month: "short", day: "numeric" }) : ""; }
+      else sb.textContent = b.targetText;
+      tx.appendChild(nm); tx.appendChild(sb);
+      chip.appendChild(ic); chip.appendChild(tx);
+      grid.appendChild(chip);
+    });
+    shelf.appendChild(grid);
+    box.appendChild(shelf);
     return reachedCount;
   }
   var SVGNS = "http://www.w3.org/2000/svg";
