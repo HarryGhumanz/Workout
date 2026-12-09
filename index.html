@@ -5922,9 +5922,12 @@
     /* XP level: 1 XP per logged set; levels sit on named
        milestones, each gap wider than the last. */
     (function(){
-      var per = {}, xp = 0;
+      /* XP is every logged set (r.done), so a set with no muscle
+         breakdown (an older record, an unmapped move) still
+         counts; the bar's colours split by the mapped share. */
+      var per = {}, mxp = 0, xp = xpOf(myLogs);
       myLogs.forEach(function(r){
-        for (var grp in (r.muscles || {})){ var v = r.muscles[grp] || 0; per[grp] = (per[grp] || 0) + v; xp += v; }
+        for (var grp in (r.muscles || {})){ var v = r.muscles[grp] || 0; per[grp] = (per[grp] || 0) + v; mxp += v; }
       });
       var li = xpLevelFor(xp);
       var xb = document.getElementById("homeXpBadge");
@@ -5938,11 +5941,11 @@
       pill.setAttribute("aria-label", "Level " + li.lvl + " · " + li.name);
       var bar = document.getElementById("homeXpBar");
       bar.innerHTML = "";
-      if (li.into > 0 && xp > 0){
+      if (li.into > 0 && mxp > 0){
         MUSCLE_GROUPS.forEach(function(grp, gi){
           if (!per[grp]) return;
           var seg = document.createElement("span");
-          seg.style.width = "calc(" + (li.into / li.span * 100 * per[grp] / xp) + "% + 12px)";
+          seg.style.width = "calc(" + (li.into / li.span * 100 * per[grp] / mxp) + "% + 12px)";
           seg.style.backgroundColor = RING_COLORS[gi] || "#f0b73f";
           seg.style.zIndex = String(10 - gi);
           bar.appendChild(seg);
@@ -7330,7 +7333,11 @@
   }
   function xpOf(records){
     var xp = 0;
-    records.forEach(function(r){ for (var g in (r.muscles || {})) xp += r.muscles[g] || 0; });
+    records.forEach(function(r){
+      var m = 0;
+      for (var g in (r.muscles || {})) m += r.muscles[g] || 0;
+      xp += Math.max(r.done || 0, m);
+    });
     return xp;
   }
   function computeBadges(records){
