@@ -1522,7 +1522,7 @@
   .home-last{ color:var(--accent); font-weight:700; }
   /* Home fits one screen: tighter panels, smaller rings. */
   body.mode-home .home-panel .rings-svg{ width:124px; height:124px; }
-  body.mode-home .home-rings.home-panel{ padding-top:10px; padding-bottom:10px; margin-top:10px; }
+  body.mode-home .home-rings.home-panel{ padding:10px 10px 10px 8px; margin-top:10px; }
   body.mode-home .home-go{ padding-top:10px; padding-bottom:6px; margin-top:10px; }
   body.mode-home .xp-badge{ width:38px; height:38px; }
   body.mode-home .xp-bar{ height:16px; margin-top:6px; padding:3px; }
@@ -1540,6 +1540,24 @@
   }
   @media (max-height: 700px){ body.mode-home .home-panel .rings-svg{ width:92px; height:92px; } body.mode-home .xp-next-award{ display:none; } body.mode-home .home-avatar{ width:38px; height:38px; font-size:1.25rem; } body.mode-home .home-head .home-name{ font-size:1.35rem; } body.mode-home .home-greet{ margin:0; } body.mode-home .home-plan-card{ margin-top:6px; } body.mode-home .home-lvl{ width:34px; height:34px; } body.mode-home{ padding-bottom:calc(var(--tabbar-h) - 10px + env(safe-area-inset-bottom)) !important; } }
   @media (max-height: 680px){ body.mode-home .home-plan-card .home-rec{ font-size:.88rem; } body.mode-home .hpc-body{ padding:8px 10px; } }
+  /* Body figure beside the rings. */
+  .body-fig-box{ flex:none; display:flex; align-items:center; justify-content:center; }
+  .body-fig{ position:relative; display:block; height:130px; aspect-ratio:232 / 320; filter:drop-shadow(0 4px 10px rgba(0,0,0,.45)); }
+  .body-fig img, .body-fig .bf-layer{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .body-fig .bf-glow{ position:absolute; inset:0; filter:blur(4px) saturate(1.6) brightness(1.25); }
+  .body-fig .bf-glow .bf-layer{ transform:scale(1.04); }
+  .body-fig .bf-solid{ filter:saturate(1.35) brightness(1.08); }
+  .body-fig .bf-layer{ -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
+  .home-panel .rings-wrap .mlegend{ flex:0 1 140px; max-width:140px; }
+  .home-panel .rings-wrap .mlegend-name{ font-size:.76rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .home-panel .rings-wrap .mlegend-count{ font-size:.7rem; }
+  .home-panel .rings-wrap .mlegend-row{ gap:5px; }
+  .home-panel .rings-wrap .mlegend-dot{ width:8px; height:8px; }
+  .home-panel .rings-wrap{ gap:clamp(6px, 3vw, 22px); justify-content:center; }
+  body.mode-home .home-panel .rings-svg{ width:86px; height:86px; }
+  @media (max-height: 800px){ .body-fig{ height:120px; } body.mode-home .home-panel .rings-svg{ width:82px; height:82px; } }
+  @media (max-height: 700px){ .body-fig{ height:104px; } body.mode-home .home-panel .rings-svg{ width:78px; height:78px; } }
+  @media (max-width: 360px){ .body-fig{ height:96px; } .home-panel .rings-wrap{ gap:6px; } }
   /* Logs Overview */
   .lg-card{ padding:12px 12px 12px; border-radius:16px; border:1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--tile)), var(--tile) 55%); }
   .lg-card .logs-sec-head{ margin-top:0; }
@@ -2333,6 +2351,29 @@
      when the week's count passes that muscle's target — the
      overtraining flag. The legend dots wear the same colours, so
      legend and rings always match. */
+  /* Front-view body figure for Home: each muscle area starts
+     grey and fills in its ring colour as the week's sets for that
+     group add up (light at first, full colour at the target).
+     Back shows on the traps and the lats at the sides. Left-side
+     shapes are drawn once and mirrored for the right side. */
+  /* Home body figure: a muscle anatomy picture split into layers
+     (dark body, one alpha mask per muscle group, light outline on
+     top). Each group's mask is painted in its ring colour, more
+     solid as the week's sets near the target; grey until then. */
+  var BODY_LAYERS = ["Chest", "Shoulders", "Arms", "Legs", "Core"];
+  function bodyFigureHTML(fill, female){
+    var pre = "assets/body/" + (female ? "her-" : "body-");
+    var h = '<div class="body-fig" style="aspect-ratio:' + (female ? "118 / 320" : "232 / 320") + '" aria-hidden="true"><img src="' + pre + 'base.webp" alt="">';
+    BODY_LAYERS.forEach(function(g){
+      var f = fill[g];
+      if (!f) return;
+      var url = "url(" + pre + g.toLowerCase() + ".png)";
+      var m = ";-webkit-mask-image:" + url + ";mask-image:" + url;
+      h += '<span class="bf-glow" style="opacity:' + f.o + '"><span class="bf-layer" style="background:' + f.c + m + '"></span></span>';
+      h += '<span class="bf-layer bf-solid" style="background:' + f.c + ";opacity:" + f.o + m + '"></span>';
+    });
+    return h + '<img src="' + pre + 'lines.png" alt=""></div>';
+  }
   var RING_COLORS = ["#f0b73f", "#e6a6b8", "#5ec8b4", "#7aa7e8", "#ef8354", "#ffffff"];
   var RING_OVER_COLOR = "#ff5d47";
   /* Roll one muscle label — a main-muscle label or a single
@@ -6184,6 +6225,14 @@
         svg.setAttribute("class", "rings-svg");
         svg.setAttribute("aria-hidden", "true");
         svg.innerHTML = svgParts.join("");
+        var bodyFill = {};
+        entries.forEach(function(e){
+          if (e.wk > 0) bodyFill[e.grp] = { c: e.over ? RING_OVER_COLOR : e.color, o: (0.72 + 0.28 * e.frac).toFixed(2) };
+        });
+        var bodyBox = document.createElement("div");
+        bodyBox.className = "body-fig-box";
+        bodyBox.innerHTML = bodyFigureHTML(bodyFill, g === "female");
+        wrap.appendChild(bodyBox);
         wrap.appendChild(svg);
         var legend = document.createElement("div");
         legend.className = "mlegend";
