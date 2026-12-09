@@ -619,7 +619,7 @@
   .home-date{ margin:0; font-size:.68rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
   .home-greet{ margin:0 0 2px; font-size:.82rem; font-weight:600; color:var(--ink-soft); }
   .home-head .home-name{ font-size:1.7rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .home-lvl{ flex:none; padding:5px 11px; border-radius:999px; border:1px solid var(--accent); color:var(--accent); font-weight:800; font-size:.85rem; }
+  .home-lvl{ flex:none; padding:5px 11px; border-radius:999px; border:1px solid var(--accent); color:var(--accent); font-weight:800; font-size:.85rem; cursor:pointer; }
   .home-week{ margin-top:12px; }
   .hw-top{ display:flex; justify-content:space-between; font-size:.8rem; font-weight:700; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em; }
   .hw-top span:last-child{ color:var(--ink); text-transform:none; letter-spacing:0; }
@@ -7219,7 +7219,9 @@
     if (tiles.length < 3) return;
     Array.prototype.forEach.call(tiles, function(t, i){
       t.setAttribute("role", "button"); t.tabIndex = 0;
-      var go = i < 2 ? function(){ var b = document.getElementById("viewLogsBtn"); if (b) b.click(); } : openStreakCal;
+      var go = i === 0 ? function(){ var b = document.getElementById("viewLogsBtn"); if (b) b.click(); showLogsPanel("all"); }
+        : i === 1 ? function(){ var b = document.getElementById("viewLogsBtn"); if (b) b.click(); }
+        : openStreakCal;
       t.addEventListener("click", go);
       t.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } });
     });
@@ -7276,6 +7278,16 @@
       }
       paint();
     }
+  })();
+  /* The top-right level pill is tappable too: it opens Logs
+     straight on the Fitness Journey. */
+  (function(){
+    var hl = document.getElementById("homeLvl");
+    if (!hl) return;
+    hl.setAttribute("role", "button"); hl.tabIndex = 0;
+    var go = function(){ var b = document.getElementById("viewLogsBtn"); if (b) b.click(); showLogsPanel("journey"); };
+    hl.addEventListener("click", go);
+    hl.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } });
   })();
   /* ---------- Yoga: easier options for every pose ----------
      Not every body can do every asana. Each pose lists gentler
