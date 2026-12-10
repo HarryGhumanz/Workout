@@ -1604,6 +1604,8 @@
   /* Compact header: date on top, "Good evening, Name" on one line,
      a smaller avatar that opens Profile. */
   body.mode-home .home-head{ gap:10px; }
+  body.mode-home .home-head .home-avatar{ order:2; margin-left:auto; }
+  body.mode-home .home-head .home-hello{ flex:1 1 auto; }
   body.mode-home .home-avatar{ width:40px !important; height:40px !important; font-size:1.3rem !important; box-shadow:0 0 0 2px var(--bg), 0 0 0 3.5px color-mix(in srgb, var(--accent) 60%, transparent); }
   body.mode-home .home-hello{ display:flex; flex-wrap:wrap; align-items:baseline; column-gap:6px; min-width:0; }
   body.mode-home .home-hello .home-date{ flex:0 0 100%; font-size:.64rem; }
