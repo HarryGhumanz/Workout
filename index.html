@@ -1570,6 +1570,12 @@
     background:radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), var(--tile); }
   .pf-avatar{ flex:none; width:68px; height:68px; border-radius:50%; display:grid; place-items:center; background:var(--accent); color:var(--accent-ink);
     font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:2.2rem; box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent), 0 8px 24px -8px var(--accent); }
+  .pf-avatar{ border:0; padding:0; cursor:pointer; position:relative; }
+  .pf-avatar::after{ content:""; position:absolute; right:-2px; bottom:-2px; width:22px; height:22px; border-radius:50%; background:var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9d1de' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center / 13px no-repeat; border:2px solid var(--tile); }
+  .pf-avatar.has-photo, .home-avatar.has-photo{ background-size:cover; background-position:center; color:transparent; }
+  .pf-photo-links{ display:flex; gap:14px; margin-top:6px; }
+  .pf-photo-links .link-btn{ min-height:0; padding:2px 0; font-size:.82rem; font-weight:700; color:var(--accent); text-decoration:none; }
+  .pf-photo-links .link-btn[hidden]{ display:none; }
   .pf-id{ min-width:0; }
   .pf-name-row{ display:flex; align-items:center; gap:6px; }
   .pf-name{ margin:0; font-size:1.6rem; line-height:1.1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -1976,11 +1982,13 @@
   <div class="panel profile-card">
     <div class="pf-top"><button type="button" class="inner-back" id="profileBackBtn" aria-label="Back to Home">‹</button><span class="pf-top-title">Profile</span></div>
     <div class="pf-head">
-      <span class="pf-avatar" id="pfAvatar" aria-hidden="true">?</span>
+      <button type="button" class="pf-avatar" id="pfAvatar" aria-label="Change profile photo">?</button>
       <div class="pf-id">
         <div class="pf-name-row"><h2 class="pf-name" id="pfName">—</h2><button type="button" class="pf-edit" id="pfEditBtn" aria-label="Change name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
         <span class="pf-chip" id="pfChip"></span>
+        <div class="pf-photo-links"><button type="button" class="link-btn" id="pfPhotoBtn">Add photo</button><button type="button" class="link-btn" id="pfPhotoRemoveBtn" hidden>Remove</button></div>
       </div>
+      <input type="file" id="pfPhotoInput" accept="image/*" hidden>
     </div>
     <div class="pf-level" id="pfLevel"></div>
     <div class="pf-stats" id="pfStats"></div>
@@ -6052,7 +6060,7 @@
     var hr = new Date().getHours();
     document.getElementById("homeGreet").textContent = hr < 5 ? "Late session?" : (hr < 12 ? "Good morning" : (hr < 17 ? "Good afternoon" : "Good evening"));
     document.getElementById("homeDate").textContent = new Date().toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
-    document.getElementById("homeAvatar").textContent = (profile.nickname || "?").charAt(0).toUpperCase();
+    paintAvatar(document.getElementById("homeAvatar"), profile.nickname || "?");
     var g = profile.gender;
     var bits = [g === "female" ? "Female plan" : "Male plan", equipFor(g) === "home" ? "No equipment" : "Gym"];
     var gl = goalFor(g);
@@ -7758,7 +7766,10 @@
     var recs = historyForGender();
     var g = profile.gender === "female" ? "female" : "male";
     var name = profile.nickname || "You";
-    document.getElementById("pfAvatar").textContent = name.charAt(0).toUpperCase();
+    paintAvatar(document.getElementById("pfAvatar"), name);
+    var hasPhoto = !!avatarPhoto();
+    document.getElementById("pfPhotoBtn").textContent = hasPhoto ? "Change photo" : "Add photo";
+    document.getElementById("pfPhotoRemoveBtn").hidden = !hasPhoto;
     document.getElementById("pfName").textContent = name;
     var chip = [g === "female" ? "Female plan" : "Male plan"];
     var hp = document.getElementById("homePlan");
@@ -7784,6 +7795,46 @@
     recs.forEach(function(r){ var d = parseKey(r.date); if (d && (!first || d < first)) first = d; });
     document.getElementById("pfSince").textContent = first ? "Training since " + first.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }) : "Your first session starts your record.";
   }
+  /* Profile photo: picked from the phone, centre-cropped to a
+     square, shrunk to 256 px JPEG (about 20-40 KB) and kept in
+     this phone's storage, one per plan (male / female). */
+  function avatarKey(){ return "ghumanz-photo-" + (profile.gender === "female" ? "female" : "male"); }
+  function avatarPhoto(){ try { return localStorage.getItem(avatarKey()) || ""; } catch (e){ return ""; } }
+  function paintAvatar(el, name){
+    if (!el) return;
+    var ph = avatarPhoto();
+    el.classList.toggle("has-photo", !!ph);
+    el.style.backgroundImage = ph ? "url(" + ph + ")" : "";
+    el.textContent = ph ? "" : String(name || "?").charAt(0).toUpperCase();
+  }
+  function savePhotoFile(file){
+    if (!file || !/^image\//.test(file.type)) return;
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      var side = Math.min(img.naturalWidth, img.naturalHeight);
+      var sx = (img.naturalWidth - side) / 2, sy = (img.naturalHeight - side) / 2;
+      var c = document.createElement("canvas"); c.width = c.height = 256;
+      c.getContext("2d").drawImage(img, sx, sy, side, side, 0, 0, 256, 256);
+      URL.revokeObjectURL(url);
+      try { localStorage.setItem(avatarKey(), c.toDataURL("image/jpeg", 0.85)); }
+      catch (e){ alert("That photo could not be saved on this phone."); return; }
+      renderProfile(); paintHome();
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); alert("That file could not be opened as a photo."); };
+    img.src = url;
+  }
+  (function(){
+    var inp = document.getElementById("pfPhotoInput");
+    function pick(){ inp.value = ""; inp.click(); }
+    document.getElementById("pfAvatar").addEventListener("click", pick);
+    document.getElementById("pfPhotoBtn").addEventListener("click", pick);
+    inp.addEventListener("change", function(){ savePhotoFile(inp.files && inp.files[0]); });
+    document.getElementById("pfPhotoRemoveBtn").addEventListener("click", function(){
+      try { localStorage.removeItem(avatarKey()); } catch (e){}
+      renderProfile(); paintHome();
+    });
+  })();
   function paintAppVersion(){
     var el = document.getElementById("setValVersion");
     if (!el || !window.caches) return;
@@ -8472,7 +8523,8 @@
       exportedAt: new Date().toISOString(),
       profile: profile,
       progress: savedProgress,
-      history: readHistory()
+      history: readHistory(),
+      photos: (function(){ var o = {}; ["male", "female"].forEach(function(g){ try { var v = localStorage.getItem("ghumanz-photo-" + g); if (v) o[g] = v; } catch (e){} }); return o; })()
     };
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     var url = URL.createObjectURL(blob);
@@ -8529,6 +8581,10 @@
           else localStorage.removeItem(STORAGE_KEY);
         } catch (e) { /* storage unavailable */ }
         if (Object.prototype.toString.call(data.history) === "[object Array]") writeHistory(data.history);
+        if (data.photos && typeof data.photos === "object") ["male", "female"].forEach(function(g){
+          var v = data.photos[g];
+          try { if (typeof v === "string" && /^data:image\/(jpeg|png|webp);base64,/.test(v) && v.length < 400000) localStorage.setItem("ghumanz-photo-" + g, v); } catch (e){}
+        });
         markBackedUp();
         var sum = { n: 0, sets: 0, first: "", last: "", nick: (data.profile && data.profile.nickname) || "", at: data.exportedAt || "" };
         data.history.forEach(function(r){
