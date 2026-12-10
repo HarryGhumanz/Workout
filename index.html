@@ -1560,6 +1560,41 @@
   @media (max-height: 800px){ .body-fig{ height:120px; } body.mode-home .home-panel .rings-svg{ width:82px; height:82px; } }
   @media (max-height: 700px){ .body-fig{ height:104px; } body.mode-home .home-panel .rings-svg{ width:78px; height:78px; } }
   @media (max-width: 360px){ .body-fig{ height:96px; } .home-panel .rings-wrap{ gap:6px; } }
+  /* ---------- Profile page ---------- */
+  button.home-avatar{ border:0; padding:0; cursor:pointer; }
+  #homeXp{ cursor:pointer; }
+  .profile-card{ padding:14px 16px 18px; }
+  .pf-top{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .pf-top-title{ font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.25rem; text-transform:uppercase; letter-spacing:.05em; }
+  .pf-head{ display:flex; align-items:center; gap:14px; padding:16px; border-radius:18px; border:1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+    background:radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), var(--tile); }
+  .pf-avatar{ flex:none; width:68px; height:68px; border-radius:50%; display:grid; place-items:center; background:var(--accent); color:var(--accent-ink);
+    font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:2.2rem; box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent), 0 8px 24px -8px var(--accent); }
+  .pf-id{ min-width:0; }
+  .pf-name-row{ display:flex; align-items:center; gap:6px; }
+  .pf-name{ margin:0; font-size:1.6rem; line-height:1.1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pf-edit{ flex:none; width:30px; height:30px; padding:6px; border-radius:50%; border:1px solid var(--line); background:var(--surface-2); color:var(--ink-soft); cursor:pointer; }
+  .pf-edit svg{ width:100%; height:100%; display:block; }
+  .pf-chip{ display:inline-block; margin-top:6px; padding:3px 10px; border-radius:10px; background:var(--accent-soft); color:var(--accent); font-size:.74rem; font-weight:700; line-height:1.35; }
+  .pf-level{ display:flex; align-items:center; gap:12px; margin-top:12px; padding:12px 14px; border-radius:16px; border:1px solid var(--line); background:var(--tile); scroll-margin-top:12px; }
+  .pf-lv-badge{ flex:none; width:58px; height:58px; }
+  .pf-lv-badge svg{ width:100%; height:100%; display:block; }
+  .pf-lv-tx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+  .pf-lv-name{ font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.35rem; line-height:1.1; }
+  .pf-lv-xp{ font-size:.8rem; color:var(--ink-soft); font-weight:600; }
+  .pf-lv-bar{ display:block; height:8px; margin-top:4px; border-radius:99px; background:var(--surface-2); overflow:hidden; }
+  .pf-lv-bar i{ display:block; height:100%; border-radius:99px; background:var(--accent); box-shadow:0 0 10px var(--accent); }
+  .pf-stats{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+  .pf-stat{ display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto; column-gap:10px; align-items:center; padding:10px 12px; border-radius:14px; border:1px solid var(--line); background:var(--tile); }
+  .pf-st-ic{ grid-row:1 / span 2; width:32px; height:32px; padding:7px; box-sizing:border-box; border-radius:50%; background:var(--accent-soft); color:var(--accent); }
+  .pf-st-ic svg{ width:100%; height:100%; display:block; }
+  .pf-st-num{ font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:1.5rem; line-height:1; color:var(--accent); }
+  .pf-st-lab{ font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); }
+  .pf-awards{ margin-top:18px; }
+  .pf-since{ margin:16px 0 0; text-align:center; color:var(--ink-faint); font-size:.82rem; }
+  .set-row.set-static{ cursor:default; }
+  .set-row[hidden]{ display:none; }
+  body.profile-open .home-wrap#profileView{ width:100%; }
   /* Logs Overview */
   .lg-card{ padding:12px 12px 12px; border-radius:16px; border:1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--tile)), var(--tile) 55%); }
   .lg-card .logs-sec-head{ margin-top:0; }
@@ -1783,9 +1818,9 @@
          small focused editor; picking closes back to the list.
          No explanatory paragraphs anywhere in Settings. -->
     <div id="settingsList">
-      <p class="set-group-title">You</p>
+      <p class="set-group-title">Plan</p>
       <div class="set-group">
-        <button type="button" class="set-row" data-editor="name"><span class="set-label">Name</span><span class="set-value" id="setValName">—</span><span class="set-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="set-row" data-editor="name" hidden><span class="set-label">Name</span><span class="set-value" id="setValName">—</span><span class="set-chev" aria-hidden="true">›</span></button>
         <button type="button" class="set-row" data-editor="plan"><span class="set-label">Plan</span><span class="set-value" id="setValPlan">Male</span><span class="set-chev" aria-hidden="true">›</span></button>
       </div>
       <p class="set-group-title">Training</p>
@@ -1804,6 +1839,10 @@
       </div>
       <input type="file" id="restoreInput" accept=".json,application/json" hidden />
       <p class="backup-status" id="backupStatus" aria-live="polite"></p>
+      <p class="set-group-title">About</p>
+      <div class="set-group">
+        <div class="set-row set-static"><span class="set-label">App version</span><span class="set-value" id="setValVersion">—</span></div>
+      </div>
     </div>
     <div id="settingsEditor" hidden>
       <h3 class="set-edit-title" id="settingsEditTitle">Plan</h3>
@@ -1874,13 +1913,13 @@
 <section class="wrap home-wrap" id="homeView" aria-label="Home" hidden>
   <div class="panel home-card">
     <div class="home-head">
-      <span class="home-avatar" id="homeAvatar" aria-hidden="true">?</span>
+      <button type="button" class="home-avatar" id="homeAvatar" aria-label="Open your profile">?</button>
       <div class="home-hello">
         <p class="home-date" id="homeDate"></p>
         <p class="home-greet" id="homeGreet">Hello</p>
         <h2 class="home-name" id="homeName">Welcome</h2>
       </div>
-      <span class="home-lvl" id="homeLvl"></span>
+      <span class="home-lvl" id="homeLvl" hidden></span>
     </div>
     <div class="home-plan-card">
       <div class="hpc-body">
@@ -1918,6 +1957,26 @@
       <button type="button" class="link-btn home-last" id="homeLastBtn">Last session ›</button>
     </div>
     </div>
+  </div>
+</section>
+
+<!-- Profile: who you are and what you have earned — name, plan,
+     level and XP, lifetime stats, badges. Opened from your initial
+     on Home or the XP card; Settings keeps the setup and your data. -->
+<section class="wrap home-wrap" id="profileView" aria-label="Profile" hidden>
+  <div class="panel profile-card">
+    <div class="pf-top"><button type="button" class="inner-back" id="profileBackBtn" aria-label="Back to Home">‹</button><span class="pf-top-title">Profile</span></div>
+    <div class="pf-head">
+      <span class="pf-avatar" id="pfAvatar" aria-hidden="true">?</span>
+      <div class="pf-id">
+        <div class="pf-name-row"><h2 class="pf-name" id="pfName">—</h2><button type="button" class="pf-edit" id="pfEditBtn" aria-label="Change name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
+        <span class="pf-chip" id="pfChip"></span>
+      </div>
+    </div>
+    <div class="pf-level" id="pfLevel"></div>
+    <div class="pf-stats" id="pfStats"></div>
+    <div class="pf-awards" id="pfAwards"></div>
+    <p class="pf-since" id="pfSince"></p>
   </div>
 </section>
 
@@ -3226,6 +3285,7 @@
   var flowDismissed = false;
   var sessionStarted = false;
   var settingsOpen = false;
+  var profileOpen = false;
   var stepState = {};
   /* Exercise-picker state: picks[key][dayIdx][exerciseIdx] holds the
      exercise the person chose for that slot, so the choice (not the
@@ -6465,7 +6525,10 @@
     /* While Settings is open it is the only page on screen: Home
        (and Logs) are hidden outright, not left peeking out from
        behind or below the panel. */
-    if (homeEl) homeEl.hidden = !home || settingsOpen || lastSessionOpen;
+    if (homeEl) homeEl.hidden = !home || settingsOpen || lastSessionOpen || profileOpen;
+    var pfEl = document.getElementById("profileView");
+    if (pfEl) pfEl.hidden = !(home && profileOpen && !settingsOpen);
+    document.body.classList.toggle("profile-open", home && profileOpen && !settingsOpen);
     var lsPanel = document.getElementById("lastSessionPanel");
     if (lsPanel) lsPanel.style.display = (home && lastSessionOpen) ? "" : "none";
     if (cardsEl) cardsEl.style.display = home ? "none" : "";
@@ -6489,6 +6552,7 @@
   }
   function toggleSettings(){
     settingsOpen = !settingsOpen;
+    if (settingsOpen) paintAppVersion();
     if (settingsOpen) lastSessionOpen = false;
     /* Settings always opens on the lean list, never mid-editor. */
     closeSettingEditor();
@@ -7331,6 +7395,7 @@
   function setView(v){
     settingsOpen = false;
     lastSessionOpen = false;
+    profileOpen = false;
     if (v === "logs"){
       appMode = "logs";
       currentView = "logs";
@@ -7657,6 +7722,79 @@
     var va = document.getElementById("logsViewAllBtn");
     if (va) va.addEventListener("click", function(){ showLogsPanel("all"); });
   })();
+  /* ---------- Profile page ---------- */
+  function openProfile(scrollTo){
+    profileOpen = true; settingsOpen = false; lastSessionOpen = false;
+    appMode = "home";
+    applyChrome();
+    renderProfile();
+    if (scrollTo === "level"){ var lv = document.getElementById("pfLevel"); if (lv) lv.scrollIntoView({ block: "start" }); }
+    else window.scrollTo({ top: 0 });
+  }
+  function closeProfile(){ profileOpen = false; applyChrome(); window.scrollTo({ top: 0 }); }
+  function bestStreak(records){
+    var days = {};
+    records.forEach(function(r){ var d = parseKey(r.date); if (d) days[dateKeyOf(d)] = d; });
+    var list = Object.keys(days).map(function(k){ return days[k]; }).sort(function(a, b){ return a - b; });
+    var best = 0, run = 0, prev = null;
+    list.forEach(function(d){
+      var t = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      run = prev !== null && Math.round((t - prev) / 86400000) === 1 ? run + 1 : 1;
+      if (run > best) best = run;
+      prev = t;
+    });
+    return best;
+  }
+  function renderProfile(){
+    var recs = historyForGender();
+    var g = profile.gender === "female" ? "female" : "male";
+    var name = profile.nickname || "You";
+    document.getElementById("pfAvatar").textContent = name.charAt(0).toUpperCase();
+    document.getElementById("pfName").textContent = name;
+    var chip = [g === "female" ? "Female plan" : "Male plan"];
+    var hp = document.getElementById("homePlan");
+    if (hp && hp.textContent) chip = [hp.textContent];
+    document.getElementById("pfChip").textContent = chip.join(" · ");
+    var xp = xpOf(recs), li = xpLevelFor(xp);
+    var pct = li.span ? Math.min(100, Math.round(li.into / li.span * 100)) : 0;
+    document.getElementById("pfLevel").innerHTML =
+      '<span class="pf-lv-badge' + (xp === 0 ? " badge-dim" : "") + '">' + levelBadgeSVG(li.lvl) + "</span>"
+      + '<div class="pf-lv-tx"><span class="pf-lv-name">Lvl ' + li.lvl + " · " + li.name + "</span>"
+      + '<span class="pf-lv-xp">' + xp.toLocaleString() + " XP · " + (li.next - xp).toLocaleString() + " to Lvl " + (li.lvl + 1) + "</span>"
+      + '<span class="pf-lv-bar"><i style="width:' + pct + '%"></i></span></div>';
+    var days = {}, sets = 0;
+    recs.forEach(function(r){ sets += r.done || 0; var d = parseKey(r.date); if (d) days[dateKeyOf(d)] = 1; });
+    var st = [[recs.length, "Sessions", "dumbbell"], [sets, "Total sets", "clipboard"], [Object.keys(days).length, "Training days", "calendar"], [bestStreak(recs), "Best streak", "bolt"]];
+    document.getElementById("pfStats").innerHTML = st.map(function(x){
+      return '<div class="pf-stat"><span class="pf-st-ic">' + TN_ICONS[x[2]] + '</span><span class="pf-st-num">' + x[0].toLocaleString() + '</span><span class="pf-st-lab">' + x[1] + "</span></div>";
+    }).join("");
+    var aw = document.getElementById("pfAwards");
+    aw.innerHTML = "";
+    renderAwards(aw, recs);
+    var first = null;
+    recs.forEach(function(r){ var d = parseKey(r.date); if (d && (!first || d < first)) first = d; });
+    document.getElementById("pfSince").textContent = first ? "Training since " + first.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }) : "Your first session starts your record.";
+  }
+  function paintAppVersion(){
+    var el = document.getElementById("setValVersion");
+    if (!el || !window.caches) return;
+    caches.keys().then(function(keys){
+      var v = keys.filter(function(k){ return /^workout-v\d+$/.test(k); }).sort(function(a, b){ return parseInt(b.slice(9), 10) - parseInt(a.slice(9), 10); })[0];
+      el.textContent = v ? "v" + v.slice(9) : "—";
+    }).catch(function(){});
+  }
+  (function(){
+    var av = document.getElementById("homeAvatar");
+    if (av) av.addEventListener("click", function(){ openProfile(); });
+    var xpc = document.getElementById("homeXp");
+    if (xpc){
+      xpc.setAttribute("role", "button"); xpc.tabIndex = 0;
+      xpc.addEventListener("click", function(){ openProfile("level"); });
+      xpc.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openProfile("level"); } });
+    }
+    document.getElementById("profileBackBtn").addEventListener("click", closeProfile);
+    document.getElementById("pfEditBtn").addEventListener("click", function(){ openNick(); });
+  })();
   /* The top-right level pill is tappable too: it opens Logs
      straight on the Fitness Journey. */
   (function(){
@@ -7853,6 +7991,11 @@
     }
     var sub = document.getElementById("journeySub");
     sub.textContent = "Stages unlock on their own as the weeks of training add up.";
+    return reachedCount;
+  }
+  /* Level badges gallery and the Badges shelf: painted on the
+     Profile page (they used to sit under the Journey). */
+  function renderAwards(box, records){
     /* Level badges first: the ten milestone emblems, all in
        their tier colours like the reference grid. The current
        level glows — but only once some XP is actually banked:
@@ -7937,7 +8080,6 @@
     shelf.appendChild(allBtn);
     shelf.appendChild(allGrid);
     box.appendChild(shelf);
-    return reachedCount;
   }
   var SVGNS = "http://www.w3.org/2000/svg";
   /* The Logs landing's one visual for progress over time: a thin
@@ -8426,6 +8568,7 @@
     closeSettingEditor();
     paintProfileUI();
     if (currentView === "logs") renderLogs();
+    if (profileOpen) renderProfile();
   }
   document.getElementById("nickSaveBtn").addEventListener("click", saveNick);
   document.getElementById("nickChangeBtn").addEventListener("click", openNick);
